@@ -4,4 +4,4 @@ Public product directory for **Jinrov Studio** (`https://jinrov41-spec.github.io
 
 - **RuleMint**: AI Agent Security Auditor, Token Profiler & 6-Tool Rule Compiler — `https://rulemint.vercel.app/`
 - **발주데스크 (OrderDesk)**: Offline Windows Excel Order Consolidator & Statement Publisher — `https://jinrov41-spec.github.io/Revenue72/`
-- Contact: `jinrov72@gmail.com` · Threads `@jinrov_365`
+- Contact: `jinrov72@gmail.com` · Threads `@jinrov_72`
