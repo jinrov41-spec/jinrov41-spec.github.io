@@ -75,8 +75,8 @@ export const PRODUCTS = [
       { en: '100% PC Offline', ko: '100% PC 오프라인' },
       { en: 'Local SQLite', ko: '로컬 SQLite 보관' }
     ],
-    liveUrl: 'https://jinrov41-spec.github.io/Revenue72/',
-    liveLabel: { en: 'See Demo', ko: '구경하기' },
+    liveUrl: 'https://jinrov41-spec.github.io/Revenue72/#sandbox',
+    liveLabel: { en: 'Free Browser Trial', ko: '무료 체험하기' },
     repoUrl: 'https://github.com/jinrov41-spec/Revenue72',
     checkout: {
       usd: [
