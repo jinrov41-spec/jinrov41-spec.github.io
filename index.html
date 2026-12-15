@@ -1,151 +1,114 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'self'">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <title>Jinrov Studio — Local-First Software &amp; Developer Tools</title>
-  <meta name="description" content="Independent software studio building local-first developer security tools and offline desktop workflow automation (RuleMint, OrderDesk).">
-  <meta property="og:title" content="Jinrov Studio — Local-First Software &amp; Developer Tools">
-  <meta property="og:description" content="RuleMint (AI agent security &amp; token auditor) and OrderDesk (offline Excel order consolidator). Zero telemetry, local-first engineering.">
+  <title>jinrov — 번거로운 일 싫어서 직접 만드는 1인 개발자 작업실</title>
+  <meta name="description" content="매일 반복되는 엑셀 정리와 AI 토큰 낭비가 귀찮아서 내가 쓰려고 직접 만든 로컬 우선 프로그램들을 모아둡니다.">
+  <meta property="og:title" content="jinrov — 1인 개발자 작업실">
+  <meta property="og:description" content="번거로운 일 싫어서 내가 만들고 싶은 거 만드는 1인 개발자. RuleMint · 발주데스크.">
   <meta property="og:image" content="./avatar.png">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Jinrov Studio home">
-        <svg class="brand-icon" width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="1" y="1" width="30" height="30" rx="8" fill="#09090b" stroke="#27272a" stroke-width="1.5"/>
-          <path d="M16 6.2L24.2 10.9V21.1L16 25.8L7.8 21.1V10.9L16 6.2Z" fill="#111114" stroke="#d4d4d8" stroke-width="1.6" stroke-linejoin="round"/>
-          <path d="M11.6 13.5L16 11L20.4 13.5V18.5L16 21L11.6 18.5V13.5Z" fill="#042f21" stroke="#10b981" stroke-width="1.6" stroke-linejoin="round"/>
-        </svg>
-        <span>Jinrov Studio</span>
+  <div class="page-wrap">
+    <header class="top-row">
+      <a class="brand-tag" href="#top">
+        <span class="dot-accent" aria-hidden="true"></span>
+        <span>jinrov.workshop</span>
       </a>
-
-      <nav class="main-nav" aria-label="Primary navigation">
-        <a href="#products" data-i18n="navProducts">Products</a>
-        <a href="#principles" data-i18n="navPrinciples">Principles</a>
-        <a href="#contact" data-i18n="navContact">Contact</a>
-      </nav>
-
-      <div class="header-actions">
-        <div class="seg-control" role="group" aria-label="Language switcher">
-          <button type="button" id="langEnBtn" class="seg-btn" aria-pressed="true">EN</button>
-          <button type="button" id="langKoBtn" class="seg-btn" aria-pressed="false">한국어</button>
+      <div class="top-controls">
+        <div class="pill-switch" role="group" aria-label="Language switch">
+          <button type="button" id="langKoBtn" class="pill-btn" aria-pressed="true">한국어</button>
+          <button type="button" id="langEnBtn" class="pill-btn" aria-pressed="false">EN</button>
         </div>
-        <a class="icon-link" href="https://github.com/jinrov41-spec" target="_blank" rel="noopener noreferrer" aria-label="Jinrov GitHub profile">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.6 3 8.5 7.2 9.9.5.1.7-.2.7-.5v-1.8c-2.9.6-3.5-1.2-3.5-1.2-.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.3-.3-4.8-1.2-4.8-5.2 0-1.1.4-2.1 1.1-2.8-.1-.3-.5-1.3.1-2.8 0 0 .9-.3 2.9 1.1.9-.2 1.8-.4 2.7-.4s1.8.1 2.7.4c2-1.4 2.9-1.1 2.9-1.1.6 1.5.2 2.5.1 2.8.7.7 1.1 1.7 1.1 2.8 0 4-2.5 4.9-4.8 5.2.4.3.7 1 .7 2v2.9c0 .3.2.6.7.5 4.2-1.4 7.2-5.3 7.2-9.9 0-5.8-4.7-10.5-10.5-10.5Z"/>
-          </svg>
-        </a>
+        <div class="pill-switch" role="group" aria-label="Currency switch">
+          <button type="button" id="currKrwBtn" class="pill-btn" aria-pressed="true">₩ KRW</button>
+          <button type="button" id="currUsdBtn" class="pill-btn" aria-pressed="false">$ USD</button>
+        </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main id="top">
-    <section class="hero-band">
-      <div class="container hero">
-        <div class="hero-identity">
-          <img class="studio-avatar" src="./avatar.png" alt="Jinrov Studio emblem" width="76" height="76" fetchpriority="high">
-          <div>
-            <p class="eyebrow">JINROV STUDIO · @JINROV_365</p>
-            <h1 data-i18n="heroTitle">Local-first software that cuts repetitive work &amp; AI context waste.</h1>
+    <main id="top" class="bento-stack">
+      <section class="bento-card hero-card" aria-labelledby="makerHeadline">
+        <div class="maker-head">
+          <img class="maker-avatar" src="./avatar.png" alt="jinrov maker avatar" width="84" height="84" fetchpriority="high">
+          <div class="maker-meta">
+            <span class="handle-pill">@jinrov_365 · solo maker</span>
+            <h1 id="makerHeadline" data-i18n="heroTitle">번거로운 일은 딱 질색, 남의 서버는 불안해서 직접 만듭니다.</h1>
           </div>
         </div>
-        <p class="hero-sub" data-i18n="heroSub">
-          Independent software studio building privacy-strict developer tools and offline desktop workflow automation. Zero forced subscriptions, zero cloud telemetry—everything runs on your machine.
+        <p class="hero-copy" data-i18n="heroSub">
+          매일 엑셀 복붙하거나 AI 설정 꼬이는 게 귀찮아서 내가 쓰려고 깎아 올리는 1인 개발자 작업실입니다. 요즘 해킹이나 정보 유출 뉴스가 너무 많아서 내 파일과 키는 외부 서버에 절대 안 올리고, 내 로컬 PC에 둬야 안심이 돼서 전부 로컬 실행 위주로 만듭니다.
         </p>
-        <div class="hero-links">
-          <a class="btn btn-primary" href="#products" data-i18n="ctaProducts">Explore Products</a>
-          <a class="btn btn-outline" href="https://www.threads.com/@jinrov_365" target="_blank" rel="noopener noreferrer">Threads @jinrov_365</a>
-          <a class="btn btn-outline" href="https://github.com/jinrov41-spec" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="btn btn-outline" href="https://open.kakao.com/o/swGMGB1i" target="_blank" rel="noopener noreferrer" data-i18n="ctaKakao">Kakao OpenChat</a>
+        <div class="quick-links">
+          <a class="btn btn-accent" href="#tools" data-i18n="ctaSeeTools">만든 프로그램 보기</a>
+          <a class="btn btn-soft" href="https://www.threads.com/@jinrov_365" target="_blank" rel="noopener noreferrer">Threads @jinrov_365</a>
+          <a class="btn btn-soft" href="https://github.com/jinrov41-spec" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn btn-soft" href="https://open.kakao.com/o/swGMGB1i" target="_blank" rel="noopener noreferrer" data-i18n="ctaKakao">카톡 오픈채팅</a>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="products" class="section container" aria-labelledby="productsHeading">
-      <div class="section-head">
-        <div>
-          <h2 id="productsHeading" data-i18n="productsTitle">Live Software Catalog</h2>
-          <p class="muted" data-i18n="productsSub">Try interactive demos or offline builds directly—instant digital delivery via Polar (USD) &amp; CTEE (KRW).</p>
+      <section id="tools" class="tools-section" aria-labelledby="toolsHeading">
+        <div class="section-label">
+          <h2 id="toolsHeading" data-i18n="toolsTitle">만든 프로그램들</h2>
+          <span class="muted" data-i18n="toolsSub">전부 로그인 없이 구경·체험 가능</span>
         </div>
-        <div class="seg-control" role="group" aria-label="Currency selector">
-          <button type="button" id="currUsdBtn" class="seg-btn" aria-pressed="true">Global · USD</button>
-          <button type="button" id="currKrwBtn" class="seg-btn" aria-pressed="false">국내 · KRW</button>
-        </div>
-      </div>
+        <div id="productsGrid" class="bento-grid"></div>
+      </section>
 
-      <div id="productsGrid" class="products-grid"></div>
-
-      <article class="roadmap-card">
-        <div>
-          <span class="badge-muted" data-i18n="nextBadge">SHIPPING NEXT</span>
-          <h3 data-i18n="nextTitle">Need a repeatable local-first tool for your team or workflow?</h3>
-          <p class="muted" data-i18n="nextSub">Reach out with the repetitive workflow or security bottleneck you want eliminated.</p>
-        </div>
-        <div class="roadmap-actions">
-          <a class="btn btn-outline" href="mailto:jinrov72@gmail.com">jinrov72@gmail.com</a>
-          <a class="btn btn-primary" href="https://open.kakao.com/o/swGMGB1i" target="_blank" rel="noopener noreferrer" data-i18n="ctaDirectChat">1:1 Inquiry</a>
-        </div>
-      </article>
-    </section>
-
-    <section id="principles" class="section container" aria-labelledby="principlesHeading">
-      <div class="section-head">
-        <div>
-          <h2 id="principlesHeading" data-i18n="principlesTitle">Engineering Principles</h2>
-          <p class="muted" data-i18n="principlesSub">Every tool published by Jinrov Studio follows three strict defaults.</p>
-        </div>
-      </div>
-
-      <div class="principles-grid">
-        <article class="principle-card">
-          <svg class="p-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.3 12 22.8C16.6 21.3 20 16.8 20 11.5V5.5L12 2Z" stroke-linejoin="round"/>
-            <path d="M9 12L11 14L15.5 9.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <h3 data-i18n="p1Title">Local-First Privacy</h3>
-          <p data-i18n="p1Body">Sensitive configs, API keys, and business spreadsheets never leave your browser or PC. Verified via strict CSP headers and offline SQLite storage.</p>
+      <section class="bottom-bento" aria-label="Notes and contact">
+        <article class="bento-card note-card">
+          <span class="mini-label" data-i18n="nextTag">NEXT UP</span>
+          <h2 data-i18n="nextTitle">또 귀찮은 거 생기면 바로 만듭니다.</h2>
+          <p class="muted" data-i18n="nextBody">
+            "이거 매일 손으로 하기 진짜 번거로운데" 싶은 작업 있으면 편하게 던져주세요. 범용으로 쓸 만하다 싶으면 다음 도구로 바로 깎아 올립니다.
+          </p>
+          <div class="note-actions">
+            <a class="btn btn-soft btn-sm" href="mailto:jinrov72@gmail.com">jinrov72@gmail.com</a>
+            <a class="btn btn-accent btn-sm" href="https://open.kakao.com/o/swGMGB1i" target="_blank" rel="noopener noreferrer" data-i18n="ctaPing">가볍게 제안하기</a>
+          </div>
         </article>
 
-        <article class="principle-card">
-          <svg class="p-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-            <path d="M13 2L4 14H12L11 22L20 10H12L13 2Z" stroke-linejoin="round"/>
-          </svg>
-          <h3 data-i18n="p2Title">Zero Dependency Bloat</h3>
-          <p data-i18n="p2Body">No heavy cloud accounts, mandatory sign-up walls, or fragile dependency trees. Pure ESM engines and standalone desktop installers.</p>
+        <article class="bento-card links-card">
+          <span class="mini-label" data-i18n="linksTag">ELSEWHERE</span>
+          <ul class="directory-links">
+            <li>
+              <a href="https://www.threads.com/@jinrov_365" target="_blank" rel="noopener noreferrer">
+                <span>Threads</span>
+                <span class="muted">@jinrov_365 ↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/jinrov41-spec" target="_blank" rel="noopener noreferrer">
+                <span>GitHub</span>
+                <span class="muted">jinrov41-spec ↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://open.kakao.com/o/swGMGB1i" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="kakaoRow">Kakao OpenChat</span>
+                <span class="muted" data-i18n="chatHint">1:1 채팅 ↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:jinrov72@gmail.com">
+                <span>Email</span>
+                <span class="muted">jinrov72@gmail.com</span>
+              </a>
+            </li>
+          </ul>
         </article>
+      </section>
+    </main>
 
-        <article class="principle-card">
-          <svg class="p-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="2"/>
-            <path d="M3 10H21" stroke-linecap="round"/>
-          </svg>
-          <h3 data-i18n="p3Title">Transparent Licensing</h3>
-          <p data-i18n="p3Body">Clear perpetual one-time licenses and optional update passes—processed cleanly via Polar (global VAT) and CTEE (Korean card receipts).</p>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer id="contact" class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <strong>Jinrov Studio</strong>
-        <span class="muted">· Local-First Software &amp; Developer Tools</span>
-      </div>
-      <div class="footer-links">
-        <a href="https://www.threads.com/@jinrov_365" target="_blank" rel="noopener noreferrer">Threads</a>
-        <a href="https://github.com/jinrov41-spec" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://open.kakao.com/o/swGMGB1i" target="_blank" rel="noopener noreferrer">Kakao OpenChat</a>
-        <a href="mailto:jinrov72@gmail.com">jinrov72@gmail.com</a>
-      </div>
-    </div>
-  </footer>
+    <footer class="foot-note">
+      <p data-i18n="footText">jinrov 작업실 · 쓸데없는 번거로움을 줄이는 작은 프로그램들</p>
+    </footer>
+  </div>
 </body>
 </html>
