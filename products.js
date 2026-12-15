@@ -81,14 +81,24 @@ export const PRODUCTS = [
     checkout: {
       usd: [
         {
-          label: 'Standard ₩99,000 (CTEE)',
+          label: 'Standard 1PC ₩99,000 (CTEE)',
+          url: 'https://ctee.kr/item/store/125127',
+          primary: false
+        },
+        {
+          label: 'Pro 2PC ₩129,000 (CTEE)',
           url: 'https://ctee.kr/item/store/125127',
           primary: true
         }
       ],
       krw: [
         {
-          label: '스탠다드 ₩99,000 (크티)',
+          label: '스탠다드 1PC ₩99,000 (크티)',
+          url: 'https://ctee.kr/item/store/125127',
+          primary: false
+        },
+        {
+          label: '프로 멀티팩 2PC ₩129,000 (크티)',
           url: 'https://ctee.kr/item/store/125127',
           primary: true
         }
