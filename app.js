@@ -8,6 +8,11 @@ const I18N = {
     seeTools: '만든 도구 보기', toolsTag: '도구 목록', toolsTitle: '만든 도구', toolsBody: '샘플로 먼저 써보고, 필요한 도구만 골라보세요.',
     contactTag: '작업실에 한마디', contactTitle: '아직도 손으로 하는 일이 있나요?',
     contactBody: '어느 단계에서 자꾸 손이 가는지 알려주세요. 프로그램 사용 질문도 여기로 받습니다.',
+    moreTag: "작업실에서", moreTitle: "글과 상품",
+    moreBody: "진로브를 소개하는 글과, 지금 살펴볼 수 있는 상품을 모았습니다.",
+    postypeFirst: "진로브 첫 글", naverIntro: "포스타입 첫 글 소개", instagramPromo: "인스타그램 알림 글",
+    scaleLog: "계근표 일계표·매입매출원장 자동정리 엑셀", skuService: "엑셀 품목코드 매칭 의뢰",
+    ebook: "AI가 쓴 상세페이지, 출시 전 검수 7가지", naverBlog: "네이버 블로그",
     chat: '카톡으로 이야기하기', footer: '직접 쓰려고 만든 작은 프로그램들',
     purchase: '구매 옵션', code: 'GitHub', project: '프로젝트 페이지', krwNotice: '이 상품의 결제는 원화(KRW)입니다.',
     orderdesk: {
@@ -34,6 +39,11 @@ const I18N = {
     seeTools: 'Explore the tools', toolsTag: 'The catalog', toolsTitle: 'Tools I’ve built', toolsBody: 'Start with the sample and see if it fits the way you work.',
     contactTag: 'From your desk to mine', contactTitle: 'Still doing something by hand?',
     contactBody: 'Tell me which part keeps tripping you up. Questions about the tools are welcome too.',
+    moreTag: "From the workshop", moreTitle: "Posts and products",
+    moreBody: "Meet the workshop and browse the products and services available now.",
+    postypeFirst: "First workshop post", naverIntro: "Postype first-post intro", instagramPromo: "Instagram announcement",
+    scaleLog: "Weighbridge daily log and ledger spreadsheet", skuService: "Excel SKU-matching service",
+    ebook: "AI-written product pages: 7 checks before launch", naverBlog: "Naver Blog",
     chat: 'Talk on Kakao', footer: 'Small tools I made to use myself',
     purchase: 'Purchase options', code: 'GitHub', project: 'Project page', krwNotice: 'Checkout for this product is in KRW.',
     orderdesk: {
