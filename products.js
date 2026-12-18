@@ -7,7 +7,7 @@ export const PRODUCTS = [
   {
     id: 'rulemint',
     num: '01',
-    version: 'v1.0.0',
+    version: 'v1.0.1',
     name: { en: 'RuleMint', ko: 'RuleMint' },
     makerNote: {
       en: 'Built after leaving 7 MCP servers on alwaysLoad and getting shocked by the token bill. Audits 24 security & bloat rules locally.',
@@ -48,11 +48,6 @@ export const PRODUCTS = [
           label: 'Pro ₩49,000 (크티)',
           url: 'https://ctee.kr/item/store/125200',
           primary: true
-        },
-        {
-          label: 'Team ₩149,000 (크티)',
-          url: 'https://ctee.kr/item/store/125204',
-          primary: false
         }
       ]
     }
@@ -60,7 +55,7 @@ export const PRODUCTS = [
   {
     id: 'orderdesk',
     num: '02',
-    version: 'v0.1.1-rc7',
+    version: 'v0.1.1-rc10',
     name: { en: 'OrderDesk (발주데스크)', ko: '발주데스크 (OrderDesk)' },
     makerNote: {
       en: 'Tired of manually stitching messy supplier Excel order sheets every morning. Maps columns once and exports clean PDFs offline.',
