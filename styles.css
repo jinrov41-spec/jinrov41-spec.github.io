@@ -97,6 +97,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .section-heading h2, .contact h2 { margin-block-start: 5px; font-size: clamp(1.85rem, 3vw, 2.65rem); }
 .section-heading > p { color: var(--muted); font-size: .95rem; }
 .catalog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); background: var(--surface); }
+.catalog-extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px clamp(24px, 4vw, 50px); margin-block-start: clamp(24px, 4vw, 42px); }
+.catalog-extras h3 { margin-block-end: 10px; font-size: clamp(1.05rem, 2vw, 1.28rem); }
 .product { display: grid; grid-template-rows: auto auto auto 1fr auto auto auto; min-width: 0; padding: clamp(19px, 3.2vw, 37px); }
 .product + .product { border-inline-start: 1px solid var(--line); }
 .product-meta { display: flex; align-items: center; gap: 11px; margin-block-end: 22px; }
@@ -136,7 +138,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   min-height: 51px; padding: 7px 2px; text-decoration: none; font-size: .88rem; font-weight: 750;
 }
 .contact-directory a span:last-child { color: var(--muted); font-weight: 550; overflow-wrap: anywhere; }
-#more p:not(.eyebrow), .curated-links a > span:first-child { word-break: keep-all; overflow-wrap: anywhere; }
+.curated-links a > span:first-child { word-break: keep-all; overflow-wrap: anywhere; }
 .site-footer {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding-block: 18px 24px;
   font-size: .83rem; color: var(--muted);
@@ -162,7 +164,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .hero-desc { margin-block: 14px 16px; }
   .section-heading { align-items: start; flex-direction: column; }
   .catalog { padding-block-start: 22px; }
-  .catalog-grid { grid-template-columns: minmax(0,1fr); }
+  .catalog-grid, .catalog-extras { grid-template-columns: minmax(0,1fr); }
   .product + .product { border-inline-start: 0; border-block-start: 1px solid var(--line); }
   .product-meta { margin-block-end: 14px; }
   .product-description { max-width: 53ch; }
