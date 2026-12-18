@@ -84,11 +84,6 @@ export const PRODUCTS = [
           label: 'Standard 1PC ₩99,000 (CTEE)',
           url: 'https://ctee.kr/item/store/125127',
           primary: true
-        },
-        {
-          label: 'Pro 2PC ₩129,000 · In preparation (inquire first)',
-          url: 'https://open.kakao.com/o/swGMGB1i',
-          primary: false
         }
       ],
       krw: [
@@ -96,11 +91,6 @@ export const PRODUCTS = [
           label: '스탠다드 1PC ₩99,000 (크티)',
           url: 'https://ctee.kr/item/store/125127',
           primary: true
-        },
-        {
-          label: '프로 멀티팩 2PC ₩129,000 · 옵션 준비 중 (사전 문의)',
-          url: 'https://open.kakao.com/o/swGMGB1i',
-          primary: false
         }
       ]
     }

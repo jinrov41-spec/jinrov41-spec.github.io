@@ -66,13 +66,11 @@ const CHECKOUT_TEXT = {
     'Pro ₩49,000 (크티)': 'Pro ₩49,000 (CTEE)',
     'Team ₩149,000 (크티)': 'Team ₩149,000 (CTEE)',
     '스탠다드 1PC ₩99,000 (크티)': 'Standard 1PC ₩99,000 (CTEE)',
-    '프로 멀티팩 2PC ₩129,000 · 옵션 준비 중 (사전 문의)': 'Pro 2PC ₩129,000 · In preparation (inquire first)'
   },
   ko: {
     'Team 15 Seats ($129)': 'Team 15석 ($129)',
     'Updates ($9/mo)': '업데이트 ($9/월)',
     'Standard 1PC ₩99,000 (CTEE)': '스탠다드 1PC ₩99,000 (크티)',
-    'Pro 2PC ₩129,000 · In preparation (inquire first)': '프로 멀티팩 2PC ₩129,000 · 옵션 준비 중 (사전 문의)'
   }
 };
 
