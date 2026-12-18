@@ -11,6 +11,8 @@ const I18N = {
     downloadResources: '다운로드 자료', customWork: '맞춤 의뢰',
     scaleLog: "계근표 일계표·매입매출원장 자동정리 엑셀", skuService: "엑셀 품목코드 매칭 의뢰",
     ebook: "AI가 쓴 상세페이지, 출시 전 검수 7가지", naverBlog: "네이버 블로그",
+    ebookLatpeed: 'Latpeed에서 전자책 구매', ebookGumroad: 'Gumroad에서 전자책 구매',
+    ebookLanguage: '전자책 본문은 한국어입니다.', ebookGumroadCurrency: 'Gumroad 결제 통화는 결제 화면에서 확인해 주세요.',
     chat: '카톡으로 이야기하기', footer: '직접 쓰려고 만든 작은 프로그램들',
     purchase: '구매 옵션', code: 'GitHub', project: '프로젝트 페이지', krwNotice: '이 상품의 결제는 원화(KRW)입니다.',
     orderdesk: {
@@ -40,6 +42,8 @@ const I18N = {
     downloadResources: 'Downloads', customWork: 'Custom work',
     scaleLog: "Weighbridge daily log and ledger spreadsheet", skuService: "Excel SKU-matching service",
     ebook: "AI-written product pages: 7 checks before launch", naverBlog: "Naver Blog",
+    ebookLatpeed: 'Buy the e-book on Latpeed', ebookGumroad: 'Buy the e-book on Gumroad',
+    ebookLanguage: 'The e-book is written in Korean.', ebookGumroadCurrency: 'Check the currency shown at Gumroad checkout.',
     chat: 'Talk on Kakao', footer: 'Small tools I made to use myself',
     purchase: 'Purchase options', code: 'GitHub', project: 'Project page', krwNotice: 'Checkout for this product is in KRW.',
     orderdesk: {

@@ -139,6 +139,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 }
 .contact-directory a span:last-child { color: var(--muted); font-weight: 550; overflow-wrap: anywhere; }
 .curated-links a > span:first-child { word-break: keep-all; overflow-wrap: anywhere; }
+.ebook-sellers { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1px 9px; padding: 4px 2px 9px; }
+.ebook-sellers > span { font-size: .88rem; font-weight: 750; word-break: keep-all; overflow-wrap: anywhere; }
+.ebook-seller-links { display: flex; flex-wrap: wrap; gap: 0 5px; min-width: 0; }
+.contact-directory .ebook-seller-links a { display: inline-flex; gap: 4px; min-height: 44px; padding: 3px 4px; color: var(--action); font-size: .83rem; text-decoration: underline; text-underline-offset: .2em; }
+.ebook-sellers > small { grid-column: 1 / -1; color: var(--muted); font-size: .78rem; word-break: keep-all; overflow-wrap: anywhere; }
 .site-footer {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding-block: 18px 24px;
   font-size: .83rem; color: var(--muted);
@@ -178,6 +183,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .wordmark-icon { width: 28px; flex-basis: 28px; }
   .wordmark { gap: 4px; }
   .product-actions { gap: 2px 13px; }
+  .ebook-sellers { grid-template-columns: minmax(0, 1fr); padding-block-start: 9px; }
   .hero h1 { font-size: clamp(1.9rem, 8.3vw, 2.5rem); }
   .hero h1:lang(en) { font-size: clamp(2rem, 9vw, 2.65rem); }
 }
