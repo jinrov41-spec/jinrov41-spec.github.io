@@ -48,6 +48,11 @@ export const PRODUCTS = [
           label: 'Pro ₩49,000 (크티)',
           url: 'https://ctee.kr/item/store/125200',
           primary: true
+        },
+        {
+          label: 'Team ₩149,000 (크티)',
+          url: 'https://ctee.kr/item/store/125204',
+          primary: false
         }
       ]
     }
