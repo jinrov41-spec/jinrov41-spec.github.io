@@ -2,21 +2,21 @@ import { PRODUCTS } from './products.js';
 
 const I18N = {
   ko: {
-    skip: '본문 바로가기', workshop: ' 작업실', language: '언어', currency: '결제 통화',
-    heroTag: '1인 개발자 작업실', heroLine1: '반복 작업은 줄이고,', heroLine2: '파일은 내 컴퓨터에.',
-    heroBody: '거래처마다 다른 발주서, 도구마다 다른 AI 설정. 매번 손보기 번거로워 제가 먼저 쓰려고 만들었습니다.',
-    seeTools: '제품과 서비스 보기', toolsTitle: '제품과 서비스', toolsBody: '앱은 샘플로 먼저 써볼 수 있어요.',
-    contactTag: '작업실에 한마디', contactTitle: '아직도 손으로 하는 일이 있나요?',
-    contactBody: '어느 단계에서 자꾸 손이 가는지 알려주세요. 프로그램 사용 질문도 여기로 받습니다.',
+    skip: '본문 바로가기', brand: '진로브 작업실', language: '언어', currency: '결제 통화',
+    heroLine1: '귀찮아서, 못 믿겠어서,', heroLine2: '걍 내가 만듦.',
+    heroBody: '또 손이 가는 일, 그냥 넘기기 찜찜한 것. 직접 만들어보고, 전과 뭐가 달랐는지 남겨요.',
+    seeNotes: '기록부터 보기', notesTitle: '어디가 불편했냐면', toolsTitle: '만든 것', toolsBody: '궁금하면 샘플부터 열어보세요.',
+    contactTitle: '또 하기 싫은 일이 있나요?',
+    contactBody: '뭐가 제일 번거로운지 한마디 남겨주세요. 도구를 쓰다 막힌 것도 여기로 받습니다.',
     downloadResources: '다운로드 자료', customWork: '맞춤 의뢰',
     scaleLog: "계근표 일계표·매입매출원장 자동정리 엑셀", skuService: "엑셀 품목코드 매칭 의뢰",
-    scaleLogChecklist: '계근표 확인법 읽기 · 네이버 블로그',
+    scaleLogChecklist: '계근표 옮겨 적기 전에, 원본에서 확인할 것',
     ebook: "AI가 쓴 상세페이지, 출시 전 검수 7가지", naverBlog: "네이버 블로그",
     ebookLatpeed: 'Latpeed에서 전자책 구매', ebookGumroad: 'Gumroad에서 전자책 구매',
     ebookLanguage: '전자책 본문은 한국어입니다.', ebookGumroadCurrency: 'Gumroad 결제 통화는 결제 화면에서 확인해 주세요.',
-    ebookSample: '검수 예시 읽기 · 네이버 블로그',
-    ebookEnglish: '영어판 PDF · AI 상세페이지 검수', ebookEnglishAria: 'Gumroad에서 영어판 PDF 열기: AI 상세페이지 검수',
-    chat: '카톡으로 이야기하기', footer: '직접 쓰려고 만든 작은 프로그램들',
+    ebookSample: 'AI가 쓴 상세페이지, 올리기 전에 뭘 확인할까?',
+    ebookEnglish: '영어판 PDF · AI 상세페이지 검수', ebookEnglishAria: 'Gumroad에서 영어판 전자책 상품 페이지 보기',
+    chat: '카톡으로 이야기하기', footer: '귀찮아서 시작한 것들',
     purchase: '구매 옵션', code: 'GitHub', project: '프로젝트 페이지', krwNotice: '이 상품의 결제는 원화(KRW)입니다.',
     orderdesk: {
       kind: '발주서 검수 · Windows 11 x64',
@@ -36,21 +36,21 @@ const I18N = {
     }
   },
   en: {
-    skip: 'Skip to main content', workshop: ' workshop', language: 'Language', currency: 'Checkout currency',
-    heroTag: 'An independent software workshop', heroLine1: 'Less busywork.', heroLine2: 'Files stay on your computer.',
-    heroBody: 'Every supplier sends a different spreadsheet. Every AI tool has its own settings. I built the tools I wanted to use myself.',
-    seeTools: 'Explore products and services', toolsTitle: 'Products and services', toolsBody: 'Try the apps with sample data first.',
-    contactTag: 'From your desk to mine', contactTitle: 'Still doing something by hand?',
-    contactBody: 'Tell me which part keeps tripping you up. Questions about the tools are welcome too.',
+    skip: 'Skip to main content', brand: 'Jinrov Workshop', language: 'Language', currency: 'Checkout currency',
+    heroLine1: 'Too tedious to repeat. Too iffy to trust.', heroLine2: 'So I made it myself.',
+    heroBody: 'If a task keeps taking extra steps, or a result just feels off, I try building something and show what actually changed.',
+    seeNotes: 'Read the notes', notesTitle: 'What got in the way', toolsTitle: 'Things I made', toolsBody: 'Curious? Start with a sample.',
+    contactTitle: 'What do you hate doing twice?',
+    contactBody: 'Tell me which bit is a pain. If one of the tools gives you trouble, let me know here too.',
     downloadResources: 'Downloads', customWork: 'Custom work',
     scaleLog: "Weighbridge daily log and ledger spreadsheet", skuService: "Excel SKU-matching service",
-    scaleLogChecklist: 'Read the weighing-sheet checklist · Naver Blog (Korean)',
+    scaleLogChecklist: 'What to check before copying a weighbridge log (Korean)',
     ebook: "AI-written product pages: 7 checks before launch", naverBlog: "Naver Blog",
     ebookLatpeed: 'Buy the e-book on Latpeed', ebookGumroad: 'Buy the e-book on Gumroad',
     ebookLanguage: 'The e-book is written in Korean.', ebookGumroadCurrency: 'Check the currency shown at Gumroad checkout.',
-    ebookSample: 'Read the public blog example (Korean)',
-    ebookEnglish: 'English PDF · AI product page checklist', ebookEnglishAria: 'Open the English PDF on Gumroad: AI product page checklist',
-    chat: 'Talk on Kakao', footer: 'Small tools I made to use myself',
+    ebookSample: 'What to check before publishing an AI-written product page (Korean)',
+    ebookEnglish: 'English PDF · AI product page checklist', ebookEnglishAria: 'View the English e-book on Gumroad',
+    chat: 'Talk on Kakao', footer: 'Things that started with an annoyance',
     purchase: 'Purchase options', code: 'GitHub', project: 'Project page', krwNotice: 'Checkout for this product is in KRW.',
     orderdesk: {
       kind: 'Order review · Windows 11 x64',
@@ -122,7 +122,7 @@ function renderProducts() {
     card.setAttribute('aria-labelledby', 'product-' + product.id);
 
     const top = el('div', 'product-meta');
-    top.append(el('span', 'product-number', product.num), el('span', 'product-kind', copy.kind));
+    top.append(el('span', 'product-kind', copy.kind));
     const title = el('h3', 'product-title', copy.title);
     title.id = 'product-' + product.id;
     const caption = el('p', 'product-caption', copy.caption);
@@ -130,12 +130,16 @@ function renderProducts() {
 
     const tags = el('ul', 'product-tags');
     for (const label of copy.tags) tags.append(el('li', '', label));
-    card.append(top, title, caption, el('p', 'product-description', copy.desc), tags);
+    const intro = el('div', 'product-intro');
+    intro.append(top, title, caption);
+    const body = el('div', 'product-body');
+    body.append(el('p', 'product-description', copy.desc), tags);
+    card.append(intro, body);
 
     const action = el('div', 'product-actions');
-    action.append(externalLink(product.liveUrl, 'button primary', copy.trial));
+    action.append(externalLink(product.liveUrl, 'quiet-link trial-link', copy.trial));
     if (product.repoUrl) action.append(externalLink(product.repoUrl, 'quiet-link', product.id === 'orderdesk' ? dict.project : dict.code));
-    card.append(action);
+    body.append(action);
 
     const options = el('details', 'purchase');
     options.dataset.product = product.id;
@@ -154,7 +158,7 @@ function renderProducts() {
       list.append(li);
     }
     options.append(list);
-    card.append(options);
+    body.append(options);
     next.append(card);
   }
   grid.replaceChildren(next);
@@ -163,6 +167,9 @@ function renderProducts() {
 function update() {
   const dict = I18N[state.lang];
   document.documentElement.lang = state.lang;
+  document.title = state.lang === 'ko'
+    ? '진로브 작업실 | 귀찮아서, 못 믿겠어서, 걍 내가 만듦.'
+    : 'Jinrov Workshop | So I made it myself.';
   for (const [name, button] of Object.entries(langBtns)) button.setAttribute('aria-pressed', String(name === state.lang));
   for (const [name, button] of Object.entries(currencyBtns)) button.setAttribute('aria-pressed', String(name === state.currency));
   document.querySelectorAll('[data-i18n]').forEach(node => { node.textContent = dict[node.dataset.i18n]; });
