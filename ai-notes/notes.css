@@ -1,0 +1,18 @@
+.reading{max-width:44rem;margin-block:clamp(2rem,6vw,4.3rem);overflow-wrap:anywhere;word-break:keep-all}
+.reading h1{max-width:17em;font-size:clamp(2.05rem,5.5vw,3.8rem);line-height:1.17;letter-spacing:-.04em;text-wrap:balance}
+.reading h2{font-size:clamp(1.32rem,3vw,1.65rem);line-height:1.35;letter-spacing:-.03em}
+.intro{color:var(--muted);font-size:clamp(1rem,2vw,1.12rem);margin:.9rem 0 2rem}
+.reading section,.reading details{border-top:1px solid var(--line);margin-block:1.7rem 0;padding-top:1.2rem}
+.reading section p,.reading details p{margin-block:.65rem 0}
+.reading a:not(.note-list a),.site-footer a{color:var(--accent)}
+.preview{font-size:.8rem;color:var(--muted)}
+.back,.site-footer a,.reading details li a{min-height:44px;display:inline-flex;align-items:center}
+.back{margin-bottom:.6rem}
+.reading details summary{cursor:pointer;padding:.7rem 0;min-height:44px;font-weight:720}
+.reading details ul{padding-inline-start:1.2rem}
+.prompt{margin:1rem 0;padding:clamp(.85rem,3vw,1.25rem);background:var(--wash)}
+.prompt #prompt-text{margin:0;user-select:text}
+.copy-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .65rem}
+.copy-controls:has(button:not([hidden])){margin-top:.75rem}
+#copy-prompt:not([hidden]){min-height:44px;cursor:pointer;background:var(--paper);border:1px solid var(--rule);border-radius:.25rem;padding:0 .85rem;font-weight:700}
+#copy-status{font-size:.87rem;color:var(--muted)}
