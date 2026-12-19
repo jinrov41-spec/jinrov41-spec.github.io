@@ -144,7 +144,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .ebook-seller-links { display: flex; flex-wrap: wrap; gap: 0 5px; min-width: 0; }
 .contact-directory .ebook-seller-links a { display: inline-flex; gap: 4px; min-height: 44px; padding: 3px 4px; color: var(--action); font-size: .83rem; text-decoration: underline; text-underline-offset: .2em; }
 .ebook-sellers > small { grid-column: 1 / -1; color: var(--muted); font-size: .78rem; word-break: keep-all; overflow-wrap: anywhere; }
-.contact-directory .ebook-sample { grid-column: 1 / -1; display: flex; justify-self: start; min-height: 44px; color: var(--action); font-size: .78rem; font-weight: 550; text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+.contact-directory .ebook-sample, .contact-directory .scale-checklist { grid-column: 1 / -1; display: flex; justify-self: start; min-height: 44px; color: var(--action); font-size: .78rem; font-weight: 550; text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+.contact-directory .scale-checklist { width: fit-content; max-width: 100%; }
 .site-footer {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding-block: 18px 24px;
   font-size: .83rem; color: var(--muted);
