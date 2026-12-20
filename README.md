@@ -12,7 +12,8 @@
 - **내 진짜 시급 팩폭 계산기** — 월 실수령액에 야근·주말근무·통근 시간까지 넣고 다시 계산한 진짜 시급, 2026 최저시급(10,320원) 대비 배수, 커피·치킨 환산, 6단계 팩폭 등급과 결과 카드 PNG 저장: https://jinrov41-spec.github.io/tools/real-hourly/
 - **로비의 오늘의 팩폭 운세** — 날짜·닉네임·생년월일(또는 띠/별자리)·오늘 기분으로 뽑는 결정론적 오늘의 운세. 한 줄 팩폭, 재물운·직장/학업운·인간관계운, 피해야 할 유형, 행운템, 부자 될 확률과 결과 카드 PNG 저장: https://jinrov41-spec.github.io/tools/rovy-fortune/
 - **로비의 연말정산 D-10 더 돌려받기 계산기** — 2026년 귀속 연말정산 마감 D-10. 총급여, 연금저축·IRP 납입액, 신용카드 vs 체크카드·현금영수증 사용액, 월세·고향사랑기부금만 넣으면 남은 10일 더 돌려받을 수 있는 돈, 오늘 바로 할 일 3가지, 로비 세무사의 팩폭 등급과 결과 카드 PNG 저장: https://jinrov41-spec.github.io/tools/rovy-yearend/
-  - 세 도구 모두 설치·가입·외부 전송 없이 브라우저에서만 동작하며, 하단에서 YouTube @jinrov72 (https://www.youtube.com/@jinrov72)로 연결됩니다.
+- **로비의 구독료 누수 탐지기** — 넷플릭스·티빙·유튜브 프리미엄·멜론·ChatGPT·쿠팡 와우 같은 구독을 칩으로 고르거나 직접 추가하고 사용 빈도(매일/가끔/안 씀)만 1탭으로 찍으면 월 총 구독료, 1년에 새는 돈, 치킨 N마리·해외항공권 N% 환산, 탐정 로비의 팩폭 등급(Lv.1~6), 오늘 해지하면 아끼는 돈 TOP 3와 결과 카드 PNG 저장(금액·이름 숨김 익명 공유 토글 포함): https://jinrov41-spec.github.io/tools/rovy-subleak/
+  - 네 도구 모두 설치·가입·외부 전송 없이 브라우저에서만 동작하며, 하단에서 YouTube @jinrov72 (https://www.youtube.com/@jinrov72)로 연결됩니다.
 
 ## 만든 것 · 로비 스토어 (01~03)
 
@@ -71,7 +72,7 @@
 - **RuleMint** (04, v1.0.1) — AI agent security auditor, token profiler, and 6-tool rule compiler. Free browser workbench: https://rulemint.vercel.app/ · Pro $39 one-time, Team $129.
 - **OrderDesk (발주데스크)** (05, v0.1.1-rc.10) — Offline Windows app that audits supplier Excel orders and publishes transaction statement PDFs and summary workbooks. Free browser trial: https://jinrov41-spec.github.io/Revenue72/#sandbox · Standard 1 PC plan ₩99,000.
 - **Launch OS** (06, v1.0.0, $29) — Offline pre-launch toolkit for digital products: fee and payout calculator, price ladder, 24-item checklist, 7-day plan, claims linter, Python CLI, and Claude Code skills. https://jinrov.gumroad.com/l/launch-os
-- Free playground (tools in Korean, link to YouTube @jinrov72): Real Hourly Wage Roast Calculator (https://jinrov41-spec.github.io/tools/real-hourly/), Rovy’s Daily Roast Fortune (https://jinrov41-spec.github.io/tools/rovy-fortune/), Rovy’s Year-End Tax Refund D-10 Calculator (https://jinrov41-spec.github.io/tools/rovy-yearend/).
+- Free playground (tools in Korean, link to YouTube @jinrov72): Real Hourly Wage Roast Calculator (https://jinrov41-spec.github.io/tools/real-hourly/), Rovy’s Daily Roast Fortune (https://jinrov41-spec.github.io/tools/rovy-fortune/), Rovy’s Year-End Tax Refund D-10 Calculator (https://jinrov41-spec.github.io/tools/rovy-yearend/), Rovy’s Subscription Leak Detector (https://jinrov41-spec.github.io/tools/rovy-subleak/).
 - Free tools & notes: AI Practice Notes (https://jinrov41-spec.github.io/ai-notes/), Jelly Price Calculator (https://jinrov41-spec.github.io/tools/jelly-calculator/).
 - Downloads: Scale-log Excel workbook (₩19,000), 「AI가 쓴 상세페이지, 출시 전 검수 7가지」 Korean PDF (₩9,900), and the English PDF 「Before You Ship: 7 Checks for an AI-Written Product Page」 ($7, https://jinrov.gumroad.com/l/vkyevz).
 
