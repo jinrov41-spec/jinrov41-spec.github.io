@@ -49,11 +49,6 @@ export const PRODUCTS = [
           label: 'Team 15 Seats ($129)',
           url: 'https://buy.polar.sh/polar_cl_nmzaPgdQc0LLTVxiWMuVBFameU1zq9sUb5aSh19qw8r',
           primary: false
-        },
-        {
-          label: 'Updates ($9/mo)',
-          url: 'https://buy.polar.sh/polar_cl_bZQfZ1XL9wblpZHK3vPBySfRVJgnJ0XQfAnEW16ITix',
-          primary: false
         }
       ],
       krw: [

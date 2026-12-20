@@ -11,7 +11,7 @@
   - 무료 워크벤치: https://rulemint.vercel.app/
   - GitHub Pages 미러: https://jinrov41-spec.github.io/rulemint/
   - 저장소: https://github.com/jinrov41-spec/rulemint
-  - 구매: Pro $39 1회 결제 (크티 ₩49,000 https://ctee.kr/item/store/125200) · Team $129 (크티 ₩149,000 https://ctee.kr/item/store/125204) · 선택 업데이트 구독 월 $9
+  - 구매: Pro $39 1회 결제 (크티 ₩49,000 https://ctee.kr/item/store/125200) · Team $129 (크티 ₩149,000 https://ctee.kr/item/store/125204)
 - **발주데스크 (OrderDesk)** (v0.1.1-rc.10) — 거래처 발주서 엑셀을 검수하고 거래명세서 PDF·정리 엑셀을 PC 오프라인에서 발행하는 Windows 11 도구입니다.
   - 무료 브라우저 체험: https://jinrov41-spec.github.io/Revenue72/#sandbox
   - 저장소·안내 페이지: https://github.com/jinrov41-spec/Revenue72
@@ -48,7 +48,7 @@
 
 **Jinrov Workshop** is the public hub for local-first tools built by a Korean indie maker.
 
-- **RuleMint** (v1.0.1) — AI agent security auditor, token profiler, and 6-tool rule compiler. Free browser workbench: https://rulemint.vercel.app/ · Pro $39 one-time, Team $129, optional updates $9/month.
+- **RuleMint** (v1.0.1) — AI agent security auditor, token profiler, and 6-tool rule compiler. Free browser workbench: https://rulemint.vercel.app/ · Pro $39 one-time, Team $129.
 - **OrderDesk (발주데스크)** (v0.1.1-rc.10) — Offline Windows app that audits supplier Excel orders and publishes transaction statement PDFs and summary workbooks. Free browser trial: https://jinrov41-spec.github.io/Revenue72/#sandbox · Standard 1 PC plan ₩99,000.
 - **Launch OS** (v1.0.0, $29) — Offline pre-launch toolkit for digital products: fee and payout calculator, price ladder, 24-item checklist, 7-day plan, claims linter, Python CLI, and Claude Code skills. https://jinrov.gumroad.com/l/launch-os
 - Free tools: AI Practice Notes (https://jinrov41-spec.github.io/ai-notes/), Jelly Price Calculator (https://jinrov41-spec.github.io/tools/jelly-calculator/).

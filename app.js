@@ -103,7 +103,6 @@ const CHECKOUT_TEXT = {
   },
   ko: {
     'Team 15 Seats ($129)': 'Team 15석 ($129)',
-    'Updates ($9/mo)': '업데이트 ($9/월)',
     'Standard 1PC ₩99,000 (CTEE)': '스탠다드 1PC ₩99,000 (크티)',
   }
 };
