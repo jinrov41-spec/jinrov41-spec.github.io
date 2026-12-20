@@ -62,6 +62,14 @@ const I18N = {
       desc: '설치·가입 없이 HTML 파일 하나로 여는 2027년 루틴·습관 트래커입니다. 오늘의 체크리스트와 연속 달성, 2027년 365일 잔디 히트맵, 달성률에 따라 바뀌는 로비 표정 5종, 주간·월간 인증샷 PNG 카드, JSON·CSV 백업까지 오프라인에서 동작합니다.',
       tags: ['설치·가입 없는 HTML 1개', '365일 잔디 히트맵', '로비 표정 5종 · PNG 카드'],
       trial: 'Gumroad 상품 페이지'
+    },
+    'rovy-wallpaper-pack': {
+      kind: '픽셀 배경화면·스티커 · PNG 18종',
+      title: '로비 픽셀 배경화면 & 스티커 팩',
+      caption: '모바일 9:16 · PC 16:9 6종 + 투명 스티커 12종',
+      desc: '모바일 9:16(1080×1920)과 PC 16:9(1920×1080) 고화질 배경화면 6종, 흰 테두리가 있는 투명 PNG 다꾸·굿노트 스티커 12종(512×512)으로 총 18종 PNG를 담았습니다. 1회 결제로 바로 내려받습니다.',
+      tags: ['모바일·PC 배경화면 6종', '투명 PNG 스티커 12종', '총 18종 PNG · 1회 결제'],
+      trial: 'Gumroad 상품 페이지'
     }
   },
   en: {
@@ -125,6 +133,14 @@ const I18N = {
       desc: 'A 2027 routine and habit tracker that opens from a single HTML file — no install, no sign-up. Daily checklist and streaks, a 365-day grass heatmap, 5 reactive Rovy poses, weekly and monthly PNG proof cards, and JSON/CSV backups, all offline in your browser.',
       tags: ['Single HTML, no sign-up', '365-day grass heatmap', '5 Rovy poses · PNG cards'],
       trial: 'View on Gumroad'
+    },
+    'rovy-wallpaper-pack': {
+      kind: 'Pixel wallpapers & stickers · 18 PNGs',
+      title: 'Rovy Pixel Wallpaper & Sticker Pack',
+      caption: '6 mobile 9:16 & desktop 16:9 + 12 transparent stickers',
+      desc: '18 PNG files in one ZIP: 6 high-resolution wallpapers (3 mobile 9:16 at 1080×1920, 3 desktop 16:9 at 1920×1080) and 12 transparent 512×512 stickers with white die-cut borders. One-time purchase, instant download.',
+      tags: ['6 wallpapers · mobile & desktop', '12 transparent PNG stickers', '18 PNGs · one-time purchase'],
+      trial: 'View on Gumroad'
     }
   }
 };
@@ -135,6 +151,7 @@ const CHECKOUT_TEXT = {
     'Team ₩149,000 (크티)': 'Team ₩149,000 (CTEE)',
     '스탠다드 1PC ₩99,000 (크티)': 'Standard 1PC ₩99,000 (CTEE)',
     '크티 ₩3,900': 'CTEE ₩3,900',
+    '크티 ₩2,900': 'CTEE ₩2,900',
   },
   ko: {
     'Team 15 Seats ($129)': 'Team 15석 ($129)',

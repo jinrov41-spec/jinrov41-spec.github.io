@@ -215,5 +215,55 @@ export const PRODUCTS = [
         }
       ]
     }
+  },
+  {
+    id: 'rovy-wallpaper-pack',
+    num: '05',
+    version: 'v1.0.0',
+    name: { en: 'Rovy Pixel Wallpaper & Sticker Pack', ko: '로비 픽셀 배경화면 & 스티커 팩' },
+    makerNote: {
+      en: 'Rovy the black cat, glasses on, in warm pixel art. Six wallpapers for phone and PC, plus a dozen transparent stickers made for diaries and notes.',
+      ko: '둥근 금테 안경 쓴 검은 고양이 로비를 따뜻한 픽셀 화풍으로 담았습니다. 폰과 PC 배경화면 6종에 다꾸·굿노트용 투명 스티커 12종을 더한 팩입니다.'
+    },
+    description: {
+      en: '18 PNG files in one ZIP: 6 high-resolution wallpapers (3 mobile 9:16 at 1080×1920, 3 desktop 16:9 at 1920×1080) and 12 transparent 512×512 stickers with white die-cut borders. One-time purchase, instant download.',
+      ko: '모바일 9:16(1080×1920)과 PC 16:9(1920×1080) 고화질 배경화면 6종, 흰 테두리가 있는 투명 PNG 다꾸·굿노트 스티커 12종(512×512)으로 총 18종 PNG를 담았습니다. 1회 결제로 바로 내려받습니다.'
+    },
+    tags: [
+      { en: '6 wallpapers · mobile & desktop', ko: '모바일·PC 배경화면 6종' },
+      { en: '12 transparent PNG stickers', ko: '투명 PNG 스티커 12종' },
+      { en: '18 PNGs · one-time purchase', ko: '총 18종 PNG · 1회 결제' }
+    ],
+    liveUrl: 'https://jinrov.gumroad.com/l/rovy-wallpaper-sticker-pack',
+    liveLabel: { en: 'View on Gumroad', ko: 'Gumroad 상품 페이지' },
+    preview: {
+      src: './assets/preview-rovy-wallpaper-pack.webp',
+      width: 640,
+      height: 400,
+      alt: {
+        en: 'Rovy Pixel Wallpaper & Sticker Pack preview showing six cozy black-cat wallpapers in desktop and mobile sizes.',
+        ko: '로비 픽셀 배경화면 & 스티커 팩 미리보기. 데스크톱과 모바일 크기의 검은 고양이 로비 배경화면 6종이 보입니다.'
+      }
+    },
+    summaryPrice: {
+      usd: { amount: '$2', from: false },
+      krw: { amount: '₩2,900', from: false }
+    },
+    checkout: {
+      usd: [
+        {
+          label: 'Gumroad ($2)',
+          url: 'https://jinrov.gumroad.com/l/rovy-wallpaper-sticker-pack',
+          primary: true
+        }
+      ],
+      krw: [
+        {
+          label: '크티 ₩2,900',
+          url: 'https://ctee.kr/item/store/131625',
+          primary: true
+        }
+      ]
+    }
   }
 ];

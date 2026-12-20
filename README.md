@@ -20,6 +20,8 @@
   - https://jinrov.gumroad.com/l/launch-os
 - **2027 로비의 새해 루틴·습관 트래커** (v1.0.0, 크티 ₩3,900 / Gumroad $3) — 설치·가입 없는 단일 HTML 파일로 여는 2027년 루틴·습관 트래커입니다. 오늘의 체크리스트와 연속 달성, 2027년 365일 잔디 히트맵, 달성률에 따라 바뀌는 로비 표정 5종, 주간·월간 인증샷 PNG 카드, JSON·CSV 백업을 담았습니다.
   - 크티(₩3,900): https://ctee.kr/item/store/131476 · Gumroad($3): https://jinrov.gumroad.com/l/rovy-2027-routine
+- **로비 픽셀 배경화면 & 스티커 팩** (v1.0.0, 크티 ₩2,900 / Gumroad $2) — 모바일 9:16(1080×1920)·PC 16:9(1920×1080) 고화질 배경화면 6종과 흰 테두리 투명 PNG 다꾸·굿노트 스티커 12종(512×512), 총 18종 PNG를 담은 디지털 팩입니다.
+  - 크티(₩2,900): https://ctee.kr/item/store/131625 · Gumroad($2): https://jinrov.gumroad.com/l/rovy-wallpaper-sticker-pack
 
 ## 무료 도구·기록
 
@@ -57,6 +59,7 @@
 - **OrderDesk (발주데스크)** (v0.1.1-rc.10) — Offline Windows app that audits supplier Excel orders and publishes transaction statement PDFs and summary workbooks. Free browser trial: https://jinrov41-spec.github.io/Revenue72/#sandbox · Standard 1 PC plan ₩99,000.
 - **Launch OS** (v1.0.0, $29) — Offline pre-launch toolkit for digital products: fee and payout calculator, price ladder, 24-item checklist, 7-day plan, claims linter, Python CLI, and Claude Code skills. https://jinrov.gumroad.com/l/launch-os
 - **Rovy’s 2027 New Year Routine & Habit Tracker** (v1.0.0, ₩3,900 / $3) — Single offline HTML file for 2027 routines and habits: daily checklist and streaks, 365-day grass heatmap, 5 reactive Rovy poses, weekly/monthly PNG proof cards, and JSON/CSV backups. https://jinrov.gumroad.com/l/rovy-2027-routine ($3) · https://ctee.kr/item/store/131476 (₩3,900)
+- **Rovy Pixel Wallpaper & Sticker Pack** (v1.0.0, ₩2,900 / $2) — 18 PNGs in one ZIP: 6 high-resolution wallpapers (3 mobile 9:16, 3 desktop 16:9) and 12 transparent PNG stickers with white die-cut borders. https://jinrov.gumroad.com/l/rovy-wallpaper-sticker-pack ($2) · https://ctee.kr/item/store/131625 (₩2,900)
 - Free tools: AI Practice Notes (https://jinrov41-spec.github.io/ai-notes/), Jelly Price Calculator (https://jinrov41-spec.github.io/tools/jelly-calculator/), Real Hourly Wage Roast Calculator (https://jinrov41-spec.github.io/tools/real-hourly/), Rovy’s Daily Roast Fortune (https://jinrov41-spec.github.io/tools/rovy-fortune/). The two Rovy playground tools are in Korean and link to YouTube @jinrov72.
 - Downloads: Scale-log Excel workbook (₩19,000), 「AI가 쓴 상세페이지, 출시 전 검수 7가지」 Korean PDF (₩9,900), and the English PDF 「Before You Ship: 7 Checks for an AI-Written Product Page」 ($7, https://jinrov.gumroad.com/l/vkyevz).
 
