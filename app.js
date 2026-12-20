@@ -20,6 +20,7 @@ const I18N = {
     ebookEnglish: '영어판 PDF · AI 상세페이지 검수', ebookEnglishAria: 'Gumroad에서 영어판 전자책 상품 페이지 보기',
     chat: '카톡으로 이야기하기', footer: '귀찮아서 시작한 것들',
     purchase: '구매 옵션', code: 'GitHub', project: '프로젝트 페이지', krwNotice: '이 상품의 결제는 원화(KRW)입니다.',
+    previewOpen: '미리보기 크게 보기', previewClose: '닫기', priceFrom: '{price}~',
     usdNotice: '이 상품은 달러(USD) 기준이며, Gumroad 결제 화면에 표시되는 통화로 결제됩니다.',
     'launch-os': {
       kind: '출시 툴킷 · 오프라인 + Claude Code',
@@ -65,6 +66,7 @@ const I18N = {
     ebookEnglish: 'English PDF · AI product page checklist', ebookEnglishAria: 'View the English e-book on Gumroad',
     chat: 'Talk on Kakao', footer: 'Things that started with an annoyance',
     purchase: 'Purchase options', code: 'GitHub', project: 'Project page', krwNotice: 'Checkout for this product is in KRW.',
+    previewOpen: 'enlarge preview', previewClose: 'Close', priceFrom: 'from {price}',
     usdNotice: 'This product is priced in USD. Gumroad shows the equivalent in your currency at checkout.',
     'launch-os': {
       kind: 'Launch toolkit · Offline + Claude Code',
@@ -111,6 +113,10 @@ const state = { lang, currency: lang === 'ko' ? 'krw' : 'usd', currencyTouched: 
 const grid = document.getElementById('productsGrid');
 const langBtns = { ko: document.getElementById('langKoBtn'), en: document.getElementById('langEnBtn') };
 const currencyBtns = { krw: document.getElementById('currKrwBtn'), usd: document.getElementById('currUsdBtn') };
+const previewDialog = document.getElementById('previewDialog');
+const previewDialogTitle = document.getElementById('previewDialogTitle');
+const previewDialogImage = document.getElementById('previewDialogImage');
+const previewDialogClose = document.getElementById('previewDialogClose');
 
 function el(tag, className = '', text) {
   const node = document.createElement(tag);
@@ -133,6 +139,28 @@ function externalLink(href, className, text, arrow = '↗') {
   return a;
 }
 
+function openPreview(product) {
+  const copy = I18N[state.lang][product.id];
+  previewDialogTitle.textContent = copy.title;
+  previewDialogImage.src = product.preview.src;
+  previewDialogImage.alt = product.preview.alt[state.lang];
+  if (typeof previewDialog.showModal === 'function') {
+    if (!previewDialog.open) previewDialog.showModal();
+  } else {
+    previewDialog.setAttribute('open', '');
+  }
+}
+
+function closePreview() {
+  if (typeof previewDialog.close === 'function') previewDialog.close();
+  else previewDialog.removeAttribute('open');
+}
+
+previewDialogClose.addEventListener('click', closePreview);
+previewDialog.addEventListener('click', event => {
+  if (event.target === previewDialog) closePreview();
+});
+
 function renderProducts() {
   const dict = I18N[state.lang];
   const openProducts = new Set([...grid.querySelectorAll('details[open]')].map(node => node.dataset.product));
@@ -154,6 +182,24 @@ function renderProducts() {
     for (const label of copy.tags) tags.append(el('li', '', label));
     const intro = el('div', 'product-intro');
     intro.append(top, title, caption);
+    if (product.preview) {
+      const figure = el('figure', 'product-preview');
+      const trigger = el('button', 'preview-button');
+      trigger.type = 'button';
+      trigger.setAttribute('aria-haspopup', 'dialog');
+      trigger.setAttribute('aria-label', copy.title + ' ' + dict.previewOpen);
+      const img = document.createElement('img');
+      img.src = product.preview.src;
+      img.alt = product.preview.alt[state.lang];
+      img.width = product.preview.width;
+      img.height = product.preview.height;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      trigger.append(img);
+      trigger.addEventListener('click', () => openPreview(product));
+      figure.append(trigger);
+      intro.append(figure);
+    }
     const body = el('div', 'product-body');
     body.append(el('p', 'product-description', copy.desc), tags);
     card.append(intro, body);
@@ -167,7 +213,11 @@ function renderProducts() {
     options.dataset.product = product.id;
     options.open = openProducts.has(product.id);
     const summary = el('summary', 'purchase-summary');
-    summary.append(el('span', '', dict.purchase));
+    const summaryLabel = el('span', 'purchase-label');
+    summaryLabel.append(el('span', '', dict.purchase + ' · '));
+    const summaryPrice = product.summaryPrice[state.currency];
+    summaryLabel.append(el('span', 'purchase-price', summaryPrice.from ? dict.priceFrom.replace('{price}', summaryPrice.amount) : summaryPrice.amount));
+    summary.append(summaryLabel);
     const plus = el('span', 'summary-icon');
     plus.setAttribute('aria-hidden', 'true');
     summary.append(plus);

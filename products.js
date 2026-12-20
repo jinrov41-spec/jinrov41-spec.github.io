@@ -25,6 +25,19 @@ export const PRODUCTS = [
     liveUrl: 'https://rulemint.vercel.app/',
     liveLabel: { en: 'Try Free', ko: '무료로 써보기' },
     repoUrl: 'https://github.com/jinrov41-spec/rulemint',
+    preview: {
+      src: './assets/preview-rulemint.webp',
+      width: 640,
+      height: 400,
+      alt: {
+        en: 'RuleMint local workbench showing a config editor beside the security and token audit panel.',
+        ko: 'RuleMint 로컬 워크벤치 화면. 설정 파일 편집기 옆에 보안·토큰 감사 결과가 표시됩니다.'
+      }
+    },
+    summaryPrice: {
+      usd: { amount: '$39', from: true },
+      krw: { amount: '₩49,000', from: true }
+    },
     checkout: {
       usd: [
         {
@@ -78,6 +91,19 @@ export const PRODUCTS = [
     liveUrl: 'https://jinrov41-spec.github.io/Revenue72/#sandbox',
     liveLabel: { en: 'Free Browser Trial', ko: '무료 체험하기' },
     repoUrl: 'https://github.com/jinrov41-spec/Revenue72',
+    preview: {
+      src: './assets/preview-orderdesk.webp',
+      width: 640,
+      height: 400,
+      alt: {
+        en: 'OrderDesk dashboard showing first-order setup steps and shipment summary cards.',
+        ko: '발주데스크 거래 분석 대시보드 화면. 첫 발주 작업 안내와 출고 현황 카드가 보입니다.'
+      }
+    },
+    summaryPrice: {
+      usd: { amount: '₩99,000', from: false },
+      krw: { amount: '₩99,000', from: false }
+    },
     checkout: {
       usd: [
         {
@@ -115,6 +141,19 @@ export const PRODUCTS = [
     ],
     liveUrl: 'https://jinrov.gumroad.com/l/launch-os',
     liveLabel: { en: 'View on Gumroad', ko: 'Gumroad 상품 페이지' },
+    preview: {
+      src: './assets/preview-launch-os.webp',
+      width: 640,
+      height: 400,
+      alt: {
+        en: 'Launch OS price check screen with the Gumroad fee and payout calculator and the price ladder table.',
+        ko: 'Launch OS 가격 점검 화면. Gumroad 수수료·실수령액 계산기와 가격 사다리 표가 보입니다.'
+      }
+    },
+    summaryPrice: {
+      usd: { amount: '$29', from: false },
+      krw: { amount: '$29', from: false }
+    },
     checkout: {
       usd: [
         {
