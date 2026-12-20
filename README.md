@@ -2,34 +2,37 @@
 
 귀찮아서, 못 믿겠어서, 직접 만든 도구와 기록을 모은 공식 허브입니다.
 
+허브는 **로비(Rovy) 중심**으로 구성됩니다. 상단에는 `🐾 로비의 무료 놀이터`와 `로비 스토어(01~02)`가 바로 이어지고, 실무·개발 도구(RuleMint·발주데스크·Launch OS)는 하단의 `그 외 작업물 · Archive`(기본 펼침, 접기 가능)에 모여 있습니다.
+
 - 공개 페이지: https://jinrov41-spec.github.io/
 - 이메일: jinrov72@gmail.com
 
-## 만든 것
+## 🐾 로비의 무료 놀이터 (상단)
 
-- **RuleMint** (v1.0.1) — CLAUDE.md, AGENTS.md, .cursor/rules, SKILL.md, mcp.json을 브라우저 안에서만 검사하는 AI 에이전트 보안·토큰 점검 도구입니다. 단일 YAML로 6개 AI 도구 규칙을 컴파일합니다.
+- **내 진짜 시급 팩폭 계산기** — 월 실수령액에 야근·주말근무·통근 시간까지 넣고 다시 계산한 진짜 시급, 2026 최저시급(10,320원) 대비 배수, 커피·치킨 환산, 6단계 팩폭 등급과 결과 카드 PNG 저장: https://jinrov41-spec.github.io/tools/real-hourly/
+- **로비의 오늘의 팩폭 운세** — 날짜·닉네임·생년월일(또는 띠/별자리)·오늘 기분으로 뽑는 결정론적 오늘의 운세. 한 줄 팩폭, 재물운·직장/학업운·인간관계운, 피해야 할 유형, 행운템, 부자 될 확률과 결과 카드 PNG 저장: https://jinrov41-spec.github.io/tools/rovy-fortune/
+  - 두 도구 모두 설치·가입·외부 전송 없이 브라우저에서만 동작하며, 하단에서 YouTube @jinrov72 (https://www.youtube.com/@jinrov72)로 연결됩니다.
+
+## 만든 것 · 로비 스토어 (01~02)
+
+- **01 · 2027 로비의 새해 루틴·습관 트래커** (v1.0.0, 크티 ₩3,900 / Gumroad $3) — 설치·가입 없는 단일 HTML 파일로 여는 2027년 루틴·습관 트래커입니다. 오늘의 체크리스트와 연속 달성, 2027년 365일 잔디 히트맵, 달성률에 따라 바뀌는 로비 표정 5종, 주간·월간 인증샷 PNG 카드, JSON·CSV 백업을 담았습니다.
+  - 크티(₩3,900): https://ctee.kr/item/store/131476 · Gumroad($3): https://jinrov.gumroad.com/l/rovy-2027-routine
+- **02 · 로비 픽셀 배경화면 & 스티커 팩** (v1.0.0, 크티 ₩2,900 / Gumroad $2) — 모바일 9:16(1080×1920)·PC 16:9(1920×1080) 고화질 배경화면 6종과 흰 테두리 투명 PNG 다꾸·굿노트 스티커 12종(512×512), 총 18종 PNG를 담은 디지털 팩입니다.
+  - 크티(₩2,900): https://ctee.kr/item/store/131625 · Gumroad($2): https://jinrov.gumroad.com/l/rovy-wallpaper-sticker-pack
+
+## 그 외 작업물 · Archive (03~05, 하단 · 기본 펼침)
+
+- **03 · RuleMint** (v1.0.1) — CLAUDE.md, AGENTS.md, .cursor/rules, SKILL.md, mcp.json을 브라우저 안에서만 검사하는 AI 에이전트 보안·토큰 점검 도구입니다. 단일 YAML로 6개 AI 도구 규칙을 컴파일합니다.
   - 무료 워크벤치: https://rulemint.vercel.app/
   - GitHub Pages 미러: https://jinrov41-spec.github.io/rulemint/
   - 저장소: https://github.com/jinrov41-spec/rulemint
   - 구매: Pro $39 1회 결제 (크티 ₩49,000 https://ctee.kr/item/store/125200) · Team $129 (크티 ₩149,000 https://ctee.kr/item/store/125204)
-- **발주데스크 (OrderDesk)** (v0.1.1-rc.10) — 거래처 발주서 엑셀을 검수하고 거래명세서 PDF·정리 엑셀을 PC 오프라인에서 발행하는 Windows 11 도구입니다.
+- **04 · 발주데스크 (OrderDesk)** (v0.1.1-rc.10) — 거래처 발주서 엑셀을 검수하고 거래명세서 PDF·정리 엑셀을 PC 오프라인에서 발행하는 Windows 11 도구입니다.
   - 무료 브라우저 체험: https://jinrov41-spec.github.io/Revenue72/#sandbox
   - 저장소·안내 페이지: https://github.com/jinrov41-spec/Revenue72
   - 구매: 스탠다드 1PC ₩99,000 (크티 https://ctee.kr/item/store/125127)
-- **Launch OS** (v1.0.0, $29) — 디지털 상품을 올리기 전 20분 점검용 오프라인 툴킷입니다. Gumroad 수수료·한국 정산 계산기, 가격 사다리, 24개 체크리스트, 7일 플랜, 위험 문구 검사기, Python CLI, Claude Code 스킬을 담았습니다.
+- **05 · Launch OS** (v1.0.0, $29) — 디지털 상품을 올리기 전 20분 점검용 오프라인 툴킷입니다. Gumroad 수수료·한국 정산 계산기, 가격 사다리, 24개 체크리스트, 7일 플랜, 위험 문구 검사기, Python CLI, Claude Code 스킬을 담았습니다.
   - https://jinrov.gumroad.com/l/launch-os
-- **2027 로비의 새해 루틴·습관 트래커** (v1.0.0, 크티 ₩3,900 / Gumroad $3) — 설치·가입 없는 단일 HTML 파일로 여는 2027년 루틴·습관 트래커입니다. 오늘의 체크리스트와 연속 달성, 2027년 365일 잔디 히트맵, 달성률에 따라 바뀌는 로비 표정 5종, 주간·월간 인증샷 PNG 카드, JSON·CSV 백업을 담았습니다.
-  - 크티(₩3,900): https://ctee.kr/item/store/131476 · Gumroad($3): https://jinrov.gumroad.com/l/rovy-2027-routine
-- **로비 픽셀 배경화면 & 스티커 팩** (v1.0.0, 크티 ₩2,900 / Gumroad $2) — 모바일 9:16(1080×1920)·PC 16:9(1920×1080) 고화질 배경화면 6종과 흰 테두리 투명 PNG 다꾸·굿노트 스티커 12종(512×512), 총 18종 PNG를 담은 디지털 팩입니다.
-  - 크티(₩2,900): https://ctee.kr/item/store/131625 · Gumroad($2): https://jinrov.gumroad.com/l/rovy-wallpaper-sticker-pack
-
-## 무료 도구·기록
-
-- **AI 실습노트** — 직접 써 본 질문과 답을 원본에서 확인하는 방법: https://jinrov41-spec.github.io/ai-notes/
-- **젤리값 계산기** — 배송비 포함 총액과 100g당 가격을 비교하는 생활 도구 (입력값 전송·저장 없음): https://jinrov41-spec.github.io/tools/jelly-calculator/
-- **내 진짜 시급 팩폭 계산기** (🐾 로비의 무료 놀이터) — 월 실수령액에 야근·주말근무·통근 시간까지 넣고 다시 계산한 진짜 시급, 2026 최저시급(10,320원) 대비 배수, 커피·치킨 환산, 6단계 팩폭 등급과 결과 카드 PNG 저장: https://jinrov41-spec.github.io/tools/real-hourly/
-- **로비의 오늘의 팩폭 운세** (🐾 로비의 무료 놀이터) — 날짜·닉네임·생년월일(또는 띠/별자리)·오늘 기분으로 뽑는 결정론적 오늘의 운세. 한 줄 팩폭, 재물운·직장/학업운·인간관계운, 피해야 할 유형, 행운템, 부자 될 확률과 결과 카드 PNG 저장: https://jinrov41-spec.github.io/tools/rovy-fortune/
-  - 두 도구 모두 설치·가입·외부 전송 없이 브라우저에서만 동작하며, 하단에서 YouTube @jinrov72 (https://www.youtube.com/@jinrov72)로 연결됩니다.
 
 ## 다운로드 자료
 
@@ -38,11 +41,15 @@
 - **영어판 PDF 「Before You Ship: 7 Checks for an AI-Written Product Page」** ($7) — https://jinrov.gumroad.com/l/vkyevz
 - **맞춤 의뢰: 엑셀 품목코드 매칭** — https://www.latpeed.com/products/Z8pOP
 
+## 무료 도구·기록
+
+- **AI 실습노트** — 직접 써 본 질문과 답을 원본에서 확인하는 방법: https://jinrov41-spec.github.io/ai-notes/
+- **젤리값 계산기** — 배송비 포함 총액과 100g당 가격을 비교하는 생활 도구 (입력값 전송·저장 없음): https://jinrov41-spec.github.io/tools/jelly-calculator/
+
 ## 채널·문의
 
 - 이메일: jinrov72@gmail.com
 - 카카오톡 1:1 문의: https://open.kakao.com/o/swGMGB1i
-- 네이버 블로그: https://blog.naver.com/jinrov72
 - YouTube: https://www.youtube.com/@jinrov72
 - 포스타입: https://www.postype.com/@jinrov72
 - Instagram: @jinrov_72 (https://www.instagram.com/jinrov_72/)
@@ -53,14 +60,15 @@
 
 ## English
 
-**Jinrov Workshop** is the public hub for local-first tools built by a Korean indie maker.
+**Jinrov Workshop** is the public hub for local-first tools built by a Korean indie maker. The hub leads with **Rovy**: the free `🐾 Rovy’s Free Playground`, then the `Rovy Store (01–02)`; practical and developer tools (RuleMint, OrderDesk, Launch OS) sit in a compact, expanded-by-default `More work · Archive` section below.
 
-- **RuleMint** (v1.0.1) — AI agent security auditor, token profiler, and 6-tool rule compiler. Free browser workbench: https://rulemint.vercel.app/ · Pro $39 one-time, Team $129.
-- **OrderDesk (발주데스크)** (v0.1.1-rc.10) — Offline Windows app that audits supplier Excel orders and publishes transaction statement PDFs and summary workbooks. Free browser trial: https://jinrov41-spec.github.io/Revenue72/#sandbox · Standard 1 PC plan ₩99,000.
-- **Launch OS** (v1.0.0, $29) — Offline pre-launch toolkit for digital products: fee and payout calculator, price ladder, 24-item checklist, 7-day plan, claims linter, Python CLI, and Claude Code skills. https://jinrov.gumroad.com/l/launch-os
-- **Rovy’s 2027 New Year Routine & Habit Tracker** (v1.0.0, ₩3,900 / $3) — Single offline HTML file for 2027 routines and habits: daily checklist and streaks, 365-day grass heatmap, 5 reactive Rovy poses, weekly/monthly PNG proof cards, and JSON/CSV backups. https://jinrov.gumroad.com/l/rovy-2027-routine ($3) · https://ctee.kr/item/store/131476 (₩3,900)
-- **Rovy Pixel Wallpaper & Sticker Pack** (v1.0.0, ₩2,900 / $2) — 18 PNGs in one ZIP: 6 high-resolution wallpapers (3 mobile 9:16, 3 desktop 16:9) and 12 transparent PNG stickers with white die-cut borders. https://jinrov.gumroad.com/l/rovy-wallpaper-sticker-pack ($2) · https://ctee.kr/item/store/131625 (₩2,900)
-- Free tools: AI Practice Notes (https://jinrov41-spec.github.io/ai-notes/), Jelly Price Calculator (https://jinrov41-spec.github.io/tools/jelly-calculator/), Real Hourly Wage Roast Calculator (https://jinrov41-spec.github.io/tools/real-hourly/), Rovy’s Daily Roast Fortune (https://jinrov41-spec.github.io/tools/rovy-fortune/). The two Rovy playground tools are in Korean and link to YouTube @jinrov72.
+- **Rovy’s 2027 New Year Routine & Habit Tracker** (01, v1.0.0, ₩3,900 / $3) — Single offline HTML file for 2027 routines and habits: daily checklist and streaks, 365-day grass heatmap, 5 reactive Rovy poses, weekly/monthly PNG proof cards, and JSON/CSV backups. https://jinrov.gumroad.com/l/rovy-2027-routine ($3) · https://ctee.kr/item/store/131476 (₩3,900)
+- **Rovy Pixel Wallpaper & Sticker Pack** (02, v1.0.0, ₩2,900 / $2) — 18 PNGs in one ZIP: 6 high-resolution wallpapers (3 mobile 9:16, 3 desktop 16:9) and 12 transparent PNG stickers with white die-cut borders. https://jinrov.gumroad.com/l/rovy-wallpaper-sticker-pack ($2) · https://ctee.kr/item/store/131625 (₩2,900)
+- **RuleMint** (03, v1.0.1) — AI agent security auditor, token profiler, and 6-tool rule compiler. Free browser workbench: https://rulemint.vercel.app/ · Pro $39 one-time, Team $129.
+- **OrderDesk (발주데스크)** (04, v0.1.1-rc.10) — Offline Windows app that audits supplier Excel orders and publishes transaction statement PDFs and summary workbooks. Free browser trial: https://jinrov41-spec.github.io/Revenue72/#sandbox · Standard 1 PC plan ₩99,000.
+- **Launch OS** (05, v1.0.0, $29) — Offline pre-launch toolkit for digital products: fee and payout calculator, price ladder, 24-item checklist, 7-day plan, claims linter, Python CLI, and Claude Code skills. https://jinrov.gumroad.com/l/launch-os
+- Free playground (tools in Korean, link to YouTube @jinrov72): Real Hourly Wage Roast Calculator (https://jinrov41-spec.github.io/tools/real-hourly/), Rovy’s Daily Roast Fortune (https://jinrov41-spec.github.io/tools/rovy-fortune/).
+- Free tools & notes: AI Practice Notes (https://jinrov41-spec.github.io/ai-notes/), Jelly Price Calculator (https://jinrov41-spec.github.io/tools/jelly-calculator/).
 - Downloads: Scale-log Excel workbook (₩19,000), 「AI가 쓴 상세페이지, 출시 전 검수 7가지」 Korean PDF (₩9,900), and the English PDF 「Before You Ship: 7 Checks for an AI-Written Product Page」 ($7, https://jinrov.gumroad.com/l/vkyevz).
 
-Contact: jinrov72@gmail.com · @jinrov72 (YouTube, Naver Blog, Postype) · @jinrov_72 (Instagram, Threads)
+Contact: jinrov72@gmail.com · @jinrov72 (YouTube, Postype) · @jinrov_72 (Instagram, Threads)

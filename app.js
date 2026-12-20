@@ -16,16 +16,16 @@ const I18N = {
     playFortuneName: '로비의 오늘의 팩폭 운세',
     playFortuneDesc: '닉네임·생일·오늘 기분만 찍으면 오늘의 한 줄 팩폭, 재물운·직장/학업운·인간관계운, 피해야 할 유형, 행운템, 부자 될 확률까지.',
     playGo: '해보기 →',
-    seeNotes: '기록부터 보기', notesTitle: '어디가 불편했냐면', toolsTitle: '만든 것', toolsBody: '궁금하면 샘플부터 열어보세요.',
+    heroCta: '로비 놀이터부터 해보기', notesTitle: '어디가 불편했냐면',
+    toolsTitle: '만든 것 · 로비 스토어', toolsBody: '로비 시리즈 2종. 미리보기를 눌러 먼저 구경해 보세요.',
+    archiveTitle: '그 외 작업물 · Archive', archiveBody: 'RuleMint · 발주데스크 · Launch OS — 실무·개발 도구 모음',
     contactTitle: '또 하기 싫은 일이 있나요?',
     contactBody: '뭐가 제일 번거로운지 한마디 남겨주세요. 도구를 쓰다 막힌 것도 여기로 받습니다.',
     downloadResources: '다운로드 자료', customWork: '맞춤 의뢰',
     scaleLog: "계근표 일계표·매입매출원장 자동정리 엑셀", skuService: "엑셀 품목코드 매칭 의뢰",
-    scaleLogChecklist: '계근표 옮겨 적기 전에, 원본에서 확인할 것',
-    ebook: "AI가 쓴 상세페이지, 출시 전 검수 7가지", naverBlog: "네이버 블로그",
+    ebook: "AI가 쓴 상세페이지, 출시 전 검수 7가지",
     ebookLatpeed: 'Latpeed에서 전자책 구매', ebookGumroad: 'Gumroad에서 전자책 구매',
     ebookLanguage: '전자책 본문은 한국어입니다.', ebookGumroadCurrency: 'Gumroad 결제 통화는 결제 화면에서 확인해 주세요.',
-    ebookSample: 'AI가 쓴 상세페이지, 올리기 전에 뭘 확인할까?',
     ebookEnglish: '영어판 PDF · AI 상세페이지 검수', ebookEnglishAria: 'Gumroad에서 영어판 전자책 상품 페이지 보기',
     chat: '카톡으로 이야기하기', footer: '귀찮아서 시작한 것들',
     purchase: '구매 옵션', code: 'GitHub', project: '프로젝트 페이지', krwNotice: '이 상품의 결제는 원화(KRW)입니다.',
@@ -87,16 +87,16 @@ const I18N = {
     playFortuneName: 'Rovy’s Daily Roast Fortune',
     playFortuneDesc: 'Pick a nickname, birthday and today’s mood for a one-line roast, wealth / work / social scores, a type to avoid, a lucky item, and your odds of getting rich.',
     playGo: 'Try it →',
-    seeNotes: 'Read the notes', notesTitle: 'What got in the way', toolsTitle: 'Things I made', toolsBody: 'Curious? Start with a sample.',
+    heroCta: 'Start in Rovy’s playground', notesTitle: 'What got in the way',
+    toolsTitle: 'Things I made · Rovy Store', toolsBody: 'Two Rovy releases. Open a preview to take a closer look.',
+    archiveTitle: 'More work · Archive', archiveBody: 'RuleMint · OrderDesk · Launch OS — practical and developer tools',
     contactTitle: 'What do you hate doing twice?',
     contactBody: 'Tell me which bit is a pain. If one of the tools gives you trouble, let me know here too.',
     downloadResources: 'Downloads', customWork: 'Custom work',
     scaleLog: "Weighbridge daily log and ledger spreadsheet", skuService: "Excel SKU-matching service",
-    scaleLogChecklist: 'What to check before copying a weighbridge log (Korean)',
-    ebook: "AI-written product pages: 7 checks before launch", naverBlog: "Naver Blog",
+    ebook: "AI-written product pages: 7 checks before launch",
     ebookLatpeed: 'Buy the e-book on Latpeed', ebookGumroad: 'Buy the e-book on Gumroad',
     ebookLanguage: 'The e-book is written in Korean.', ebookGumroadCurrency: 'Check the currency shown at Gumroad checkout.',
-    ebookSample: 'What to check before publishing an AI-written product page (Korean)',
     ebookEnglish: 'English PDF · AI product page checklist', ebookEnglishAria: 'View the English e-book on Gumroad',
     chat: 'Talk on Kakao', footer: 'Things that started with an annoyance',
     purchase: 'Purchase options', code: 'GitHub', project: 'Project page', krwNotice: 'Checkout for this product is in KRW.',
@@ -162,6 +162,7 @@ const CHECKOUT_TEXT = {
 const lang = navigator.language?.toLowerCase().startsWith('en') ? 'en' : 'ko';
 const state = { lang, currency: lang === 'ko' ? 'krw' : 'usd', currencyTouched: false };
 const grid = document.getElementById('productsGrid');
+const archiveGrid = document.getElementById('archiveGrid');
 const langBtns = { ko: document.getElementById('langKoBtn'), en: document.getElementById('langEnBtn') };
 const currencyBtns = { krw: document.getElementById('currKrwBtn'), usd: document.getElementById('currUsdBtn') };
 const previewDialog = document.getElementById('previewDialog');
@@ -214,16 +215,21 @@ previewDialog.addEventListener('click', event => {
 
 function renderProducts() {
   const dict = I18N[state.lang];
-  const openProducts = new Set([...grid.querySelectorAll('details[open]')].map(node => node.dataset.product));
+  const openProducts = new Set(
+    [...grid.querySelectorAll('details[open]'), ...archiveGrid.querySelectorAll('details[open]')]
+      .map(node => node.dataset.product)
+  );
   const next = document.createDocumentFragment();
+  const nextArchive = document.createDocumentFragment();
   for (const product of PRODUCTS) {
     const copy = dict[product.id];
     if (!copy) continue;
-    const card = el('article', 'product');
+    const archive = product.group === 'archive';
+    const card = el('article', archive ? 'product product--archive' : 'product');
     card.setAttribute('aria-labelledby', 'product-' + product.id);
 
     const top = el('div', 'product-meta');
-    top.append(el('span', 'product-kind', copy.kind));
+    top.append(el('span', 'product-num', product.num), el('span', 'product-kind', copy.kind));
     const title = el('h3', 'product-title', copy.title);
     title.id = 'product-' + product.id;
     const caption = el('p', 'product-caption', copy.caption);
@@ -283,9 +289,11 @@ function renderProducts() {
     }
     options.append(list);
     body.append(options);
-    next.append(card);
+    if (archive) nextArchive.append(card);
+    else next.append(card);
   }
   grid.replaceChildren(next);
+  archiveGrid.replaceChildren(nextArchive);
 }
 
 function update() {

@@ -6,9 +6,9 @@
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'self'">
   <title>진로브 작업실 | 귀찮아서, 못 믿겠어서, 걍 내가 만듦.</title>
-  <meta name="description" content="또 손이 가는 일, 그냥 넘기기 찜찜한 것. 직접 만들어보고, 전과 뭐가 달랐는지 남깁니다.">
+  <meta name="description" content="로비의 무료 놀이터(내 진짜 시급 팩폭 계산기·오늘의 팩폭 운세)와 로비 스토어, 그리고 그 외 실무·개발 작업물을 모은 진로브 작업실.">
   <meta property="og:title" content="진로브 작업실 | 귀찮아서, 못 믿겠어서, 걍 내가 만듦.">
-  <meta property="og:description" content="또 손이 가는 일, 그냥 넘기기 찜찜한 것. 직접 만들어보고, 전과 뭐가 달랐는지 남깁니다.">
+  <meta property="og:description" content="로비의 무료 놀이터와 로비 스토어, 그리고 그 외 실무·개발 작업물을 모은 진로브 작업실.">
   <meta property="og:image" content="https://jinrov41-spec.github.io/avatar.png">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css">
@@ -36,39 +36,9 @@
       <div class="hero-copy">
         <h1 id="hero-title"><span data-i18n="heroLine1">귀찮아서, 못 믿겠어서,</span><span data-i18n="heroLine2">걍 내가 만듦.</span></h1>
         <p class="hero-desc" data-i18n="heroBody">또 손이 가는 일, 그냥 넘기기 찜찜한 것. 직접 만들어보고, 전과 뭐가 달랐는지 남겨요.</p>
-        <a class="hero-cta" href="#notes"><span data-i18n="seeNotes">기록부터 보기</span><span class="arrow" aria-hidden="true">↓</span></a>
+        <a class="hero-cta" href="#playground"><span data-i18n="heroCta">로비 놀이터부터 해보기</span><span class="arrow" aria-hidden="true">↓</span></a>
       </div>
       <figure class="hero-art"><img src="./avatar.png" alt="" width="1024" height="1024" fetchpriority="high"></figure>
-    </section>
-
-    <section id="notes" class="notes" aria-labelledby="notes-title" tabindex="-1">
-      <div class="section-heading"><h2 id="notes-title" data-i18n="notesTitle">어디가 불편했냐면</h2></div>
-      <ul class="note-list">
-        <li>
-          <a href="./ai-notes/">
-            <span><span class="note-title" data-i18n="aiNotesTitle">AI 실습노트</span><span class="note-meta" data-i18n="aiNotesMeta">직접 써 본 질문과 답을 원본에서 확인하는 방법</span></span>
-            <span class="arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-        <li>
-          <a href="./tools/jelly-calculator/">
-            <span><span class="note-title" data-i18n="jellyCalcTitle">젤리값 계산기</span><span class="note-meta" data-i18n="jellyCalcMeta">배송비 포함 총액과 100g당 가격을 비교하는 무료 도구</span></span>
-            <span class="arrow" aria-hidden="true">→</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://blog.naver.com/jinrov72/224522510603" target="_blank" rel="noopener noreferrer">
-            <span><span class="note-title" data-i18n="ebookSample">AI가 쓴 상세페이지, 올리기 전에 뭘 확인할까?</span><span class="note-meta" data-i18n="naverBlog">네이버 블로그</span></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://blog.naver.com/jinrov72/224522861486" target="_blank" rel="noopener noreferrer">
-            <span><span class="note-title" data-i18n="scaleLogChecklist">계근표 옮겨 적기 전에, 원본에서 확인할 것</span><span class="note-meta" data-i18n="naverBlog">네이버 블로그</span></span>
-            <span class="arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-      </ul>
     </section>
 
     <section id="playground" class="playground" aria-labelledby="playground-title" tabindex="-1">
@@ -100,11 +70,11 @@
       </div>
     </section>
 
-    <section id="tools" class="catalog" aria-labelledby="tools-title" tabindex="-1">
+    <section id="tools" class="catalog catalog-store" aria-labelledby="tools-title" tabindex="-1">
       <div class="section-heading">
         <div>
-          <h2 id="tools-title" data-i18n="toolsTitle">만든 것</h2>
-          <p data-i18n="toolsBody">궁금하면 샘플부터 열어보세요.</p>
+          <h2 id="tools-title" data-i18n="toolsTitle">만든 것 · 로비 스토어</h2>
+          <p data-i18n="toolsBody">로비 시리즈 2종. 미리보기를 눌러 먼저 구경해 보세요.</p>
         </div>
         <div class="switch" role="group" aria-label="결제 통화" data-i18n-aria="currency">
           <button type="button" id="currKrwBtn" aria-pressed="true">KRW</button>
@@ -113,13 +83,31 @@
       </div>
       <div id="productsGrid" class="catalog-grid"></div>
       <noscript>
-        <p>무료 체험:</p>
+        <p>무료 놀이터:</p>
+        <ul>
+          <li><a href="./tools/real-hourly/">내 진짜 시급 팩폭 계산기</a></li>
+          <li><a href="./tools/rovy-fortune/">로비의 오늘의 팩폭 운세</a></li>
+        </ul>
+        <p>아카이브 무료 체험:</p>
         <ul>
           <li><a href="https://rulemint.vercel.app/">RuleMint 워크벤치</a></li>
           <li><a href="https://jinrov41-spec.github.io/Revenue72/#sandbox">발주데스크 무료 체험</a></li>
         </ul>
         <p>구매 옵션과 언어를 바꾸려면 브라우저에서 JavaScript를 켜주세요.</p>
       </noscript>
+    </section>
+
+    <section id="archive" class="archive-section" aria-labelledby="archive-title" tabindex="-1">
+      <details class="archive" id="archiveDetails" open>
+        <summary class="archive-summary">
+          <span class="archive-summary-text">
+            <h2 id="archive-title" class="archive-title" data-i18n="archiveTitle">그 외 작업물 · Archive</h2>
+            <span class="archive-sub" data-i18n="archiveBody">RuleMint · 발주데스크 · Launch OS — 실무·개발 도구 모음</span>
+          </span>
+          <span class="summary-icon archive-icon" aria-hidden="true"></span>
+        </summary>
+        <div id="archiveGrid" class="archive-grid"></div>
+      </details>
       <div class="catalog-extras">
         <section aria-labelledby="download-resources-title">
           <h3 id="download-resources-title" data-i18n="downloadResources">다운로드 자료</h3>
@@ -148,6 +136,24 @@
       </div>
     </section>
 
+    <section id="notes" class="notes" aria-labelledby="notes-title" tabindex="-1">
+      <div class="section-heading"><h2 id="notes-title" data-i18n="notesTitle">어디가 불편했냐면</h2></div>
+      <ul class="note-list">
+        <li>
+          <a href="./ai-notes/">
+            <span><span class="note-title" data-i18n="aiNotesTitle">AI 실습노트</span><span class="note-meta" data-i18n="aiNotesMeta">직접 써 본 질문과 답을 원본에서 확인하는 방법</span></span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a href="./tools/jelly-calculator/">
+            <span><span class="note-title" data-i18n="jellyCalcTitle">젤리값 계산기</span><span class="note-meta" data-i18n="jellyCalcMeta">배송비 포함 총액과 100g당 가격을 비교하는 무료 도구</span></span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
     <section id="contact" class="contact" aria-labelledby="contact-title">
       <div>
           <h2 id="contact-title" data-i18n="contactTitle">또 하기 싫은 일이 있나요?</h2>
@@ -157,7 +163,6 @@
       <ul class="contact-directory">
         <li><a href="https://www.instagram.com/jinrov_72/" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span>@jinrov_72 <span aria-hidden="true">↗</span></span></a></li>
         <li><a href="https://www.youtube.com/@jinrov72" target="_blank" rel="noopener noreferrer"><span>YouTube</span><span>@jinrov72 <span aria-hidden="true">↗</span></span></a></li>
-        <li><a href="https://blog.naver.com/jinrov72" target="_blank" rel="noopener noreferrer"><span data-i18n="naverBlog">네이버 블로그</span><span>jinrov72 <span aria-hidden="true">↗</span></span></a></li>
         <li><a href="https://www.postype.com/@jinrov72" target="_blank" rel="noopener noreferrer"><span>Postype</span><span>@jinrov72 <span aria-hidden="true">↗</span></span></a></li>
         <li><a href="https://github.com/jinrov41-spec" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span>jinrov41-spec <span aria-hidden="true">↗</span></span></a></li>
         <li><a href="mailto:jinrov72@gmail.com"><span>Email</span><span>jinrov72@gmail.com <span aria-hidden="true">↗</span></span></a></li>
