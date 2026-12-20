@@ -165,5 +165,55 @@ export const PRODUCTS = [
         }
       ]
     }
+  },
+  {
+    id: 'rovy-2027-routine',
+    num: '04',
+    version: 'v1.0.0',
+    name: { en: 'Rovy’s 2027 New Year Routine & Habit Tracker', ko: '2027 로비의 새해 루틴·습관 트래커' },
+    makerNote: {
+      en: 'New year plans fade by February. So Rovy the black cat praises, teases, and plants a year of grass for every check — in one offline HTML file.',
+      ko: '새해 계획은 2월이면 흐려져서, 체크 한 번마다 로비가 1년 잔디를 심어주는 오프라인 HTML 트래커를 만들었습니다.'
+    },
+    description: {
+      en: 'Opens from a single HTML file with no install and no sign-up. Daily checklist, streaks, a 2027 365-day grass heatmap, Rovy’s 5 poses reacting to your rate, weekly or monthly PNG proof cards, and JSON/CSV backup — all in your browser.',
+      ko: '설치·가입 없이 HTML 파일 하나로 여는 2027년 루틴·습관 트래커입니다. 오늘의 체크리스트와 연속 달성, 2027년 365일 잔디 히트맵, 달성률에 따라 바뀌는 로비 표정 5종, 주간·월간 인증샷 PNG 카드, JSON·CSV 백업을 담았습니다.'
+    },
+    tags: [
+      { en: 'Single offline HTML', ko: '설치 없는 오프라인 HTML 1개' },
+      { en: '365-day 2027 heatmap', ko: '2027년 365일 잔디 히트맵' },
+      { en: '5 Rovy poses · PNG cards', ko: '로비 표정 5종 · 인증샷 카드' }
+    ],
+    liveUrl: 'https://jinrov.gumroad.com/l/rovy-2027-routine',
+    liveLabel: { en: 'View on Gumroad', ko: 'Gumroad 상품 페이지' },
+    preview: {
+      src: './assets/preview-rovy-2027-routine.webp',
+      width: 640,
+      height: 400,
+      alt: {
+        en: 'Rovy 2027 routine tracker showing the 365-day 2027 grass heatmap and the JSON/CSV data backup panel.',
+        ko: '2027 로비 루틴 트래커 화면. 365일 잔디 히트맵과 JSON·CSV 데이터 보관함이 보입니다.'
+      }
+    },
+    summaryPrice: {
+      usd: { amount: '$3', from: false },
+      krw: { amount: '₩3,900', from: false }
+    },
+    checkout: {
+      usd: [
+        {
+          label: 'Gumroad ($3)',
+          url: 'https://jinrov.gumroad.com/l/rovy-2027-routine',
+          primary: true
+        }
+      ],
+      krw: [
+        {
+          label: '크티 ₩3,900',
+          url: 'https://ctee.kr/item/store/131476',
+          primary: true
+        }
+      ]
+    }
   }
 ];

@@ -54,6 +54,14 @@ const I18N = {
       desc: 'CLAUDE.md, AGENTS.md, MCP 설정 등에 키가 남아 있거나 설정이 너무 커졌는지 무료 워크벤치에서 확인해 보세요.',
       tags: ['24개 진단 규칙', '브라우저 안에서 검사'],
       trial: '무료 워크벤치'
+    },
+    'rovy-2027-routine': {
+      kind: '습관 트래커 · 오프라인 HTML 1개',
+      title: '2027 로비의 새해 루틴·습관 트래커',
+      caption: '365일 잔디 히트맵 · 인증샷 카드',
+      desc: '설치·가입 없이 HTML 파일 하나로 여는 2027년 루틴·습관 트래커입니다. 오늘의 체크리스트와 연속 달성, 2027년 365일 잔디 히트맵, 달성률에 따라 바뀌는 로비 표정 5종, 주간·월간 인증샷 PNG 카드, JSON·CSV 백업까지 오프라인에서 동작합니다.',
+      tags: ['설치·가입 없는 HTML 1개', '365일 잔디 히트맵', '로비 표정 5종 · PNG 카드'],
+      trial: 'Gumroad 상품 페이지'
     }
   },
   en: {
@@ -109,6 +117,14 @@ const I18N = {
       desc: 'Check CLAUDE.md, AGENTS.md, and MCP settings for embedded secrets or oversized instructions in the free workbench.',
       tags: ['24 audit rules', 'Runs in your browser'],
       trial: 'Free workbench'
+    },
+    'rovy-2027-routine': {
+      kind: 'Habit tracker · Single offline HTML',
+      title: 'Rovy’s 2027 New Year Routine & Habit Tracker',
+      caption: '365-day grass heatmap · proof cards',
+      desc: 'A 2027 routine and habit tracker that opens from a single HTML file — no install, no sign-up. Daily checklist and streaks, a 365-day grass heatmap, 5 reactive Rovy poses, weekly and monthly PNG proof cards, and JSON/CSV backups, all offline in your browser.',
+      tags: ['Single HTML, no sign-up', '365-day grass heatmap', '5 Rovy poses · PNG cards'],
+      trial: 'View on Gumroad'
     }
   }
 };
@@ -118,6 +134,7 @@ const CHECKOUT_TEXT = {
     'Pro ₩49,000 (크티)': 'Pro ₩49,000 (CTEE)',
     'Team ₩149,000 (크티)': 'Team ₩149,000 (CTEE)',
     '스탠다드 1PC ₩99,000 (크티)': 'Standard 1PC ₩99,000 (CTEE)',
+    '크티 ₩3,900': 'CTEE ₩3,900',
   },
   ko: {
     'Team 15 Seats ($129)': 'Team 15석 ($129)',

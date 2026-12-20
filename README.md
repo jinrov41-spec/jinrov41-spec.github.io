@@ -18,6 +18,8 @@
   - 구매: 스탠다드 1PC ₩99,000 (크티 https://ctee.kr/item/store/125127)
 - **Launch OS** (v1.0.0, $29) — 디지털 상품을 올리기 전 20분 점검용 오프라인 툴킷입니다. Gumroad 수수료·한국 정산 계산기, 가격 사다리, 24개 체크리스트, 7일 플랜, 위험 문구 검사기, Python CLI, Claude Code 스킬을 담았습니다.
   - https://jinrov.gumroad.com/l/launch-os
+- **2027 로비의 새해 루틴·습관 트래커** (v1.0.0, 크티 ₩3,900 / Gumroad $3) — 설치·가입 없는 단일 HTML 파일로 여는 2027년 루틴·습관 트래커입니다. 오늘의 체크리스트와 연속 달성, 2027년 365일 잔디 히트맵, 달성률에 따라 바뀌는 로비 표정 5종, 주간·월간 인증샷 PNG 카드, JSON·CSV 백업을 담았습니다.
+  - 크티(₩3,900): https://ctee.kr/item/store/131476 · Gumroad($3): https://jinrov.gumroad.com/l/rovy-2027-routine
 
 ## 무료 도구·기록
 
@@ -54,6 +56,7 @@
 - **RuleMint** (v1.0.1) — AI agent security auditor, token profiler, and 6-tool rule compiler. Free browser workbench: https://rulemint.vercel.app/ · Pro $39 one-time, Team $129.
 - **OrderDesk (발주데스크)** (v0.1.1-rc.10) — Offline Windows app that audits supplier Excel orders and publishes transaction statement PDFs and summary workbooks. Free browser trial: https://jinrov41-spec.github.io/Revenue72/#sandbox · Standard 1 PC plan ₩99,000.
 - **Launch OS** (v1.0.0, $29) — Offline pre-launch toolkit for digital products: fee and payout calculator, price ladder, 24-item checklist, 7-day plan, claims linter, Python CLI, and Claude Code skills. https://jinrov.gumroad.com/l/launch-os
+- **Rovy’s 2027 New Year Routine & Habit Tracker** (v1.0.0, ₩3,900 / $3) — Single offline HTML file for 2027 routines and habits: daily checklist and streaks, 365-day grass heatmap, 5 reactive Rovy poses, weekly/monthly PNG proof cards, and JSON/CSV backups. https://jinrov.gumroad.com/l/rovy-2027-routine ($3) · https://ctee.kr/item/store/131476 (₩3,900)
 - Free tools: AI Practice Notes (https://jinrov41-spec.github.io/ai-notes/), Jelly Price Calculator (https://jinrov41-spec.github.io/tools/jelly-calculator/), Real Hourly Wage Roast Calculator (https://jinrov41-spec.github.io/tools/real-hourly/), Rovy’s Daily Roast Fortune (https://jinrov41-spec.github.io/tools/rovy-fortune/). The two Rovy playground tools are in Korean and link to YouTube @jinrov72.
 - Downloads: Scale-log Excel workbook (₩19,000), 「AI가 쓴 상세페이지, 출시 전 검수 7가지」 Korean PDF (₩9,900), and the English PDF 「Before You Ship: 7 Checks for an AI-Written Product Page」 ($7, https://jinrov.gumroad.com/l/vkyevz).
 
