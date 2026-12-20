@@ -79,6 +79,15 @@ details.formula summary::-webkit-details-marker{display:none}
 details.formula summary::before{content:"+";margin-right:6px;font-weight:800}
 details.formula[open] summary::before{content:"−"}
 .result-area{min-width:0}
+.anon-toggle{position:relative;display:block;margin-bottom:10px}
+.anon-toggle input{position:absolute;width:1px;height:1px;opacity:0;margin:0}
+.anon-chip{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:8px 12px;border:1.5px solid var(--line-strong);border-radius:14px;background:var(--paper);font-size:.86rem;font-weight:800;letter-spacing:-.03em;cursor:pointer;text-align:center;line-height:1.3;transition:background-color .12s,border-color .12s,color .12s}
+.anon-chip small{flex:none;font-size:.72rem;font-weight:700;color:var(--muted)}
+.anon-toggle input:checked + .anon-chip{background:var(--ink);border-color:var(--ink);color:#FFF9EE}
+.anon-toggle input:checked + .anon-chip small{color:#E7D9BC}
+.anon-toggle input:focus-visible + .anon-chip{outline:3px solid var(--focus);outline-offset:2px}
+.anon-note{margin:0 0 10px;font-size:.76rem;font-weight:750;color:var(--mustard-deep);line-height:1.45}
+.anon-note[hidden]{display:none}
 .canvas-wrap{border-radius:20px;overflow:hidden;box-shadow:0 12px 30px rgba(70,45,10,.15);background:#F6F1E7;transition:box-shadow .2s}
 .canvas-wrap.pulse{box-shadow:0 0 0 4px var(--mustard),0 12px 30px rgba(70,45,10,.15)}
 #card{display:block;width:100%;height:auto;aspect-ratio:4/5}
@@ -188,6 +197,11 @@ details.formula[open] summary::before{content:"−"}
     </section>
 
     <section class="result-area" aria-label="결과 카드">
+      <label class="anon-toggle">
+        <input type="checkbox" id="hidePay" aria-describedby="anonNote">
+        <span class="anon-chip"><span aria-hidden="true">🔒</span> 결과 카드에서 시급 숨기기 <small>익명 공유용</small></span>
+      </label>
+      <p class="anon-note" id="anonNote" hidden>익명 모드라냥. 카드에서 시급·투입 시간이 빠지고, 링크 복사는 월급·조건 없는 기본 주소로 된다냥.</p>
       <div class="canvas-wrap" id="cardWrap">
         <canvas id="card" width="1080" height="1350" role="img" aria-label="내 진짜 시급 결과 카드"></canvas>
       </div>
@@ -250,7 +264,7 @@ details.formula[open] summary::before{content:"−"}
   let rovyOk = false;
   rovy.onload = function(){ rovyOk = true; if (state.current) drawCard(state.current); };
   rovy.src = '../rovy.webp';
-  const state = { current: null };
+  const state = { current: null, hide: false };
 
   function font(weight, size){ return weight + ' ' + size + 'px ' + SANS; }
   function won(n){ return '₩' + Math.round(n).toLocaleString('ko-KR'); }
@@ -365,35 +379,58 @@ details.formula[open] summary::before{content:"−"}
     ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
     ctx.lineWidth = 8; ctx.strokeStyle = '#E5A93B'; ctx.stroke();
 
-    // 라벨 + 진짜 시급
-    ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#6A6254'; ctx.font = font(700, 34);
-    ctx.fillText('내 진짜 시급', W / 2, 470);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    const hidden = !!state.hide;
+    if (hidden){
+      // 익명 모드: 시급·투입 시간 없이 등급만 크게 강조
+      ctx.fillStyle = '#6A6254'; ctx.font = font(700, 34);
+      ctx.fillText('로비가 매긴 내 시급 등급', W / 2, 470);
 
-    const numText = won(res.raw);
-    let size = 146;
-    ctx.font = font(900, size);
-    while (ctx.measureText(numText).width > 900 && size > 72){ size -= 4; ctx.font = font(900, size); }
-    ctx.fillStyle = '#1C1B18';
-    ctx.fillText(numText, W / 2, 618);
+      ctx.fillStyle = tier.color; ctx.font = font(900, 132);
+      ctx.fillText('Lv.' + (res.tier + 1), W / 2, 604);
 
-    ctx.font = font(700, 32); ctx.fillStyle = '#6A6254';
-    ctx.fillText('2026 최저시급 ' + won(MIN_WAGE) + '의 ' + res.mult.toFixed(2) + '배', W / 2, 680);
+      let nSize = 84;
+      ctx.font = font(900, nSize);
+      while (ctx.measureText(tier.name).width > 920 && nSize > 52){ nSize -= 3; ctx.font = font(900, nSize); }
+      ctx.fillStyle = '#1C1B18';
+      ctx.fillText(tier.name, W / 2, 714);
 
-    ctx.font = font(750, 28); ctx.fillStyle = '#8F6008';
-    const stressLine = res.factor === 1
-      ? '스트레스 보정 평온 ×1.00 (체감 = 진짜 시급)'
-      : '스트레스 보정 ' + res.stressLabel + ' ×' + res.factor.toFixed(2) + ' → 체감 ' + won(res.feel);
-    ctx.fillText(stressLine, W / 2, 728);
+      ctx.fillStyle = '#8F6008'; ctx.font = font(700, 30);
+      const stressLine = res.factor === 1
+        ? '스트레스 보정 평온 ×1.00 기준'
+        : '스트레스 보정 ' + res.stressLabel + ' ×' + res.factor.toFixed(2) + ' 기준';
+      ctx.fillText(stressLine, W / 2, 782);
+    } else {
+      // 라벨 + 진짜 시급
+      ctx.fillStyle = '#6A6254'; ctx.font = font(700, 34);
+      ctx.fillText('내 진짜 시급', W / 2, 470);
 
-    // 등급 배지
-    const gradeText = 'Lv.' + (res.tier + 1) + ' · ' + tier.name;
-    ctx.font = font(850, 42);
-    const gw = ctx.measureText(gradeText).width + 92, gh = 84;
-    const gx = (W - gw) / 2, gy = 764;
-    rr(gx, gy, gw, gh, 42); ctx.fillStyle = tier.color; ctx.fill();
-    ctx.fillStyle = '#FFF9EE'; ctx.textBaseline = 'middle';
-    ctx.fillText(gradeText, W / 2, gy + gh / 2 + 2);
-    ctx.textBaseline = 'alphabetic';
+      const numText = won(res.raw);
+      let size = 146;
+      ctx.font = font(900, size);
+      while (ctx.measureText(numText).width > 900 && size > 72){ size -= 4; ctx.font = font(900, size); }
+      ctx.fillStyle = '#1C1B18';
+      ctx.fillText(numText, W / 2, 618);
+
+      ctx.font = font(700, 32); ctx.fillStyle = '#6A6254';
+      ctx.fillText('2026 최저시급 ' + won(MIN_WAGE) + '의 ' + res.mult.toFixed(2) + '배', W / 2, 680);
+
+      ctx.font = font(750, 28); ctx.fillStyle = '#8F6008';
+      const stressLine = res.factor === 1
+        ? '스트레스 보정 평온 ×1.00 (체감 = 진짜 시급)'
+        : '스트레스 보정 ' + res.stressLabel + ' ×' + res.factor.toFixed(2) + ' → 체감 ' + won(res.feel);
+      ctx.fillText(stressLine, W / 2, 728);
+
+      // 등급 배지
+      const gradeText = 'Lv.' + (res.tier + 1) + ' · ' + tier.name;
+      ctx.font = font(850, 42);
+      const gw = ctx.measureText(gradeText).width + 92, gh = 84;
+      const gx = (W - gw) / 2, gy = 764;
+      rr(gx, gy, gw, gh, 42); ctx.fillStyle = tier.color; ctx.fill();
+      ctx.fillStyle = '#FFF9EE'; ctx.textBaseline = 'middle';
+      ctx.fillText(gradeText, W / 2, gy + gh / 2 + 2);
+      ctx.textBaseline = 'alphabetic';
+    }
 
     // 팩폭 한 줄
     ctx.fillStyle = '#1C1B18'; ctx.textAlign = 'center';
@@ -404,8 +441,8 @@ details.formula[open] summary::before{content:"−"}
       if (cLines.length <= 2) break;
       cSize -= 3;
     }
-    const lh = Math.round(cSize * 1.38);
-    cLines.slice(0, 2).forEach(function(ln, i){ ctx.fillText(ln, W / 2, 902 + i * lh); });
+    const lh = Math.round(cSize * 1.38), cY = hidden ? 872 : 902;
+    cLines.slice(0, 2).forEach(function(ln, i){ ctx.fillText(ln, W / 2, cY + i * lh); });
 
     // 지표 박스 3개
     const boxes = [
@@ -452,13 +489,19 @@ details.formula[open] summary::before{content:"−"}
     state.current = res;
     drawCard(res);
     renderBreakdown(res);
-    canvas.setAttribute('aria-label', '내 진짜 시급 결과 카드: ' + won(res.raw) + ', ' + TIERS[res.tier].name + '. ' + TIERS[res.tier].comment);
-    $('srResult').textContent = '진짜 시급 ' + won(res.raw) + ', 체감 ' + won(res.feel) + '. ' + (res.tier + 1) + '단계 ' + TIERS[res.tier].name + '. ' + TIERS[res.tier].comment;
+    if (state.hide){
+      canvas.setAttribute('aria-label', '익명 시급 결과 카드: Lv.' + (res.tier + 1) + ' ' + TIERS[res.tier].name + '. ' + TIERS[res.tier].comment);
+      $('srResult').textContent = '익명 모드. ' + (res.tier + 1) + '단계 ' + TIERS[res.tier].name + '. ' + TIERS[res.tier].comment;
+    } else {
+      canvas.setAttribute('aria-label', '내 진짜 시급 결과 카드: ' + won(res.raw) + ', ' + TIERS[res.tier].name + '. ' + TIERS[res.tier].comment);
+      $('srResult').textContent = '진짜 시급 ' + won(res.raw) + ', 체감 ' + won(res.feel) + '. ' + (res.tier + 1) + '단계 ' + TIERS[res.tier].name + '. ' + TIERS[res.tier].comment;
+    }
   }
 
   function buildUrl(res){
     const u = new URL(location.href);
     u.hash = '';
+    if (state.hide){ u.search = ''; return u.toString(); }
     const p = new URLSearchParams();
     p.set('pay', String(Math.round(res.payMan * 100) / 100));
     p.set('h', String(res.hours));
@@ -497,6 +540,7 @@ details.formula[open] summary::before{content:"−"}
     });
   }
   function fileName(res){
+    if (state.hide) return '진짜시급_익명카드.png';
     return '진짜시급_' + Math.round(res.raw) + '원.png';
   }
 
@@ -506,6 +550,12 @@ details.formula[open] summary::before{content:"−"}
     e.preventDefault();
     update();
     if (state.current) scrollToCard();
+  });
+  $('hidePay').addEventListener('change', function(){
+    state.hide = this.checked;
+    $('anonNote').hidden = !state.hide;
+    $('copyBtn').textContent = '링크 복사';
+    update();
   });
   $('resetBtn').addEventListener('click', function(){
     $('pay').value = DEFAULTS.pay; $('hours').value = DEFAULTS.hours;
@@ -524,7 +574,7 @@ details.formula[open] summary::before{content:"−"}
       a.href = url; a.download = fileName(state.current);
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
-      status('결과 카드 PNG를 저장했다냥 (' + fileName(state.current) + '). 이제 자랑하러 가라냥.');
+      status((state.hide ? '익명 카드라냥. ' : '') + '결과 카드 PNG를 저장했다냥 (' + fileName(state.current) + '). 이제 자랑하러 가라냥.');
     } catch (e) {
       status('저장이 잘 안 된다냥. 카드를 길게 눌러 이미지로 저장해 봐라냥.');
     }
@@ -546,7 +596,9 @@ details.formula[open] summary::before{content:"−"}
     if (ok){
       btn.textContent = '복사됨 ✓';
       setTimeout(function(){ btn.textContent = '링크 복사'; }, 1600);
-      status('내 조건이 담긴 링크를 복사했다냥. 친구한테 보내면 같은 조건으로 열린다냥.');
+      status(state.hide
+        ? '익명 모드라냥. 시급·조건이 빠진 기본 주소를 복사했다냥. 결과 카드도 시급 없이 저장된다냥.'
+        : '내 조건이 담긴 링크를 복사했다냥. 친구한테 보내면 같은 조건으로 열린다냥.');
     } else {
       status('복사가 막혔다냥. 주소창의 링크를 직접 복사해라냥: ' + url);
     }
@@ -564,7 +616,11 @@ details.formula[open] summary::before{content:"−"}
       try {
         const blob = await toBlob();
         const file = new File([blob], fileName(state.current), { type: 'image/png' });
-        await navigator.share({ files: [file], title: '내 진짜 시급 팩폭', text: '내 진짜 시급은 ' + won(state.current.raw) + ' (' + TIERS[state.current.tier].name + ') ' + buildUrl(state.current) });
+        const c = state.current;
+        const shareText = state.hide
+          ? '내 진짜 시급 등급은 Lv.' + (c.tier + 1) + ' ' + TIERS[c.tier].name + ' ' + buildUrl(c)
+          : '내 진짜 시급은 ' + won(c.raw) + ' (' + TIERS[c.tier].name + ') ' + buildUrl(c);
+        await navigator.share({ files: [file], title: '내 진짜 시급 팩폭', text: shareText });
       } catch (_) { /* 공유 취소 */ }
     });
   })();
