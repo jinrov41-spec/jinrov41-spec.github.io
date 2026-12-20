@@ -20,6 +20,15 @@ const I18N = {
     ebookEnglish: '영어판 PDF · AI 상세페이지 검수', ebookEnglishAria: 'Gumroad에서 영어판 전자책 상품 페이지 보기',
     chat: '카톡으로 이야기하기', footer: '귀찮아서 시작한 것들',
     purchase: '구매 옵션', code: 'GitHub', project: '프로젝트 페이지', krwNotice: '이 상품의 결제는 원화(KRW)입니다.',
+    usdNotice: '이 상품은 달러(USD) 기준이며, Gumroad 결제 화면에 표시되는 통화로 결제됩니다.',
+    'launch-os': {
+      kind: '출시 툴킷 · 오프라인 + Claude Code',
+      title: 'Launch OS',
+      caption: '혼자 파는 사람을 위한 출시 점검',
+      desc: '가격을 넣으면 Gumroad 수수료와 실수령액, 한국 정산 기준을 계산해 줍니다. 출시 전 파일 점검과 위험 문구 검사, 24개 체크리스트, 7일 플랜, 출시 문구 초안까지 오프라인으로 돌아갑니다.',
+      tags: ['오프라인 대시보드', 'Claude Code 스킬 포함'],
+      trial: 'Gumroad 상품 페이지'
+    },
     orderdesk: {
       kind: '발주서 검수 · Windows 11 x64',
       title: '발주데스크',
@@ -56,6 +65,15 @@ const I18N = {
     ebookEnglish: 'English PDF · AI product page checklist', ebookEnglishAria: 'View the English e-book on Gumroad',
     chat: 'Talk on Kakao', footer: 'Things that started with an annoyance',
     purchase: 'Purchase options', code: 'GitHub', project: 'Project page', krwNotice: 'Checkout for this product is in KRW.',
+    usdNotice: 'This product is priced in USD. Gumroad shows the equivalent in your currency at checkout.',
+    'launch-os': {
+      kind: 'Launch toolkit · Offline + Claude Code',
+      title: 'Launch OS',
+      caption: 'Pre-launch check for solo sellers',
+      desc: 'Type a price to see the Gumroad fee, what you keep, and the Korea payout threshold. Audit the files you ship, lint risky claims, and keep a 24-item checklist, 7-day plan, and listing drafts — offline.',
+      tags: ['Offline dashboard', 'Claude Code skills included'],
+      trial: 'View on Gumroad'
+    },
     orderdesk: {
       kind: 'Order review · Windows 11 x64',
       title: 'OrderDesk',
@@ -155,6 +173,7 @@ function renderProducts() {
     summary.append(plus);
     options.append(summary);
     if (product.id === 'orderdesk' && state.currency === 'usd') options.append(el('p', 'currency-note', dict.krwNotice));
+    if (product.id === 'launch-os' && state.currency === 'krw') options.append(el('p', 'currency-note', dict.usdNotice));
     const list = el('ul', 'purchase-list');
     for (const item of product.checkout[state.currency]) {
       const li = el('li');

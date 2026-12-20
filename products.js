@@ -94,5 +94,42 @@ export const PRODUCTS = [
         }
       ]
     }
+  },
+  {
+    id: 'launch-os',
+    num: '03',
+    version: 'v1.0.0',
+    name: { en: 'Launch OS', ko: 'Launch OS' },
+    makerNote: {
+      en: 'Built for the 20-minute check before publishing a digital product: fees and payout, shipped files, risky claims, listing copy.',
+      ko: '디지털 상품을 올리기 전 20분 점검을 위해 만든 오프라인 툴킷입니다. 수수료와 정산, 출시 파일, 위험한 문구, 출시 문구를 한 폴더에서 확인합니다.'
+    },
+    description: {
+      en: 'One offline HTML dashboard (Gumroad fee and Korea payout calculator, price ladder, 24-item checklist, 7-day plan, claims linter), an optional Python CLI to audit and draft listings, and Claude Code skills. No account, no upload.',
+      ko: '오프라인 HTML 대시보드(Gumroad 수수료·한국 정산 계산기, 가격 사다리, 24개 체크리스트, 7일 플랜, 위험 문구 검사기), 출시 파일 점검과 문구 초안을 만드는 Python CLI, Claude Code 스킬을 담았습니다. 계정도 업로드도 없습니다.'
+    },
+    tags: [
+      { en: 'Offline dashboard', ko: '오프라인 대시보드' },
+      { en: 'Claude Code skills included', ko: 'Claude Code 스킬 포함' },
+      { en: 'One-time $29', ko: '1회 결제 $29' }
+    ],
+    liveUrl: 'https://jinrov.gumroad.com/l/launch-os',
+    liveLabel: { en: 'View on Gumroad', ko: 'Gumroad 상품 페이지' },
+    checkout: {
+      usd: [
+        {
+          label: 'Launch OS $29 (Gumroad)',
+          url: 'https://jinrov.gumroad.com/l/launch-os',
+          primary: true
+        }
+      ],
+      krw: [
+        {
+          label: 'Launch OS $29 (Gumroad)',
+          url: 'https://jinrov.gumroad.com/l/launch-os',
+          primary: true
+        }
+      ]
+    }
   }
 ];
