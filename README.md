@@ -1,7 +1,57 @@
-# Jinrov Studio — Local-First Software Hub
+# 진로브 작업실 (Jinrov Workshop)
 
-Public product directory for **Jinrov Studio** (`https://jinrov41-spec.github.io/`), showcasing local-first developer security tools and desktop workflow automation software.
+귀찮아서, 못 믿겠어서, 직접 만든 도구와 기록을 모은 공식 허브입니다.
 
-- **RuleMint**: AI Agent Security Auditor, Token Profiler & 6-Tool Rule Compiler — `https://rulemint.vercel.app/`
-- **발주데스크 (OrderDesk)**: Offline Windows Excel Order Consolidator & Statement Publisher — `https://jinrov41-spec.github.io/Revenue72/`
-- Contact: `jinrov72@gmail.com` · Threads `@jinrov_72`
+- 공개 페이지: https://jinrov41-spec.github.io/
+- 이메일: jinrov72@gmail.com
+
+## 만든 것
+
+- **RuleMint** (v1.0.1) — CLAUDE.md, AGENTS.md, .cursor/rules, SKILL.md, mcp.json을 브라우저 안에서만 검사하는 AI 에이전트 보안·토큰 점검 도구입니다. 단일 YAML로 6개 AI 도구 규칙을 컴파일합니다.
+  - 무료 워크벤치: https://rulemint.vercel.app/
+  - GitHub Pages 미러: https://jinrov41-spec.github.io/rulemint/
+  - 저장소: https://github.com/jinrov41-spec/rulemint
+  - 구매: Pro $39 1회 결제 (크티 ₩49,000 https://ctee.kr/item/store/125200) · Team $129 (크티 ₩149,000 https://ctee.kr/item/store/125204) · 선택 업데이트 구독 월 $9
+- **발주데스크 (OrderDesk)** (v0.1.1-rc.10) — 거래처 발주서 엑셀을 검수하고 거래명세서 PDF·정리 엑셀을 PC 오프라인에서 발행하는 Windows 11 도구입니다.
+  - 무료 브라우저 체험: https://jinrov41-spec.github.io/Revenue72/#sandbox
+  - 저장소·안내 페이지: https://github.com/jinrov41-spec/Revenue72
+  - 구매: 스탠다드 1PC ₩99,000 (크티 https://ctee.kr/item/store/125127)
+- **Launch OS** (v1.0.0, $29) — 디지털 상품을 올리기 전 20분 점검용 오프라인 툴킷입니다. Gumroad 수수료·한국 정산 계산기, 가격 사다리, 24개 체크리스트, 7일 플랜, 위험 문구 검사기, Python CLI, Claude Code 스킬을 담았습니다.
+  - https://jinrov.gumroad.com/l/launch-os
+
+## 무료 도구·기록
+
+- **AI 실습노트** — 직접 써 본 질문과 답을 원본에서 확인하는 방법: https://jinrov41-spec.github.io/ai-notes/
+- **젤리값 계산기** — 배송비 포함 총액과 100g당 가격을 비교하는 생활 도구 (입력값 전송·저장 없음): https://jinrov41-spec.github.io/tools/jelly-calculator/
+
+## 다운로드 자료
+
+- **계근표 일계표·매입매출원장 자동정리 엑셀** (₩19,000) — Latpeed https://www.latpeed.com/products/DqQn8 · 크티 https://ctee.kr/item/store/128452
+- **「AI가 쓴 상세페이지, 출시 전 검수 7가지」** (한국어 PDF, ₩9,900) — Latpeed https://www.latpeed.com/products/BdNJ2 · Gumroad https://jinrov.gumroad.com/l/whmar
+- **영어판 PDF 「Before You Ship: 7 Checks for an AI-Written Product Page」** ($7) — https://jinrov.gumroad.com/l/vkyevz
+- **맞춤 의뢰: 엑셀 품목코드 매칭** — https://www.latpeed.com/products/Z8pOP
+
+## 채널·문의
+
+- 이메일: jinrov72@gmail.com
+- 카카오톡 1:1 문의: https://open.kakao.com/o/swGMGB1i
+- 네이버 블로그: https://blog.naver.com/jinrov72
+- YouTube: https://www.youtube.com/@jinrov72
+- 포스타입: https://www.postype.com/@jinrov72
+- Instagram: @jinrov_72 (https://www.instagram.com/jinrov_72/)
+- Threads: @jinrov_72
+- GitHub: https://github.com/jinrov41-spec
+
+---
+
+## English
+
+**Jinrov Workshop** is the public hub for local-first tools built by a Korean indie maker.
+
+- **RuleMint** (v1.0.1) — AI agent security auditor, token profiler, and 6-tool rule compiler. Free browser workbench: https://rulemint.vercel.app/ · Pro $39 one-time, Team $129, optional updates $9/month.
+- **OrderDesk (발주데스크)** (v0.1.1-rc.10) — Offline Windows app that audits supplier Excel orders and publishes transaction statement PDFs and summary workbooks. Free browser trial: https://jinrov41-spec.github.io/Revenue72/#sandbox · Standard 1 PC plan ₩99,000.
+- **Launch OS** (v1.0.0, $29) — Offline pre-launch toolkit for digital products: fee and payout calculator, price ladder, 24-item checklist, 7-day plan, claims linter, Python CLI, and Claude Code skills. https://jinrov.gumroad.com/l/launch-os
+- Free tools: AI Practice Notes (https://jinrov41-spec.github.io/ai-notes/), Jelly Price Calculator (https://jinrov41-spec.github.io/tools/jelly-calculator/).
+- Downloads: Scale-log Excel workbook (₩19,000), 「AI가 쓴 상세페이지, 출시 전 검수 7가지」 Korean PDF (₩9,900), and the English PDF 「Before You Ship: 7 Checks for an AI-Written Product Page」 ($7, https://jinrov.gumroad.com/l/vkyevz).
+
+Contact: jinrov72@gmail.com · @jinrov72 (YouTube, Naver Blog, Postype) · @jinrov_72 (Instagram, Threads)
