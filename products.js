@@ -1,6 +1,6 @@
 /**
  * Data-driven catalog for Jinrov's indie-maker workshop.
- * PRODUCTS[0..1] (group: 'lobby') render in the Rovy Store at the top,
+ * PRODUCTS[0..2] (group: 'lobby') render in the Rovy Store at the top,
  * the rest (group: 'archive') render in the compact Archive section below.
  */
 
@@ -108,9 +108,60 @@ export const PRODUCTS = [
     }
   },
   {
+    id: 'rovy-yearend-kit',
+    group: 'lobby',
+    num: '03',
+    version: 'v1.0.0',
+    name: { en: 'Rovy’s Year-End Tax D-10 Kit (2026)', ko: '로비의 연말정산 D-10 실전 체크리스트 & 자동계산 엑셀' },
+    makerNote: {
+      en: 'Year-end tax refunds are decided by what you do before December 31. So Rovy made a kit that shows the exact won amount still on the table.',
+      ko: '연말정산은 12월 31일 전에 뭘 하느냐로 금액이 갈려서, 얼마가 달라지는지 숫자로 보여주는 키트를 만들었습니다.'
+    },
+    description: {
+      en: 'One ZIP: a 3-sheet Excel auto-calculator (enter 9 yellow cells for limits, remaining room, and expected extra refund), a 22-item offline single-file HTML checklist where Rovy reacts to every check, and a 12-item January proof-document sheet — 2026 tax year, no install or sign-up.',
+      ko: 'ZIP 1개에 자동 계산 엑셀 3시트(노란 칸 9개만 넣으면 한도·잔여·예상 추가 환급액 자동 계산), 체크할 때마다 로비가 반응하는 오프라인 HTML 체크리스트 22항목, 1월 간소화 누락 증빙 12개 체크표를 담았습니다. 2026년 귀속 기준, 설치·가입 없이 바로 씁니다.'
+    },
+    tags: [
+      { en: '3-sheet auto-calculator Excel', ko: '자동계산 엑셀 3시트' },
+      { en: '22-item offline HTML checklist', ko: '오프라인 HTML 체크리스트 22항목' },
+      { en: '12 January proof documents', ko: '1월 증빙서류 12개 체크표' }
+    ],
+    liveUrl: 'https://jinrov.gumroad.com/l/rovy-yearend-kit',
+    liveLabel: { en: 'View on Gumroad', ko: 'Gumroad 상품 페이지' },
+    preview: {
+      src: './assets/preview-rovy-yearend-kit.webp',
+      width: 640,
+      height: 400,
+      alt: {
+        en: 'Rovy’s Year-End Tax D-10 Kit cover showing the auto-calculator Excel sheet beside the offline HTML checklist.',
+        ko: '로비의 연말정산 D-10 실전 키트 소개 이미지. 자동계산 엑셀 시트와 오프라인 HTML 체크리스트가 보입니다.'
+      }
+    },
+    summaryPrice: {
+      usd: { amount: '$3', from: false },
+      krw: { amount: '₩3,900', from: false }
+    },
+    checkout: {
+      usd: [
+        {
+          label: 'Gumroad ($3)',
+          url: 'https://jinrov.gumroad.com/l/rovy-yearend-kit',
+          primary: true
+        }
+      ],
+      krw: [
+        {
+          label: '크티 ₩3,900',
+          url: 'https://ctee.kr/item/store/132351',
+          primary: true
+        }
+      ]
+    }
+  },
+  {
     id: 'rulemint',
     group: 'archive',
-    num: '03',
+    num: '04',
     version: 'v1.0.1',
     name: { en: 'RuleMint', ko: 'RuleMint' },
     makerNote: {
@@ -172,7 +223,7 @@ export const PRODUCTS = [
   {
     id: 'orderdesk',
     group: 'archive',
-    num: '04',
+    num: '05',
     version: 'v0.1.1-rc10',
     name: { en: 'OrderDesk (발주데스크)', ko: '발주데스크 (OrderDesk)' },
     makerNote: {
@@ -224,7 +275,7 @@ export const PRODUCTS = [
   {
     id: 'launch-os',
     group: 'archive',
-    num: '05',
+    num: '06',
     version: 'v1.0.0',
     name: { en: 'Launch OS', ko: 'Launch OS' },
     makerNote: {

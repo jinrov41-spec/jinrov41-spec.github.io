@@ -20,7 +20,7 @@ const I18N = {
     playYearendDesc: '총급여·연금저축·IRP·카드·월세·고향사랑기부금만 넣으면 남은 10일 더 돌려받을 돈과 오늘 할 일 3가지, 로비 세무사 팩폭 등급 카드 저장까지.',
     playGo: '해보기 →',
     heroCta: '로비 놀이터부터 해보기', notesTitle: '어디가 불편했냐면',
-    toolsTitle: '만든 것 · 로비 스토어', toolsBody: '로비 시리즈 2종. 미리보기를 눌러 먼저 구경해 보세요.',
+    toolsTitle: '만든 것 · 로비 스토어', toolsBody: '로비 시리즈 3종. 미리보기를 눌러 먼저 구경해 보세요.',
     archiveTitle: '그 외 작업물 · Archive', archiveBody: 'RuleMint · 발주데스크 · Launch OS — 실무·개발 도구 모음',
     contactTitle: '또 하기 싫은 일이 있나요?',
     contactBody: '뭐가 제일 번거로운지 한마디 남겨주세요. 도구를 쓰다 막힌 것도 여기로 받습니다.',
@@ -73,6 +73,14 @@ const I18N = {
       desc: '모바일 9:16(1080×1920)과 PC 16:9(1920×1080) 고화질 배경화면 6종, 흰 테두리가 있는 투명 PNG 다꾸·굿노트 스티커 12종(512×512)으로 총 18종 PNG를 담았습니다. 1회 결제로 바로 내려받습니다.',
       tags: ['모바일·PC 배경화면 6종', '투명 PNG 스티커 12종', '총 18종 PNG · 1회 결제'],
       trial: 'Gumroad 상품 페이지'
+    },
+    'rovy-yearend-kit': {
+      kind: '연말정산 실전 키트 · 엑셀 3시트 + 오프라인 HTML',
+      title: '로비의 연말정산 D-10 실전 체크리스트 & 자동계산 엑셀',
+      caption: '12/31 전 체크 · 1월 증빙서류 · 예상 추가 환급액 자동 계산',
+      desc: '12/31 전에 끝내는 2026년 귀속 연말정산 실전 키트입니다. 노란 칸 9개만 넣으면 한도·잔여·예상 추가 환급액이 자동 계산되는 엑셀 3시트, 체크할 때마다 로비가 반응하는 오프라인 HTML 체크리스트 22항목, 1월 간소화 누락 증빙 12개 체크표까지 ZIP 하나에 담았습니다.',
+      tags: ['자동계산 엑셀 3시트', '오프라인 HTML 체크리스트 22항목', '1월 증빙서류 12개 체크표'],
+      trial: 'Gumroad 상품 페이지'
     }
   },
   en: {
@@ -94,7 +102,7 @@ const I18N = {
     playYearendDesc: 'Enter gross salary, pension savings · IRP, card spending, monthly rent and hometown donation to see how much more you can get back in the last 10 days, 3 things to do today, and Rovy’s tax-roast grade with a PNG result card.',
     playGo: 'Try it →',
     heroCta: 'Start in Rovy’s playground', notesTitle: 'What got in the way',
-    toolsTitle: 'Things I made · Rovy Store', toolsBody: 'Two Rovy releases. Open a preview to take a closer look.',
+    toolsTitle: 'Things I made · Rovy Store', toolsBody: 'Three Rovy releases. Open a preview to take a closer look.',
     archiveTitle: 'More work · Archive', archiveBody: 'RuleMint · OrderDesk · Launch OS — practical and developer tools',
     contactTitle: 'What do you hate doing twice?',
     contactBody: 'Tell me which bit is a pain. If one of the tools gives you trouble, let me know here too.',
@@ -146,6 +154,14 @@ const I18N = {
       caption: '6 mobile 9:16 & desktop 16:9 + 12 transparent stickers',
       desc: '18 PNG files in one ZIP: 6 high-resolution wallpapers (3 mobile 9:16 at 1080×1920, 3 desktop 16:9 at 1920×1080) and 12 transparent 512×512 stickers with white die-cut borders. One-time purchase, instant download.',
       tags: ['6 wallpapers · mobile & desktop', '12 transparent PNG stickers', '18 PNGs · one-time purchase'],
+      trial: 'View on Gumroad'
+    },
+    'rovy-yearend-kit': {
+      kind: 'Year-end tax kit · 3-sheet Excel + offline HTML',
+      title: 'Rovy’s Year-End Tax D-10 Practical Checklist & Auto-Calculator Excel',
+      caption: 'Checklist before Dec 31 · January proof docs · auto refund estimate',
+      desc: 'A 2026 year-end tax kit to finish before December 31. A 3-sheet Excel auto-calculator (enter 9 yellow cells for limits, remaining room, and expected extra refund), a 22-item offline HTML checklist where Rovy reacts to every check, and a 12-item sheet of documents the January simplified service often misses — all in one ZIP.',
+      tags: ['3-sheet auto-calculator Excel', '22-item offline HTML checklist', '12 January proof documents'],
       trial: 'View on Gumroad'
     }
   }
