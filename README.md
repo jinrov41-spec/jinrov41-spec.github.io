@@ -14,7 +14,8 @@
 - **로비의 연말정산 D-10 더 돌려받기 계산기** — 2026년 귀속 연말정산 마감 D-10. 총급여, 연금저축·IRP 납입액, 신용카드 vs 체크카드·현금영수증 사용액, 월세·고향사랑기부금만 넣으면 남은 10일 더 돌려받을 수 있는 돈, 오늘 바로 할 일 3가지, 로비 세무사의 팩폭 등급과 결과 카드 PNG 저장: https://jinrov41-spec.github.io/tools/rovy-yearend/
 - **로비의 구독료 누수 탐지기** — 넷플릭스·티빙·유튜브 프리미엄·멜론·ChatGPT·쿠팡 와우 같은 구독을 칩으로 고르거나 직접 추가하고 사용 빈도(매일/가끔/안 씀)만 1탭으로 찍으면 월 총 구독료, 1년에 새는 돈, 치킨 N마리·해외항공권 N% 환산, 탐정 로비의 팩폭 등급(Lv.1~6), 오늘 해지하면 아끼는 돈 TOP 3와 결과 카드 PNG 저장(금액·이름 숨김 익명 공유 토글 포함): https://jinrov41-spec.github.io/tools/rovy-subleak/
 - **로비의 AI 취향 궁합 테스트** — GenRank API v2(2026-52주)로 8개 일상 카테고리에서 AI 6곳(ChatGPT·네이버 AI 브리핑·Claude·Gemini·구글 AI 개요·네이버 AI탭)이 각각 1픽으로 꼽은 브랜드를 맞혀보는 30초 테스트. 8문제 중 내 선택과 가장 많이 겹치는 1등 AI, 6개 AI 일치율 막대, 문항별 내 편, 가장 안 맞는 AI, AI별 출처 성향, 이번 주 순위 변동, 로비 팩폭 한 줄, 결과 카드 PNG 저장·링크 복사(URL 해시에만 답안 인코딩)까지. 측정 주 2026-52 · 출처: GenRank.com · 품질/판매 순위 아님: https://jinrov41-spec.github.io/tools/rovy-ai-match/
-  - 다섯 도구 모두 설치·가입·외부 전송 없이 브라우저에서만 동작하며, 하단에서 YouTube @jinrov72 (https://www.youtube.com/@jinrov72)와 AI 자격증 상담소 (https://jinrov41-spec.github.io/ai-cert-counselor/)로 연결됩니다.
+- **로비의 회의 비용 계산기** — "이 회의, 지금 얼마 태우고 있나?" 참석자 수와 직급별 시급(신입·대리·과장·팀장·임원 또는 직접 입력), 회의 시간(30분·1시간·2시간 프리셋 + 직접 입력)만 넣으면 총 회의 비용과 실시간 1초당 태우는 돈(▶ 회의 시작 라이브 카운터), 커피·치킨·월세 환산, 로비의 6단계 팩폭 등급, 회의 줄이는 팁 3가지와 결과 카드 PNG 저장까지: https://jinrov41-spec.github.io/tools/rovy-meeting-cost/
+  - 여섯 도구 모두 설치·가입·외부 전송 없이 브라우저에서만 동작하며, 하단에서 YouTube @jinrov72 (https://www.youtube.com/@jinrov72)와 AI 자격증 상담소 (https://jinrov41-spec.github.io/ai-cert-counselor/)로 연결됩니다.
 
 ## 만든 것 · 로비 스토어 (01~03)
 

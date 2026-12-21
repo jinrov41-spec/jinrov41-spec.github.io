@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'self'">
+<title>로비의 회의 비용 계산기 · 이 회의, 지금 얼마 태우고 있나? · 로비의 무료 놀이터</title>
+<meta name="description" content="이 회의, 지금 얼마 태우고 있나? 참석자 수와 직급별 시급(신입·대리·과장·팀장·임원 또는 직접 입력), 회의 시간(30분·1시간·2시간)만 넣으면 총 회의 비용과 1초당 태우는 돈, 커피·치킨·월세 환산, 로비의 팩폭 등급과 회의 줄이는 팁 3가지, 결과 카드 PNG 저장까지. 입력값은 서버로 전송되지 않는다냥.">
+<meta property="og:title" content="이 회의, 지금 얼마 태우고 있나? · 로비의 회의 비용 계산기 💸">
+<meta property="og:description" content="참석자와 시급, 회의 시간만 넣으면 총 회의 비용이 바로 나온다냥. 1초당 태우는 돈, 커피·치킨·월세 환산, 로비의 팩폭 등급과 결과 카드 PNG 저장까지. 무료·가입 없음·입력값 서버 전송 없음.">
+<meta property="og:image" content="https://jinrov41-spec.github.io/tools/rovy-meeting-cost/og.png">
+<meta property="og:url" content="https://jinrov41-spec.github.io/tools/rovy-meeting-cost/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<style>
+:root{
+  --bg:#F6F1E7; --paper:#FFFDF7; --ink:#1C1B18; --muted:#6A6254; --line:#DCD2BF; --line-strong:#B9AC93;
+  --mustard:#E5A93B; --mustard-deep:#8F6008; --terracotta:#B3402A; --focus:#8F6008; --wash:#EFE7D6;
+  --sans:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p,dl,dd,figure,blockquote,ol{margin:0}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.shell{width:min(1000px,100% - 32px);margin-inline:auto}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:850;letter-spacing:-.04em;text-decoration:none;font-size:.95rem;min-height:44px}
+.brand img{width:30px;height:30px;border-radius:9px;border:1.5px solid var(--ink);object-fit:cover}
+.bar-tag{font-size:.76rem;font-weight:800;color:var(--mustard-deep);background:#F7E6BF;border:1px solid #E7C87E;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0 14px}
+.kicker{display:inline-flex;align-items:center;gap:5px;font-size:.76rem;font-weight:800;color:var(--mustard-deep);background:#F7E6BF;border:1px solid #E7C87E;border-radius:999px;padding:4px 12px;margin-bottom:10px}
+h1{font-size:clamp(1.95rem,8vw,3.35rem);font-weight:900;letter-spacing:-.065em;line-height:1.1}
+.lede{margin-top:9px;color:var(--muted);font-size:.93rem;line-height:1.55;max-width:34rem}
+.lede b{color:var(--ink);font-weight:820}
+.hero-art{flex:none;width:clamp(84px,23vw,136px);aspect-ratio:1;border-radius:26px;border:2px solid var(--ink);background:#F3E6CE;overflow:hidden;transform:rotate(-3deg);box-shadow:-4px 5px 0 rgba(28,27,24,.14)}
+.hero-art img{display:block;width:100%;height:100%;object-fit:cover}
+.clue{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:14px;padding:11px 14px;background:var(--paper);border:1.5px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 rgba(28,27,24,.12)}
+.clue-badge{display:inline-flex;align-items:center;justify-content:center;padding:4px 12px;border-radius:999px;background:var(--ink);color:#FFF9EE;font-weight:900;font-size:.82rem;letter-spacing:-.02em}
+.clue-text{font-size:.8rem;font-weight:750;color:var(--ink);line-height:1.45}
+.work{display:flex;flex-direction:column;gap:18px;padding-bottom:6px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 16px 16px}
+.form-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
+.form-head h2{font-size:1.12rem;letter-spacing:-.045em;font-weight:850}
+.form-sub{margin:2px 0 4px;font-size:.76rem;color:var(--muted);line-height:1.45}
+.form-sub b{color:var(--ink);font-weight:800}
+.text-btn{border:0;background:none;color:var(--mustard-deep);font-size:.8rem;font-weight:800;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 2px}
+.q{border:0;padding:0;margin:14px 0 0;min-width:0}
+.q + .q{border-top:1px dashed var(--line);padding-top:14px}
+.q legend{padding:0;display:flex;align-items:center;gap:7px;font-size:.9rem;font-weight:820;letter-spacing:-.03em}
+.q legend em{font-style:normal;color:var(--muted);font-weight:650;font-size:.76rem}
+.qnum{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--mustard);color:var(--ink);font-size:.76rem;font-weight:900;flex:none;letter-spacing:0}
+.rank-list{margin-top:8px;display:grid;gap:7px}
+.rank-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 9px 8px 12px;border:1.5px solid var(--line);border-radius:14px;background:#fff;transition:background-color .12s,border-color .12s}
+.rank-row.on{border-color:var(--mustard);background:#FFFBF0}
+.rank-head{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;min-width:0}
+.rank-head b{font-size:.92rem;font-weight:850;letter-spacing:-.03em;white-space:nowrap}
+.rate{display:inline-flex;align-items:center;gap:3px;font-size:.7rem;font-weight:750;color:var(--muted);white-space:nowrap}
+.rate input{width:64px;border:1.5px solid var(--line-strong);border-radius:8px;background:#fff;padding:3px 6px;min-height:34px;font-size:.82rem;font-weight:820;font-variant-numeric:tabular-nums;text-align:right}
+.rate input:focus-visible{outline:3px solid var(--mustard);outline-offset:1px;border-color:var(--ink)}
+.rate .unit{font-size:.68rem;color:var(--muted);font-weight:700}
+.stepper{display:inline-flex;align-items:center;gap:2px;background:var(--wash);border-radius:11px;padding:3px}
+.step-btn{width:36px;height:36px;border:0;border-radius:8px;background:#fff;font-size:1.1rem;font-weight:900;line-height:1;padding:0;color:var(--ink);transition:background-color .12s}
+.step-btn:disabled{opacity:.4;cursor:default}
+@media (hover:hover){.step-btn:not(:disabled):hover{background:#FFF1D2}}
+.step-num{min-width:30px;text-align:center;font-size:.95rem;font-weight:900;font-variant-numeric:tabular-nums}
+.chip-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.chip{min-height:42px;padding:0 6px;border:1.5px solid var(--line-strong);border-radius:999px;background:#fff;font-size:.82rem;font-weight:800;letter-spacing:-.02em;transition:background-color .12s,border-color .12s;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#FFF9EE}
+.chip[aria-pressed="true"]::after{content:" ✓";font-weight:900}
+@media (hover:hover){.chip:hover{background:var(--wash)} .chip[aria-pressed="true"]:hover{background:var(--ink)}}
+.dur-entry{display:flex;align-items:center;gap:8px;margin-top:8px;border:1.5px solid var(--line-strong);border-radius:12px;background:#fff;padding:0 12px;min-height:46px}
+.dur-entry:focus-within{outline:3px solid var(--mustard);outline-offset:1px;border-color:var(--ink)}
+.dur-entry .slabel{font-size:.78rem;font-weight:780;color:var(--muted);flex:none}
+.dur-entry input{flex:1;min-width:0;border:0;outline:none;background:transparent;font-size:.95rem;font-weight:850;text-align:right;min-height:42px;padding:0;font-variant-numeric:tabular-nums}
+.dur-entry .unit{font-size:.76rem;font-weight:700;color:var(--muted);flex:none}
+.burn{margin-top:14px;padding:13px 14px 12px;border-radius:16px;background:var(--ink);color:#FFF9EE}
+.burn-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.burn-label{font-size:.78rem;font-weight:800;color:#F7D78A}
+.burn-rate{font-size:.76rem;font-weight:800;color:#FFF9EE;font-variant-numeric:tabular-nums}
+.burn-sec{margin-top:1px;font-size:2.15rem;font-weight:900;letter-spacing:-.05em;color:#FFD25A;line-height:1.12;font-variant-numeric:tabular-nums}
+.burn-sec small{font-size:.82rem;font-weight:750;color:rgba(255,249,238,.72);letter-spacing:-.02em}
+.burn-run{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}
+.burn .btn{min-height:44px;font-size:.85rem;padding:0 14px}
+.burn-timer{font-size:.9rem;font-weight:850;color:#FFD25A;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.burn-timer:empty{display:none}
+.live{margin-top:7px;padding:8px 10px;border-radius:10px;background:#F8EDD3;border:1px solid #E8D3A2;font-size:.78rem;font-weight:740;line-height:1.5;color:var(--ink);font-variant-numeric:tabular-nums}
+.live:empty{display:none}
+.live b{color:var(--mustard-deep);font-weight:850}
+.calc{width:100%;min-height:54px;margin-top:14px;border:0;border-radius:14px;background:var(--ink);color:#FFF9EE;font-weight:850;font-size:1.02rem;letter-spacing:-.03em;display:flex;align-items:center;justify-content:space-between;padding:0 18px;transition:transform .1s}
+.calc:active{transform:scale(.98)}
+.result-area{min-width:0}
+.canvas-wrap{border-radius:20px;overflow:hidden;box-shadow:0 12px 30px rgba(70,45,10,.15);background:#F6F1E7;transition:box-shadow .2s}
+.canvas-wrap.pulse{box-shadow:0 0 0 4px var(--mustard),0 12px 30px rgba(70,45,10,.15)}
+#card{display:block;width:100%;height:auto;aspect-ratio:4/5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:50px;border-radius:14px;border:1.5px solid var(--line-strong);background:var(--paper);font-weight:800;font-size:.9rem;text-decoration:none;padding:0 12px;letter-spacing:-.02em;transition:transform .1s,background-color .12s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--mustard);border-color:var(--mustard);color:var(--ink)}
+@media (hover:hover){.btn:hover{background:var(--wash)} .btn.primary:hover{background:#D99C2E} .text-btn:hover{text-decoration-thickness:2px}}
+.share-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#saveBtn{grid-column:1/-1}
+#copyBtn{grid-column:1/-1}
+.status{min-height:1.45em;margin-top:8px;font-size:.82rem;font-weight:700;color:var(--mustard-deep)}
+.leak-detail{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px 16px 14px}
+.fd-date{font-size:.78rem;font-weight:750;color:var(--mustard-deep)}
+.fd-total-label{margin-top:8px;font-size:.78rem;font-weight:750;color:var(--muted)}
+.fd-total{margin-top:2px;font-size:clamp(1.75rem,7vw,2.1rem);font-weight:900;letter-spacing:-.05em;color:var(--terracotta);font-variant-numeric:tabular-nums;line-height:1.15}
+.fd-total.zero{color:var(--mustard-deep)}
+.fd-quote{margin-top:8px;font-size:1.02rem;font-weight:850;letter-spacing:-.04em;line-height:1.45}
+.fd-list{margin-top:10px}
+.fd-list div{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px dotted var(--line);font-size:.82rem;line-height:1.5}
+.fd-list dt{color:var(--muted);font-weight:700}
+.fd-list dd{font-weight:740;font-variant-numeric:tabular-nums}
+.fd-list dd b{font-weight:850;color:var(--mustard-deep)}
+.todo-title{margin-top:12px;font-size:.88rem;font-weight:850;letter-spacing:-.03em}
+.todo{margin-top:6px;padding-left:1.3em;display:grid;gap:5px;font-size:.84rem;font-weight:720;line-height:1.5}
+.todo li::marker{color:var(--mustard-deep);font-weight:900}
+details.formula{margin-top:12px;font-size:.77rem;color:var(--muted);line-height:1.55;border-top:1px dashed var(--line);padding-top:4px}
+details.formula summary{cursor:pointer;font-weight:780;color:var(--mustard-deep);min-height:42px;display:flex;align-items:center;list-style:none}
+details.formula summary::-webkit-details-marker{display:none}
+details.formula summary::before{content:"+";margin-right:6px;font-weight:800}
+details.formula[open] summary::before{content:"−"}
+.basis ul{margin:4px 0 0;padding-left:1.15em;display:grid;gap:3px}
+.basis a{color:var(--mustard-deep);font-weight:700}
+.disclaimer{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--wash);font-size:.77rem;line-height:1.55;color:var(--muted)}
+.disclaimer b{color:var(--ink)}
+.cta{display:flex;gap:14px;align-items:center;margin:26px 0 0;padding:18px 16px;border:1.5px solid var(--ink);border-radius:22px;background:#F9EED3}
+.cta img{flex:none;width:76px;height:76px;border-radius:18px;border:2px solid var(--ink);object-fit:cover;background:#F3E6CE}
+.cta h2{font-size:1.16rem;letter-spacing:-.045em;line-height:1.3;font-weight:880}
+.cta p{margin-top:6px;font-size:.83rem;color:var(--muted);line-height:1.55}
+.cta-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;padding:18px 0 28px;border-top:1px solid var(--line);margin-top:24px;font-size:.76rem;color:var(--muted)}
+@media (min-width:860px){
+  .work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:30px;align-items:start}
+  .hero{padding:30px 0 20px}
+  .panel{padding:22px 22px 18px}
+}
+@media (min-width:860px) and (min-height:700px){ .result-area{position:sticky;top:16px} }
+@media (max-width:560px){ .cta{flex-direction:column;align-items:flex-start} }
+@media (max-width:340px){ .shell{width:calc(100% - 22px)} .hero-art{display:none} .rate input{width:56px} }
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="bar">
+    <a class="brand" href="../../" aria-label="진로브 작업실 메인으로"><img src="../rovy.webp" alt="" width="30" height="30">진로브 작업실</a>
+    <span class="bar-tag">무료 도구</span>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="kicker">💸 로비의 회의 비용 계산기 · 로비의 무료 놀이터</p>
+      <h1>이 회의, 지금<br>얼마 태우고 있나?</h1>
+      <p class="lede">참석자와 시급, 회의 시간만 넣으면 이 회의가 태우는 돈이 바로 나온다냥. <b>1초당 얼마씩 타는지</b>와 <b>커피·치킨·월세 환산</b>까지 알려준다냥. 입력값은 서버로 안 간다냥.</p>
+    </div>
+    <figure class="hero-art"><img src="../rovy.webp" alt="로비 — 검은 고양이" width="136" height="136"></figure>
+  </section>
+
+  <main class="work">
+    <section class="panel editor" aria-labelledby="form-title">
+      <div class="form-head">
+        <h2 id="form-title">회의 조건 넣기</h2>
+        <button type="button" id="resetBtn" class="text-btn">처음부터</button>
+      </div>
+      <p class="form-sub">기본값은 <b>6명 · 1시간 회의</b>다냥. 숫자를 바꾸면 바로 다시 계산한다냥.</p>
+
+      <fieldset class="q">
+        <legend><span class="qnum">1</span> 참석자 구성 <em>(직급별 인원 · 시간당 시급)</em></legend>
+        <div class="rank-list" id="rankList"></div>
+        <p class="live" id="rankLive" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="q">
+        <legend><span class="qnum">2</span> 회의 시간 <em>(프리셋 1탭 또는 직접 입력)</em></legend>
+        <div class="chip-row" id="durChips" role="group" aria-label="회의 시간 프리셋">
+          <button type="button" class="chip" data-min="30" aria-pressed="false">30분</button>
+          <button type="button" class="chip" data-min="60" aria-pressed="true">1시간</button>
+          <button type="button" class="chip" data-min="120" aria-pressed="false">2시간</button>
+          <button type="button" class="chip" data-min="180" aria-pressed="false">3시간</button>
+        </div>
+        <label class="dur-entry" for="minutes"><span class="slabel">직접 입력</span><input id="minutes" type="text" inputmode="numeric" maxlength="4" value="60" aria-label="회의 시간(분)"><span class="unit">분</span></label>
+      </fieldset>
+
+      <div class="burn" id="burnBox" aria-label="실시간 1초당 태우는 돈 카운터">
+        <div class="burn-head">
+          <p class="burn-label">이 회의, 1초에 태우는 돈</p>
+          <p class="burn-rate" id="perMinRate">1분당 4,667원</p>
+        </div>
+        <p class="burn-sec"><b id="burnRate">78</b>원 <small>/ 1초</small></p>
+        <div class="burn-run">
+          <button type="button" id="startBtn" class="btn primary">▶ 회의 시작하고 태우기</button>
+          <p class="burn-timer" id="burnTimer" aria-live="off"></p>
+        </div>
+      </div>
+
+      <p class="live" id="quickLive" aria-live="polite"></p>
+      <button type="button" class="calc" id="calcBtn"><span>회의 비용 결과 보기</span><span aria-hidden="true">↓</span></button>
+    </section>
+
+    <section class="result-area" aria-label="회의 비용 결과">
+      <div class="canvas-wrap" id="cardWrap">
+        <canvas id="card" width="1080" height="1350" role="img" aria-label="로비의 회의 비용 결과 카드"></canvas>
+      </div>
+      <div class="share-row">
+        <button id="saveBtn" type="button" class="btn primary">결과 카드 저장 (PNG)</button>
+        <button id="copyBtn" type="button" class="btn">링크 복사</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <div class="leak-detail" id="detail">
+        <p class="fd-date" id="fdDate"></p>
+        <p class="fd-total-label">이 회의가 태우는 돈</p>
+        <p class="fd-total" id="fdTotal">0원</p>
+        <blockquote class="fd-quote" id="fdQuote"></blockquote>
+        <dl class="fd-list">
+          <div><dt>참석 · 회의 시간</dt><dd id="bdAttend"></dd></div>
+          <div><dt>시간당 비용</dt><dd id="bdHourly"></dd></div>
+          <div><dt>1초당 태우는 돈</dt><dd id="bdPerSec"></dd></div>
+          <div><dt>커피 환산</dt><dd id="bdCoffee"></dd></div>
+          <div><dt>치킨 환산</dt><dd id="bdChicken"></dd></div>
+          <div><dt>월세 환산</dt><dd id="bdRent"></dd></div>
+        </dl>
+        <h3 class="todo-title">이 회의, 이렇게 줄여라냥</h3>
+        <ol class="todo" id="tipList"></ol>
+        <details class="formula">
+          <summary>계산 기준·근거</summary>
+          <div class="basis" id="basis"></div>
+          <div class="basis">
+            <p>시급은 예시 기본값이다냥(신입 30,000원 · 대리·과장 45,000원 · 팀장·임원 70,000원/시간). 실제로는 급여에 4대보험·복리후생·준비 시간까지 얹은 <b>회사가 부담하는 시간당 인건비</b>로 직접 고쳐 넣어라냥. 환산 가격(커피 4,500원 · 치킨 20,000원 · 원룸 월세 500,000원)도 예시다냥.</p>
+          </div>
+        </details>
+        <p class="disclaimer"><b>예상 참고치다냥.</b> 회의 비용은 회사가 실제로 부담하는 인건비(급여+4대보험·복리후생 등)와 회의 준비·이동 시간에 따라 달라진다냥. 이 도구는 모든 입력을 브라우저 안에서만 계산하고 서버에 저장·전송하지 않는다냥.</p>
+      </div>
+    </section>
+  </main>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <img src="../rovy.webp" alt="" width="76" height="76" loading="lazy">
+    <div>
+      <h2 id="cta-title"><span aria-hidden="true">🎬</span> 로비 주인장의 AI 꿀팁 유튜브 보러가기</h2>
+      <p>이 회의, 얼마 태웠는지 궁금하면 로비가 계산해 줬다냥. AI 도구·업무 자동화·돈 되는 꿀팁은 로비 주인장 유튜브에 짧고 굵게 올라온다냥. 구독 한 번 눌러라냥.</p>
+      <div class="cta-links">
+        <a class="btn primary" href="https://www.youtube.com/@jinrov72" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🎬</span> 로비 주인장의 AI 꿀팁 유튜브 보러가기 (@jinrov72) <span aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://jinrov41-spec.github.io/" target="_blank" rel="noopener noreferrer">진로브 작업실 구경하기 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>진로브 작업실 · 로비의 무료 놀이터</span>
+    <span>예상 참고치 · <a href="https://www.youtube.com/@jinrov72" target="_blank" rel="noopener noreferrer">YouTube @jinrov72 ↗</a></span>
+  </footer>
+</div>
+
+<script>
+'use strict';
+(function(){
+  const $ = function(id){ return document.getElementById(id); };
+  const SANS = '"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",system-ui,sans-serif';
+  const W = 1080, H = 1350;
+  const COFFEE = 4500, CHICKEN = 20000, RENT = 500000;
+  const MAX_COUNT = 30, MAX_RATE = 1000000, MAX_MIN = 1440;
+
+  const RANKS = [
+    { key: 'junior', name: '신입', rate: 30000 },
+    { key: 'mid', name: '대리·과장', rate: 45000 },
+    { key: 'senior', name: '팀장·임원', rate: 70000 }
+  ];
+  const DEFAULTS = { junior: 1, mid: 4, senior: 1, minutes: 60 };
+
+  const GRADES = {
+    1: { title: '이 정도면 전등값은 뽑았다냥', line: '안건만 정하고 짧게 끝내면 본전은 나온다냥.' },
+    2: { title: '커피 한 잔씩은 회사가 샀다냥', line: '한 시간이면 작은 결정 하나는 하고 나와야 아깝지 않다냥.' },
+    3: { title: '치킨이 열 마리 넘게 날아갔다냥', line: '결정 없이 끝난 회의라면 그냥 허공에 뿌린 돈이다냥.' },
+    4: { title: '이 돈이면 치킨이 몇십 마리다냥', line: '아무 결정 없이 끝났으면 로비가 환불을 요구한다냥.' },
+    5: { title: '한 달 월세가 회의실에서 탔다냥', line: '두 시간만 앉아 있어도 이 정도다냥. 전등 끄고 나와라냥.' },
+    6: { title: '회의실이 돈 구멍이다냥', line: '이 돈이면 사람을 하나 더 뽑는다냥. 회의를 반으로 줄여라냥.' }
+  };
+
+  const TIPS_SHORT = [
+    '안건 없으면 잡지 않기 · 30분이면 반값',
+    '보고만 받는 사람은 회의에서 빼기',
+    '공유로 끝날 건 메시지로 대신하기'
+  ];
+  const TIPS_LONG = [
+    '안건과 담당자가 없는 회의는 잡지 않기 — 30분으로 줄이면 그만큼 덜 태운다냥.',
+    '보고만 받는 사람은 빼기 — 꼭 결정에 필요한 사람만 남기면 시간당 비용이 뚝 떨어진다냥.',
+    '공유로 끝날 일은 메시지로 대신하기 — 정할 게 없으면 회의실에 앉을 이유가 없다냥.'
+  ];
+
+  const state = {
+    counts: { junior: DEFAULTS.junior, mid: DEFAULTS.mid, senior: DEFAULTS.senior },
+    rates: { junior: RANKS[0].rate, mid: RANKS[1].rate, senior: RANKS[2].rate },
+    minutes: DEFAULTS.minutes,
+    running: false, runStart: 0, runBase: 0,
+    current: null
+  };
+
+  function clampInt(v, lo, hi){
+    v = Math.round(Number(v));
+    if (!isFinite(v)) return lo;
+    return Math.max(lo, Math.min(hi, v));
+  }
+  function nInt(s){ return parseInt(String(s).replace(/[^\d]/g, ''), 10); }
+
+  /* ---------- format ---------- */
+  function comma(n){ return Math.round(n).toLocaleString('ko-KR'); }
+  function won(n){ return comma(n) + '원'; }
+  function durLabel(min){
+    min = Math.round(min);
+    if (min < 60) return min + '분';
+    const h = Math.floor(min / 60), m = min % 60;
+    return m === 0 ? (h + '시간') : (h + '시간 ' + m + '분');
+  }
+  function rentLabel(rent){
+    const v = Math.round(rent * 10) / 10;
+    return v.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '달치';
+  }
+  function todayLabel(){
+    const d = new Date();
+    const w = ['일','월','화','수','목','금','토'][d.getDay()];
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + '(' + w + ')';
+  }
+  function levelFor(total){
+    if (total <= 150000) return 1;
+    if (total <= 300000) return 2;
+    if (total <= 450000) return 3;
+    if (total <= 800000) return 4;
+    if (total <= 1500000) return 5;
+    return 6;
+  }
+
+  /* ---------- compute ---------- */
+  function computeResult(){
+    let attendees = 0, hourly = 0;
+    const parts = [];
+    for (let i = 0; i < RANKS.length; i++){
+      const r = RANKS[i];
+      const c = clampInt(state.counts[r.key], 0, MAX_COUNT);
+      const rate = clampInt(state.rates[r.key], 0, MAX_RATE);
+      attendees += c; hourly += c * rate;
+      parts.push({ key: r.key, name: r.name, count: c, rate: rate });
+    }
+    const minutes = clampInt(state.minutes, 0, MAX_MIN);
+    const total = hourly * minutes / 60;
+    const perSec = hourly / 3600;
+    const perMin = hourly / 60;
+    const coffee = Math.floor(total / COFFEE);
+    const chicken = Math.floor(total / CHICKEN);
+    const rent = total / RENT;
+    const lv = levelFor(total);
+    const grade = GRADES[lv];
+    const avgRate = attendees > 0 ? hourly / attendees : 0;
+    return {
+      attendees: attendees, hourly: hourly, minutes: minutes, durLabel: durLabel(minutes),
+      total: total, perSec: perSec, perSecR: Math.round(perSec), perMin: perMin, perMinR: Math.round(perMin),
+      coffee: coffee, chicken: chicken, rent: rent, rentStr: rentLabel(rent),
+      avgRate: avgRate, parts: parts, lv: lv, grade: grade,
+      dateLabel: todayLabel(), empty: attendees === 0 || minutes === 0
+    };
+  }
+
+  /* ---------- DOM build: rank rows ---------- */
+  const rankList = $('rankList');
+  RANKS.forEach(function(r){
+    const row = document.createElement('div');
+    row.className = 'rank-row';
+    row.dataset.rank = r.key;
+    row.innerHTML =
+      '<div class="rank-head"><b>' + r.name + '</b>' +
+      '<label class="rate">시간당 <input id="rate-' + r.key + '" type="text" inputmode="numeric" maxlength="7" value="' + r.rate + '" aria-label="' + r.name + ' 시간당 시급(원)"><span class="unit">원</span></label></div>' +
+      '<div class="stepper">' +
+      '<button type="button" class="step-btn" data-act="minus" aria-label="' + r.name + ' 한 명 빼기">−</button>' +
+      '<output class="step-num" id="cnt-' + r.key + '">' + state.counts[r.key] + '</output>' +
+      '<button type="button" class="step-btn" data-act="plus" aria-label="' + r.name + ' 한 명 더하기">+</button>' +
+      '</div>';
+    rankList.appendChild(row);
+  });
+
+  /* ---------- sync inputs -> state ---------- */
+  function readState(){
+    RANKS.forEach(function(r){
+      const inp = $('rate-' + r.key);
+      const v = nInt(inp.value);
+      state.rates[r.key] = clampInt(isNaN(v) ? 0 : v, 0, MAX_RATE);
+      const cnt = $('cnt-' + r.key);
+      cnt.textContent = String(state.counts[r.key]);
+      const row = cnt.closest('.rank-row');
+      row.classList.toggle('on', state.counts[r.key] > 0);
+      const minus = row.querySelector('[data-act="minus"]');
+      const plus = row.querySelector('[data-act="plus"]');
+      minus.disabled = state.counts[r.key] <= 0;
+      plus.disabled = state.counts[r.key] >= MAX_COUNT;
+    });
+    const mi = $('minutes');
+    if (document.activeElement !== mi){
+      const mv = nInt(mi.value);
+      state.minutes = clampInt(isNaN(mv) ? 0 : mv, 0, MAX_MIN);
+    }
+  }
+
+  /* ---------- canvas ---------- */
+  const canvas = $('card');
+  const ctx = canvas.getContext('2d');
+  const rovy = new Image();
+  let rovyOk = false;
+  rovy.onload = function(){ rovyOk = true; if (state.current) renderCard(); };
+  rovy.src = '../rovy.webp';
+
+  function font(weight, size){ return weight + ' ' + size + 'px ' + SANS; }
+  function rr(x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function wrapLines(text, maxWidth){
+    const words = text.split(' ');
+    const lines = []; let cur = '';
+    for (let i = 0; i < words.length; i++){
+      const w = words[i];
+      const test = cur ? cur + ' ' + w : w;
+      if (ctx.measureText(test).width <= maxWidth){ cur = test; continue; }
+      if (cur) lines.push(cur);
+      if (ctx.measureText(w).width > maxWidth){
+        let piece = '';
+        for (const ch of w){
+          if (ctx.measureText(piece + ch).width > maxWidth && piece){ lines.push(piece); piece = ch; }
+          else piece += ch;
+        }
+        cur = piece;
+      } else cur = w;
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function fitLine(text, maxWidth, startSize, minSize, weight){
+    let size = startSize;
+    ctx.font = font(weight, size);
+    while (size > minSize && ctx.measureText(text).width > maxWidth){ size -= 1; ctx.font = font(weight, size); }
+    if (ctx.measureText(text).width > maxWidth){
+      let t = text;
+      while (t.length > 1 && ctx.measureText(t + '…').width > maxWidth) t = t.slice(0, -1);
+      return t + '…';
+    }
+    return text;
+  }
+  function drawBase(pillText, dateText){
+    ctx.clearRect(0, 0, W, H);
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#FAF5EB'); bg.addColorStop(1, '#EFE7D7');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    rr(26, 26, W - 52, H - 52, 44);
+    ctx.strokeStyle = 'rgba(28,27,24,.14)'; ctx.lineWidth = 3; ctx.stroke();
+
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = font(800, 30);
+    const pill = fitLine(pillText, 860, 30, 22, 800);
+    const pw = ctx.measureText(pill).width + 68, ph = 60, px = (W - pw) / 2, py = 52;
+    rr(px, py, pw, ph, 30); ctx.fillStyle = '#E5A93B'; ctx.fill();
+    ctx.fillStyle = '#1C1B18'; ctx.fillText(pill, W / 2, py + ph / 2 + 2);
+
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = font(700, 28); ctx.fillStyle = '#6A6254';
+    if (ctx.measureText(dateText).width > 940) ctx.font = font(700, 24);
+    ctx.fillText(dateText, W / 2, 154);
+  }
+  function drawRovyCircle(cy, r){
+    const cx = W / 2;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+    ctx.fillStyle = '#FFFDF7'; ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+    if (rovyOk) ctx.drawImage(rovy, cx - r, cy - r, r * 2, r * 2);
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.lineWidth = 7; ctx.strokeStyle = '#E5A93B'; ctx.stroke();
+  }
+  function drawEmpty(){
+    drawBase('로비 · 회의 비용 계산기', '참석자와 회의 시간을 넣으면 로비가 계산한다냥');
+    drawRovyCircle(300, 84);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#1C1B18'; ctx.font = font(900, 54);
+    ctx.fillText('이 회의, 얼마 태우고 있나?', W / 2, 560);
+    ctx.fillStyle = '#6A6254'; ctx.font = font(700, 32);
+    ctx.fillText('위에서 참석자와 회의 시간을 넣으면', W / 2, 634);
+    ctx.fillText('로비가 바로 계산해 준다냥.', W / 2, 680);
+  }
+
+  function drawCard(res){
+    drawBase('로비 · 회의 비용 계산기', res.dateLabel + ' · ' + res.attendees + '명 · ' + res.durLabel + ' 회의');
+    drawRovyCircle(246, 72);
+
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#1C1B18';
+    const gTitle = fitLine('Lv.' + res.lv + ' · ' + res.grade.title, 940, 44, 28, 900);
+    ctx.fillText(gTitle, W / 2, 372);
+    ctx.fillStyle = '#6A6254';
+    ctx.font = font(700, 28);
+    let gLines = wrapLines(res.grade.line, 910);
+    if (gLines.length > 2){ ctx.font = font(700, 24); gLines = wrapLines(res.grade.line, 910); }
+    for (let i = 0; i < Math.min(2, gLines.length); i++) ctx.fillText(gLines[i], W / 2, 412 + i * 36);
+
+    // 총 회의 비용 박스
+    const bx = 68, by = 476, bw = 944, bh = 186;
+    rr(bx, by, bw, bh, 28); ctx.fillStyle = '#FFFDF7'; ctx.fill(); ctx.strokeStyle = '#DCD2BF'; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.font = font(700, 27); ctx.fillStyle = '#6A6254';
+    ctx.fillText('이 회의가 태우는 돈 (' + res.durLabel + ')', W / 2, by + 48);
+    const amountText = won(res.total);
+    let aSize = 84;
+    ctx.font = font(900, aSize);
+    while (aSize > 44 && ctx.measureText(amountText).width > bw - 80){ aSize -= 4; ctx.font = font(900, aSize); }
+    ctx.fillStyle = '#B3402A';
+    ctx.fillText(amountText, W / 2, by + 138);
+    ctx.font = font(650, 22); ctx.fillStyle = '#6A6254';
+    const totalSub = '참석 ' + res.attendees + '명 · 시간당 ' + won(res.hourly) + ' · 1초당 ' + comma(res.perSecR) + '원';
+    ctx.fillText(fitLine(totalSub, 860, 22, 16, 650), W / 2, by + 172);
+
+    // 2×2 박스 (환산 · 초당)
+    const boxes = [
+      { label: '커피 환산', value: comma(res.coffee) + '잔', sub: '한 잔 4,500원 기준' },
+      { label: '치킨 환산', value: comma(res.chicken) + '마리', sub: '한 마리 20,000원 기준' },
+      { label: '월세 환산', value: res.rentStr, sub: '원룸 월세 50만 원 기준' },
+      { label: '1초당 태우는 돈', value: comma(res.perSecR) + '원', sub: '1분당 ' + comma(res.perMinR) + '원 · 시간당 ' + comma(res.hourly) + '원' }
+    ];
+    const bxs = [68, 552], bw2 = 460, bh2 = 126, bys = [678, 818];
+    for (let i = 0; i < 4; i++){
+      const x = bxs[i % 2], y = bys[Math.floor(i / 2)];
+      const b = boxes[i];
+      rr(x, y, bw2, bh2, 22); ctx.fillStyle = '#FFFDF7'; ctx.fill(); ctx.strokeStyle = '#DCD2BF'; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.font = font(750, 23); ctx.fillStyle = '#6A6254';
+      ctx.fillText(b.label, x + 24, y + 36);
+      ctx.fillStyle = '#1C1B18';
+      ctx.font = font(900, 38);
+      let vSize = 38;
+      while (vSize > 24 && ctx.measureText(b.value).width > bw2 - 48){ vSize -= 2; ctx.font = font(900, vSize); }
+      ctx.fillText(b.value, x + 24, y + 82);
+      ctx.fillStyle = '#6A6254';
+      ctx.fillText(fitLine(b.sub, bw2 - 48, 20, 15, 650), x + 24, y + 112);
+    }
+
+    // 회의 줄이는 팁 3
+    const ty = 956, th2 = 272;
+    rr(68, ty, 944, th2, 28); ctx.fillStyle = '#1C1B18'; ctx.fill();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#E5A93B'; ctx.font = font(850, 28);
+    ctx.fillText('이 회의, 이렇게 줄여라냥', 104, ty + 48);
+    ctx.fillStyle = '#FFF9EE'; ctx.font = font(650, 21); ctx.textAlign = 'right';
+    ctx.fillText('결정 없이 끝나면 그냥 돈 버리기', 978, ty + 48);
+    for (let i = 0; i < 3; i++){
+      const cy = ty + 92 + i * 58;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.beginPath(); ctx.arc(116, cy, 17, 0, Math.PI * 2); ctx.fillStyle = '#E5A93B'; ctx.fill();
+      ctx.fillStyle = '#1C1B18'; ctx.font = font(900, 22);
+      ctx.fillText(String(i + 1), 116, cy + 1);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#FFF9EE';
+      ctx.font = font(700, 26);
+      ctx.fillText(fitLine(TIPS_SHORT[i], 816, 26, 19, 700), 148, cy + 1);
+    }
+
+    // 워터마크 · 면책
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.font = font(800, 24); ctx.fillStyle = '#8F6008';
+    ctx.fillText('jinrov41-spec.github.io · YouTube @jinrov72', W / 2, 1272);
+    ctx.font = font(650, 20); ctx.fillStyle = '#6A6254';
+    ctx.fillText(fitLine('예시 시급 기준 · 실제 인건비와 다를 수 있음', 900, 20, 16, 650), W / 2, 1306);
+  }
+  function renderCard(){
+    const res = state.current;
+    if (!res) return;
+    if (res.empty) drawEmpty(); else drawCard(res);
+  }
+
+  /* ---------- live / detail ---------- */
+  function updateLive(res){
+    const rankLive = $('rankLive');
+    rankLive.innerHTML = '참석 <b>' + res.attendees + '명</b> · 시간당 <b>' + won(res.hourly) + '</b>' +
+      (res.attendees > 0 ? (' · 평균 시급 <b>' + won(res.avgRate) + '</b>') : '');
+    $('burnRate').textContent = comma(res.perSecR);
+    $('perMinRate').textContent = '1분당 ' + comma(res.perMinR) + '원';
+    $('quickLive').innerHTML = res.empty
+      ? '참석자와 회의 시간을 한 명 이상 넣어라냥.'
+      : ('참석 <b>' + res.attendees + '명</b> · <b>' + res.durLabel + '</b> → 총 <b>' + won(res.total) + '</b> · 1초당 <b>' + comma(res.perSecR) + '원</b>');
+  }
+
+  function updateChips(res){
+    const chips = document.querySelectorAll('#durChips .chip');
+    chips.forEach(function(c){
+      const on = Number(c.dataset.min) === res.minutes;
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function renderDetail(res){
+    const empty = res.empty;
+    $('fdDate').textContent = res.dateLabel + ' · ' + (empty ? '아직 조건 없음' : ('참석 ' + res.attendees + '명 · ' + res.durLabel + ' 회의'));
+    $('fdTotal').textContent = won(res.total);
+    $('fdTotal').classList.toggle('zero', res.total <= 0);
+    $('fdQuote').textContent = empty
+      ? '“참석자와 회의 시간을 넣으면 로비가 바로 계산해 준다냥.”'
+      : ('“이 돈이면 치킨이 ' + comma(res.chicken) + '마리… Lv.' + res.lv + ' ' + res.grade.title + '”');
+
+    $('bdAttend').innerHTML = empty ? '아직 없음'
+      : (res.attendees + '명 · ' + res.durLabel + ' <span style="color:var(--muted)">(' +
+         res.parts.map(function(p){ return p.name + ' ' + p.count; }).join(' · ') + ')</span>');
+    $('bdHourly').innerHTML = '<b>' + won(res.hourly) + '/시간</b>' + (res.attendees > 0 ? (' · 평균 시급 ' + won(res.avgRate)) : '');
+    $('bdPerSec').innerHTML = '<b>' + comma(res.perSecR) + '원/초</b> · ' + comma(res.perMinR) + '원/분';
+    $('bdCoffee').innerHTML = '<b>' + comma(res.coffee) + '잔</b> (한 잔 4,500원 기준)';
+    $('bdChicken').innerHTML = '<b>' + comma(res.chicken) + '마리</b> (한 마리 20,000원 기준)';
+    $('bdRent').innerHTML = '<b>' + res.rentStr + '</b> (원룸 월세 50만 원 기준)';
+
+    const ol = $('tipList');
+    ol.innerHTML = '';
+    TIPS_LONG.forEach(function(t){
+      const li = document.createElement('li');
+      li.textContent = t;
+      ol.appendChild(li);
+    });
+
+    $('basis').innerHTML = empty
+      ? '<ul><li>아직 참석자나 회의 시간이 없다냥.</li></ul>'
+      : ('<ul>' +
+         '<li>총 회의 비용 = Σ(직급별 인원 × 시간당 시급) × 회의 시간(분) ÷ 60</li>' +
+         '<li>참석 ' + res.attendees + '명: ' + res.parts.map(function(p){ return p.name + ' ' + p.count + '명 × ' + comma(p.rate) + '원'; }).join(' + ') +
+           ' = 시간당 ' + won(res.hourly) + '</li>' +
+         '<li>' + won(res.hourly) + ' × ' + res.minutes + '분 ÷ 60 = <b>총 ' + won(res.total) + '</b></li>' +
+         '<li>1초당 비용 = ' + won(res.hourly) + ' ÷ 3,600초 = ' + (Math.round(res.perSec * 10) / 10).toLocaleString('ko-KR') + '원 (표시는 반올림 ' + comma(res.perSecR) + '원)</li>' +
+         '<li>환산: 커피 ' + comma(res.coffee) + '잔(4,500원) · 치킨 ' + comma(res.chicken) + '마리(20,000원) · 월세 ' + res.rentStr + '(500,000원) — 모두 내림 또는 소수 1자리</li>' +
+         '<li>등급: Lv.' + res.lv + ' (' + res.grade.title + ') — 총액 구간 15만 / 30만 / 45만 / 80만 / 150만 원 기준</li>' +
+         '</ul>');
+
+    canvas.setAttribute('aria-label', '회의 비용 결과 카드: Lv.' + res.lv + ' ' + res.grade.title + ', 참석 ' + res.attendees + '명 · ' + res.durLabel + ' · 총 ' + won(res.total) + ' · 커피 ' + res.coffee + '잔 · 치킨 ' + res.chicken + '마리');
+  }
+
+  function update(){
+    readState();
+    const res = computeResult();
+    state.current = res;
+    renderCard();
+    updateLive(res);
+    updateChips(res);
+    renderDetail(res);
+    tickBurn();
+  }
+
+  /* ---------- live burn counter ---------- */
+  function nowMs(){ return (typeof window.__vt === 'number') ? window.__vt : Date.now(); }
+  function tickBurn(){
+    if (!state.running) return;
+    const res = state.current;
+    if (!res) return;
+    const elapsedMs = Math.max(0, nowMs() - state.runStart);
+    const elapsed = Math.floor(elapsedMs / 1000);
+    const mm = String(Math.floor(elapsed / 60)).padStart(2, '0');
+    const ss = String(elapsed % 60).padStart(2, '0');
+    const burned = res.perSec * (elapsedMs / 1000);
+    $('burnTimer').textContent = mm + ':' + ss + ' · ' + won(burned) + ' 태움';
+  }
+  window.__tickBurn = tickBurn;
+
+  function startRun(){
+    state.running = true;
+    state.runStart = nowMs();
+    $('startBtn').textContent = '■ 멈추기';
+    $('startBtn').classList.remove('primary');
+    tickBurn();
+  }
+  function stopRun(){
+    state.running = false;
+    $('startBtn').textContent = '▶ 회의 시작하고 태우기';
+    $('startBtn').classList.add('primary');
+  }
+  setInterval(function(){ if (state.running) tickBurn(); }, 100);
+
+  /* ---------- share / download ---------- */
+  function status(text){ $('status').textContent = text; }
+  function toBlob(){
+    return new Promise(function(resolve, reject){
+      canvas.toBlob(function(b){ if (b) resolve(b); else reject(new Error('blob')); }, 'image/png');
+    });
+  }
+  function fileName(res){
+    return '회의비용_' + res.attendees + '명_' + res.minutes + '분_' + String(Math.round(res.total)) + '원.png';
+  }
+  function buildUrl(){
+    const u = new URL(location.href);
+    u.hash = '';
+    const q = new URLSearchParams();
+    q.set('d', [state.counts.junior, state.counts.mid, state.counts.senior, state.minutes,
+                state.rates.junior, state.rates.mid, state.rates.senior].join('-'));
+    u.search = q.toString();
+    return u.toString();
+  }
+  function loadFromUrl(){
+    const q = new URLSearchParams(location.search);
+    const d = q.get('d');
+    if (!d) return false;
+    const p = d.split('-').map(function(x){ return nInt(x); });
+    if (p.length < 4 || p.some(function(x){ return isNaN(x); })) return false;
+    state.counts.junior = clampInt(p[0], 0, MAX_COUNT);
+    state.counts.mid = clampInt(p[1], 0, MAX_COUNT);
+    state.counts.senior = clampInt(p[2], 0, MAX_COUNT);
+    state.minutes = clampInt(p[3], 0, MAX_MIN);
+    if (p.length >= 7){
+      state.rates.junior = clampInt(p[4], 0, MAX_RATE);
+      state.rates.mid = clampInt(p[5], 0, MAX_RATE);
+      state.rates.senior = clampInt(p[6], 0, MAX_RATE);
+    }
+    RANKS.forEach(function(r){
+      $('rate-' + r.key).value = String(state.rates[r.key]);
+      $('cnt-' + r.key).textContent = String(state.counts[r.key]);
+    });
+    $('minutes').value = String(state.minutes);
+    return true;
+  }
+  function scrollToCard(){
+    const wrap = $('cardWrap');
+    if (wrap.scrollIntoView) wrap.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    wrap.classList.add('pulse');
+    setTimeout(function(){ wrap.classList.remove('pulse'); }, 900);
+  }
+
+  /* ---------- events ---------- */
+  rankList.addEventListener('click', function(e){
+    const btn = e.target.closest('.step-btn');
+    if (!btn) return;
+    const row = btn.closest('.rank-row');
+    const key = row.dataset.rank;
+    const delta = btn.dataset.act === 'plus' ? 1 : -1;
+    state.counts[key] = clampInt(state.counts[key] + delta, 0, MAX_COUNT);
+    update();
+  });
+
+  RANKS.forEach(function(r){
+    $('rate-' + r.key).addEventListener('input', function(){
+      state.rates[r.key] = clampInt(nInt(this.value), 0, MAX_RATE);
+      update();
+    });
+  });
+
+  $('durChips').addEventListener('click', function(e){
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    state.minutes = clampInt(chip.dataset.min, 0, MAX_MIN);
+    $('minutes').value = String(state.minutes);
+    update();
+  });
+
+  $('minutes').addEventListener('input', function(){
+    state.minutes = clampInt(nInt(this.value), 0, MAX_MIN);
+    update();
+  });
+  $('minutes').addEventListener('blur', function(){
+    this.value = String(state.minutes);
+    update();
+  });
+
+  $('startBtn').addEventListener('click', function(){
+    if (state.running) stopRun(); else startRun();
+  });
+
+  $('resetBtn').addEventListener('click', function(){
+    stopRun();
+    $('burnTimer').textContent = '';
+    state.counts = { junior: DEFAULTS.junior, mid: DEFAULTS.mid, senior: DEFAULTS.senior };
+    state.minutes = DEFAULTS.minutes;
+    RANKS.forEach(function(r){
+      state.rates[r.key] = r.rate;
+      $('rate-' + r.key).value = String(r.rate);
+      $('cnt-' + r.key).textContent = String(state.counts[r.key]);
+    });
+    $('minutes').value = String(state.minutes);
+    document.querySelectorAll('#durChips .chip').forEach(function(c){ c.setAttribute('aria-pressed', 'false'); });
+    update();
+    status('처음 상태(6명 · 1시간)로 돌아왔다냥.');
+  });
+
+  $('calcBtn').addEventListener('click', scrollToCard);
+
+  $('saveBtn').addEventListener('click', function(){
+    const res = state.current;
+    if (!res) return;
+    toBlob().then(function(blob){
+      const a = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      a.href = url; a.download = fileName(res);
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+      status('결과 카드 PNG를 저장했다냥 (' + fileName(res) + '). 회의실에 붙여 놓고 써라냥.');
+    }).catch(function(){
+      status('PNG 저장에 실패했다냥. 카드를 길게 눌러 저장해라냥.');
+    });
+  });
+
+  $('copyBtn').addEventListener('click', function(){
+    const url = buildUrl();
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ status('링크를 복사했다냥. 회의 전에 동료한테 보여줘라냥.'); })
+        .catch(function(){ status('링크를 복사하지 못했다냥. 주소창의 링크를 복사해라냥.'); });
+    } else {
+      status('이 브라우저에서는 링크 복사가 안 된다냥. 주소창의 링크를 복사해라냥.');
+    }
+  });
+
+  /* ---------- init ---------- */
+  loadFromUrl();
+  update();
+  requestAnimationFrame(function loop(){ tickBurn(); requestAnimationFrame(loop); });
+})();
+</script>
+</body>
+</html>
