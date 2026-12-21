@@ -23,6 +23,7 @@
  5. 근거·기준·출처 모달    #why-ai 1줄 접힘, 03·04 번호 잔재 0, 모달 inert·스크롤 잠금·초점
  6. 원장 막대·범례 1회     .bar-scale 0, 반복 라벨 제거, 0원 기준 좌우 막대
  7. 해진 종이·영수증       영수증 줄표 입력(9행), 톱니 절취선 2개, 세로 접힘, 펀치홀, 섬유 6%, 도장
+ 7b. D1 최종 마무리         동적 설명 일치·접힘선 완화·입력 최소 너비 72px·통계 · 구분자·행 정렬/링크 줄간격/푸터 여백·한도 도달 이유
  8. 상태 UI                empty·error·slow·stale·fatal
  9. 모바일 390×844         첫 화면 Hero·판정·프리셋 안내·접근성 실측·스크린샷
 10. 데스크톱 1280×800      2단 문서·첫 화면 Hero·접근성 실측·스크린샷
@@ -459,6 +460,10 @@ def main(argv=None) -> int:
         rep.add('id="num-convenience"' in raw_html and 'value="30,000"' in raw_html and 'value="170,000"' in raw_html and raw_html.count('class="ledger-row') >= 8,
                 "생 HTML에 55만 원 스타터 프리셋 입력값·손익계산서 8장 행 채움", f"ledger-row {raw_html.count('class=\"ledger-row')}개")
         rep.add(raw_html.count('class="bar-fill') >= 8 and raw_html.count('class="fold') >= 2 and raw_html.count('class="dog-ear"') == 1, "생 HTML에 0원 기준 막대 8개·접힘선·귀퉁이 접힘 포함")
+        rep.add("왼쪽 빨간 막대" not in raw_html and "전부 플러스예요" in plain, "생 HTML 원장 설명은 전부 플러스(mode-pos) 문구만 — 왼쪽 빨간 막대 설명 0")
+        rep.add(raw_html.count('class="part-sep"') == 24 and raw_html.count('class="ledger-parts num"') == 8, "생 HTML 손익계산서 통계 줄에 · 구분자(8행×3)", f"{raw_html.count('class=\"part-sep\"')}개")
+        rep.add("월 한도 합 25,000원에 꽉 차서" in plain and "소비가 늘어도" in plain and "+290,000원 그대로" in plain, "생 HTML에 NH 월 한도 도달 이유 1줄(소비가 늘어도 +290,000원 그대로)")
+        rep.add('<div class="ledger-badges"></div>' not in raw_html and raw_html.count('class="ledger-badges"') == 6, "생 HTML 배지 없는 행(5·6위)에 빈 배지 칸 없음", f"{raw_html.count('class=\"ledger-badges\"')}개")
         rep.add(raw_html.count('class="tear ') >= 2 and raw_html.count('class="crease"') >= 1 and raw_html.count('class="line-item"') == 9 and 'class="cell"' not in raw_html,
                 "영수증 톱니 절취선 2개·세로 접힘·줄표 입력 9행(상자 격자 .cell 0)", f"tear {raw_html.count('class=\"tear ')} · line-item {raw_html.count('class=\"line-item\"')}")
         rep.add(re.search(r'<div id="doc-modal"[^>]*\bhidden\b', raw_html) is not None, "기준·출처 모달 #doc-modal은 기본 hidden(접힘)")
@@ -980,7 +985,7 @@ def main(argv=None) -> int:
                 stampTransform: sc.transform, stampFilter: sc.filter,
                 stickyRadius: ss.borderRadius, stickyColor: ss.color,
                 folds, dog:{w: Math.round(de.width), h: Math.round(de.height), right: Math.round(de.right), sheetRight: Math.round(sh.right)}, holes, tears,
-                crease: cr ? {pos: ccs.position, w: Math.round(cr.getBoundingClientRect().width), bg: ccs.backgroundImage} : null
+                crease: cr ? {pos: ccs.position, w: Math.round(cr.getBoundingClientRect().width), bg: ccs.backgroundImage, z: ccs.zIndex} : null
               };
             }""")
             rep.add(paper["bodyBg"] == "rgb(244, 239, 230)" and paper["sheetBg"] == "rgb(248, 245, 238)", "옅게 바랜 서류지 바탕(#F4EFE6) + 시트(#F8F5EE)", f"body {paper['bodyBg']} · sheet {paper['sheetBg']}")
@@ -991,8 +996,8 @@ def main(argv=None) -> int:
             rep.add(paper["holes"] == 3, "펀치 구멍 3개(데스크톱)", f"{paper['holes']}개")
             rep.add(len(paper["tears"]) == 2 and all(t["h"] >= 6 and "data:image/svg" in t["mask"] and t["aria"] == "true" for t in paper["tears"]), "영수증 톱니 절취선 2개(상·하 · 마스크 · aria-hidden)", str([(t['w'], t['h']) for t in paper['tears']]))
             ca = re.search(r"rgba\(31, 27, 22, ([0-9.]+)\)", paper["crease"]["bg"]) if paper["crease"] else None
-            rep.add(paper["crease"] is not None and paper["crease"]["pos"] == "absolute" and paper["crease"]["w"] <= 1 and ca is not None and float(ca.group(1)) <= 0.04,
-                    "세로 접힘선(.crease) 아주 옅게 완화(1px · alpha ≤ 0.04)", f"{paper['crease']['w']}px · {paper['crease']['bg'][:60]}")
+            rep.add(paper["crease"] is not None and paper["crease"]["pos"] == "absolute" and paper["crease"]["w"] <= 1 and ca is not None and float(ca.group(1)) <= 0.02 and int(paper["crease"]["z"]) <= 0,
+                    "세로 접힘선(.crease) 거의 안 보이게 완화(1px · alpha ≤ 0.02 · 본문 뒤 z-index 0)", f"{paper['crease']['w']}px · z={paper['crease']['z']} · {paper['crease']['bg'][:64]}")
             rep.add(paper["stampRadius"] == "50%" and float(paper["stampBorder"].rstrip("px")) >= 2 and paper["stampColor"] == "rgb(179, 38, 30)" and "ink-bleed" in paper["stampFilter"], "원형 빨간 인주 도장(#B3261E · 번짐 필터)")
             m = re.match(r"matrix\(([^)]+)\)", paper["stampTransform"])
             vals = [float(x) for x in m.group(1).split(",")] if m else [1, 0, 0, 1, 0, 0]
@@ -1051,6 +1056,53 @@ def main(argv=None) -> int:
             rep.add(aff["items"][8] >= aff["rowsW"] - 2 and aff["items"][0] < aff["rowsW"] * 0.55, "2열 마지막 9번째 항목이 한 줄 전체를 차지(왼쪽 홀로 남지 않음)", f"9번째 {aff['items'][8]}px / 행 {aff['rowsW']}px")
             rep.add(aff["totalBg"] != "rgba(0, 0, 0, 0)" and aff["totalBg"] not in ("rgb(248, 245, 238)",), "합계 행 옅은 배경음영으로 입력 행과 분리", aff["totalBg"])
             rep.add(aff["totalBorder"] == "1px solid", "합계 행 상단 경계선", aff["totalBorder"])
+
+            # ── 7b. D1 최종 6가지 마무리
+            rep.section("7b. D1 최종 6가지 마무리 — 동적 설명 · 접힘선 · 입력 최소 너비 · 구분자 · 행 정렬·링크 줄간격·푸터 여백 · 한도 도달 이유")
+            sub_pos = " ".join(page.inner_text(".ledger-sub").split())
+            rep.add("왼쪽 빨간 막대" not in sub_pos and "전부 플러스" in sub_pos and sub_pos.endswith("보여요."),
+                    "전부 플러스(mode-pos) → .ledger-sub에 왼쪽 빨간 막대 설명 없음(차트와 문구 일치)", sub_pos[:70])
+            reason_now = page.inner_text("#best-reason")
+            rep.add("월 한도 25,000원" in reason_now and "한도까지 받아요" in reason_now and "전월실적" in reason_now and len(reason_now) <= 40,
+                    "Hero 1줄에 월 한도 25,000원 도달 이유 명시(≤40자 · 모바일 한 줄)", f"{reason_now} ({len(reason_now)}자)")
+            cap_note = page.inner_text("#ledger-cap-note")
+            rep.add("NH 올바른 FLEX" in cap_note and "월 한도 합 25,000원에" in cap_note and "소비가 늘어도" in cap_note and "+290,000원 그대로" in cap_note and "원원" not in cap_note,
+                    "원장 헤더 1줄: NH는 4개 항목 월 한도 합 25,000원에 꽉 차 +290,000원 그대로", cap_note)
+            parts_txt = page.evaluate("() => document.querySelector('#ledger .ledger-row .ledger-parts').innerText.replace(/\\s+/g, ' ').trim()")
+            rep.add(parts_txt.count("·") == 3 and re.search(r"연간 혜택\s*300,000원\s*·\s*연회비\s*10,000원", parts_txt) is not None,
+                    "통계 한 줄 사이 가운데 점 · 구분자(연간 혜택 · 연회비 · 월 혜택 · 적용 개월)", parts_txt)
+            bl = page.evaluate("""() => [...document.querySelectorAll('#ledger .ledger-row')].map(r => {
+              const rr = r.getBoundingClientRect(); const meta = r.querySelector('.ledger-meta').getBoundingClientRect(); const quip = r.querySelector('.ledger-quip').getBoundingClientRect();
+              const bd = r.querySelector('.ledger-badges');
+              return { id: r.dataset.cardId, badges: r.querySelectorAll('.ledger-badges .tag').length, bdH: bd ? Math.round(bd.getBoundingClientRect().height) : 0, gap: Math.round(quip.top - meta.bottom), metaTop: Math.round(meta.top - rr.top) };
+            })""")
+            no_badge = [r for r in bl if r["badges"] == 0]
+            rep.add(len(no_badge) == 2 and all(r["bdH"] == 0 and r["gap"] <= 6 for r in no_badge),
+                    "배지 없는 5·6위 행: 빈 배지 간격 제거(메타→한마디 6px 이내)", str(no_badge))
+            meta_tops = [r["metaTop"] for r in bl[1:]]
+            rep.add(max(meta_tops) - min(meta_tops) <= 1, "배지 유무와 무관하게 메타 줄 위치 통일(2~8위)", str(meta_tops))
+            para = page.evaluate("""() => {
+              const info = sel => { const e = document.querySelector(sel); const cs = getComputedStyle(e); const r = e.getBoundingClientRect(); const lh = parseFloat(cs.lineHeight); return { h: Math.round(r.height * 10) / 10, lh: Math.round(lh * 10) / 10, slack: Math.round((r.height - Math.round(r.height / lh) * lh) * 10) / 10 }; };
+              const links = [...document.querySelectorAll('.ledger-basis a, .footer-line a')].map(a => Math.round(a.getBoundingClientRect().height));
+              return { basis: info('.ledger-basis'), footer: info('.footer-line'), links };
+            }""")
+            rep.add(abs(para["basis"]["slack"]) <= 3 and abs(para["footer"]["slack"]) <= 3 and min(para["links"]) >= 44,
+                    "소개 문단 인라인 링크 줄 간격 정상(줄 높이만큼만) + 링크 터치 높이 44px 유지", str(para))
+            foot_gap_d = page.evaluate("() => { const f = document.querySelector('.footer').getBoundingClientRect(); return Math.round(document.documentElement.scrollHeight - (f.bottom + window.scrollY)); }")
+            rep.add(foot_gap_d <= 24, "푸터 뒤 하단 여백 정리(데스크톱 ≤24px)", f"{foot_gap_d}px")
+            in_w_d = page.evaluate("() => [...document.querySelectorAll('#spend-rows .cell-input')].map(i => Math.round(i.getBoundingClientRect().width))")
+            rep.add(len(in_w_d) == 9 and min(in_w_d) >= 72, "입력칸 최소 너비 72px 고정(주유 0원 포함 9칸 · 데스크톱)", str(in_w_d))
+            page.click('.preset-btn[data-preset="small"]')
+            page.wait_for_timeout(450)
+            sub_both = " ".join(page.inner_text(".ledger-sub").split())
+            rep.add("왼쪽 빨간 막대" in sub_both and "오른쪽은 플러스" in sub_both,
+                    "음수 카드가 있을 때(mode-both)만 .ledger-sub에 왼쪽 빨간 막대 설명 표시", sub_both[:70])
+            page.click('.preset-btn[data-preset="monthly78"]')
+            page.wait_for_timeout(450)
+            rep.add(page.inner_text("#best-net") == "+290,000원" and "월 한도 합 25,000원에" in page.inner_text("#ledger-cap-note") and "월 한도 25,000원" in page.inner_text("#best-reason"),
+                    "78만 원 프리셋도 NH +290,000원 그대로인 이유(월 한도 25,000원 도달)가 Hero·원장 헤더에 표시")
+            page.click('.preset-btn[data-preset="starter"]')
+            page.wait_for_timeout(600)
 
             # ── 8. 상태 UI
             rep.section("8. 상태 UI — 빈 결과·오류·느린 응답·지난 주·치명 오류 (JS가 상태 시에만 문구 삽입)")
@@ -1170,6 +1222,18 @@ def main(argv=None) -> int:
                     "78만 원 프리셋 유지 동작(합계 780,000원 · NH +290,000원 · Mr.Life +267,000원)", f"{page_m.inner_text('#spend-total')} / {page_m.inner_text('#best-net')}")
             page_m.click('.preset-btn[data-preset="starter"]')
             page_m.wait_for_timeout(500)
+
+            m_extra = page_m.evaluate("""() => {
+              const inputs = [...document.querySelectorAll('#spend-rows .cell-input')].map(i => Math.round(i.getBoundingClientRect().width));
+              const rows = [...document.querySelectorAll('#ledger .ledger-row')];
+              const nb = rows.map(r => ({ id: r.dataset.cardId, badges: r.querySelectorAll('.ledger-badges .tag').length, bdH: r.querySelector('.ledger-badges') ? Math.round(r.querySelector('.ledger-badges').getBoundingClientRect().height) : 0, gap: Math.round(r.querySelector('.ledger-quip').getBoundingClientRect().top - r.querySelector('.ledger-meta').getBoundingClientRect().bottom) })).filter(r => r.badges === 0);
+              const basis = document.querySelector('.ledger-basis'); const bl = parseFloat(getComputedStyle(basis).lineHeight);
+              const f = document.querySelector('.footer').getBoundingClientRect();
+              return { inputs, nb, basisSlack: Math.round((basis.getBoundingClientRect().height - Math.round(basis.getBoundingClientRect().height / bl) * bl) * 10) / 10, footGap: Math.round(document.documentElement.scrollHeight - (f.bottom + window.scrollY)) };
+            }""")
+            rep.add(len(m_extra["inputs"]) == 9 and min(m_extra["inputs"]) >= 72, "모바일 입력칸 최소 너비 72px(주유 0원 포함 · 탭하기 쉬움)", str(m_extra["inputs"]))
+            rep.add(len(m_extra["nb"]) == 2 and all(r["bdH"] == 0 and r["gap"] <= 6 for r in m_extra["nb"]), "모바일 배지 없는 5·6위 행 빈 간격 0", str(m_extra["nb"]))
+            rep.add(abs(m_extra["basisSlack"]) <= 3 and m_extra["footGap"] <= 24, "모바일 소개 문단 링크 줄 간격 정상 · 푸터 뒤 여백 정리(≤24px)", f"slack={m_extra['basisSlack']} · footerGap={m_extra['footGap']}px")
 
             audit_m = audit(page_m, rep, "모바일", True)
             page_m.screenshot(path=str(ROOT / "data" / "ui-mobile-390.png"), full_page=False)

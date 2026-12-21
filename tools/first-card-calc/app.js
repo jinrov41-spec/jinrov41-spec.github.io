@@ -817,7 +817,10 @@
       return '전월실적 ' + fmt(best.threshold) + '을 못 채워 혜택은 0원이에요';
     }
     var paid = paidGroups(best, true);
-    var lead = leadGroupsText(best.id, paid);
+    var capped = paid.filter(function (g) { return g.capApplied; });
+    var lead = (paid.length >= 2 && capped.length === paid.length)
+      ? '월 한도 ' + fmt(best.monthlyBenefit) + ' 꽉 차 한도까지 받아요'
+      : leadGroupsText(best.id, paid);
     var tail;
     if (best.threshold > 0) tail = best.monthsCounted === 6 ? '연 6개월만 채움' : '전월실적 충족';
     else tail = '전월실적 조건 없음';
@@ -952,6 +955,18 @@
     if (cat) cat.href = genrankCategoryUrl();
   }
 
+  function capNoteHtml(result) {
+    var best = result && result.best;
+    if (!best) return '';
+    var paid = paidGroups(best, true);
+    var capped = paid.filter(function (g) { return g.capApplied; });
+    if (!(paid.length >= 2 && capped.length === paid.length && best.monthlyBenefit > 0)) return '';
+    var names = paid.map(function (g) { return groupShort(best.id, g); }).join(', ');
+    return '<p id="ledger-cap-note" class="ledger-cap-note">' +
+      esc(best.card.name + '는 ' + names + ' ' + paid.length + '개 항목의 월 한도 합 ' + fmt(best.monthlyBenefit) + '에 꽉 차서, 소비가 늘어도 1년 순혜택은 ' + signed(best.net) + ' 그대로예요.') +
+      '</p>';
+  }
+
   function renderLedgerHead(result) {
     var snap = state.snapshot;
     var w = weekMeta();
@@ -961,12 +976,19 @@
     var cat = genrankCategoryUrl();
     var qUrl = fq ? genrankQuestionUrl(fq.slug) : cat;
     var nhRank = nh && nh.rank ? nh.rank : null;
+    var axis = axisInfo(result);
+    var subLead = axis.mode === 'both'
+      ? '오른쪽은 플러스, 왼쪽 빨간 막대는 연회비가 더 커서 손해예요.'
+      : (axis.mode === 'neg'
+        ? '왼쪽 빨간 막대는 연회비가 더 커서 손해예요.'
+        : '전부 플러스예요. 오른쪽으로 길수록 1년 순혜택이 커요.');
     var basis = '후보 8장 = <a class="genrank-link" href="' + esc(cat) + '" target="_blank" rel="noopener">GenRank ' + esc(w.label) + ' 종합</a> 1~7위 + ' +
       '<a class="genrank-link" href="' + esc(qUrl) + '" target="_blank" rel="noopener">‘사회초년생 첫 신용카드’ 질문</a> 2위(NH ' + (nhRank !== null ? nhRank + '위' : '순위 밖') + ') · <span class="nowrap">측정 주 ' + esc(w.label) + ' (' + esc(w.start) + ')</span>';
     $('ledger-head').innerHTML =
       '<h3 class="ledger-title">내 소비 기준 카드별 손익계산서</h3>' +
       '<p class="ledger-basis">' + basis + '</p>' +
-      '<p class="ledger-sub">오른쪽은 플러스, 왼쪽 빨간 막대는 연회비가 더 커서 손해예요. 카드 비교 30~40분 대신 1분, 카드사 약관과 내 소비로 계산했어요. ‘계산 과정’을 누르면 기준 금액과 가정이 보여요.</p>';
+      '<p class="ledger-sub">' + subLead + ' 카드 비교 30~40분 대신 1분, 카드사 약관과 내 소비로 계산했어요. ‘계산 과정’을 누르면 기준 금액과 가정이 보여요.</p>' +
+      capNoteHtml(result);
   }
 
   function deltaTag(overall) {
@@ -1211,7 +1233,7 @@
             '<a class="ledger-card-link" href="' + esc(infoLinkHref) + '" target="_blank" rel="noopener">' +
               '<div class="ledger-name">' + esc(card.name) + '</div>' +
               '<div class="ledger-meta num">' + esc(card.issuer) + ' · ' + esc(card.kind) + ' · ' + esc(rankText) + ' ↗</div>' +
-              '<div class="ledger-badges">' + badge + '</div>' +
+              (badge ? '<div class="ledger-badges">' + badge + '</div>' : '') +
             '</a>' +
           '</div>' +
           '<div class="ledger-net-box">' +
@@ -1222,9 +1244,9 @@
         barHtml(c, axis) +
         '<div class="ledger-parts num">' +
           '<span><b>연간 혜택</b>' + fmt(c.annualBenefit) + '</span>' +
-          '<span><b>연회비</b>' + fmt(c.annualFee) + '</span>' +
-          '<span><b>월 혜택</b>' + fmt(c.monthlyBenefit) + '</span>' +
-          '<span><b>적용 개월</b>' + c.monthsCounted + '개월</span>' +
+          '<span><span class="part-sep" aria-hidden="true">·</span><b>연회비</b>' + fmt(c.annualFee) + '</span>' +
+          '<span><span class="part-sep" aria-hidden="true">·</span><b>월 혜택</b>' + fmt(c.monthlyBenefit) + '</span>' +
+          '<span><span class="part-sep" aria-hidden="true">·</span><b>적용 개월</b>' + c.monthsCounted + '개월</span>' +
         '</div>' +
         '<details class="calc-steps acc-details' + (isOpen ? ' is-ready is-open" open' : '"') + '>' +
           '<summary class="acc-summary">계산 과정: 월 혜택 ' + fmt(c.monthlyBenefit) + ' × ' + c.monthsCounted + '개월 − 연회비 ' + fmt(c.annualFee) + ' = ' + signed(c.net) + ' <span class="chev" aria-hidden="true">▾</span></summary>' +

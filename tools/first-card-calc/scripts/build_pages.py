@@ -101,6 +101,52 @@ def compute_card(card: dict, spend: dict, mode: str, assumptions: dict) -> dict:
     return {"id": card["id"], "monthly": monthly, "annual": annual, "fee": fee, "net": annual - fee, "months": months}
 
 
+def cap_note_line(card: dict, spend: dict, mode: str, assumptions: dict) -> str:
+    """추적 카드가 이 프리셋에서 모든 혜택 항목의 월 한도에 꽉 찼으면 그 이유를 한 줄로 돌려준다."""
+    perf = card.get("performance", {})
+    threshold = float(perf.get("threshold", 0) or 0)
+    excluded = perf.get("excluded_categories", [])
+    total = float(sum(float(v or 0) for v in spend.values()))
+    eligible = total - sum_cat(spend, excluded)
+    enough = threshold == 0 or eligible >= threshold
+    met = True if threshold == 0 else (enough and mode != "no")
+    if not met:
+        return ""
+    paid = []
+    for group in card.get("groups", []):
+        raw = 0.0
+        for rule in group.get("rules", []):
+            base = sum_cat(spend, rule.get("categories", []))
+            share = float(rule.get("assumed_share", 1))
+            kind = rule.get("kind", "percent")
+            if kind == "per_liter":
+                price = float(rule.get("assumed_price_per_liter") or assumptions.get("fuel_price_per_liter", 1700))
+                amount = (base * share) / price * float(rule.get("won_per_liter", 0))
+            elif kind == "tiered_benefit":
+                fr, fc, tr = float(rule["first_rate"]), float(rule["first_cap"]), float(rule["then_rate"])
+                cap_at = fc / fr if fr else 0.0
+                amount = min(base * fr, fc) + max(0.0, base - cap_at) * tr
+            else:
+                amount = base * float(rule.get("rate", 0)) * share
+            rc = rule.get("monthly_cap")
+            if rc is not None:
+                amount = min(amount, float(rc))
+            raw += amount
+        cap = None
+        if group.get("cap_tiers"):
+            cap = tier_cap(group["cap_tiers"], eligible)
+        elif group.get("monthly_cap") is not None:
+            cap = float(group["monthly_cap"])
+        amount = js_round(min(raw, cap)) if cap is not None else js_round(raw)
+        paid.append({"amount": amount, "capApplied": cap is not None and raw > cap})
+    capped = [p for p in paid if p["capApplied"]]
+    if len(paid) >= 2 and len(capped) == len(paid):
+        monthly = sum(p["amount"] for p in paid)
+        net = monthly * 12 - int(card.get("annual_fee", 0) or 0)
+        return f"{len(paid)}개 항목의 월 한도 합 {won(monthly)}에 꽉 차서, 소비가 늘어도 1년 순혜택은 {signed(net)} 그대로예요."
+    return ""
+
+
 def won(n: int) -> str:
     return f"{int(round(n)):,}원"
 
@@ -260,6 +306,8 @@ def main() -> int:
                 f'<td class="num {"neg" if r["net"] < 0 else "pos"}">{signed(r["net"])}</td><td class="num">{r["order"]}위</td></tr>'
             )
 
+        cap_line = cap_note_line(card, presets[0]["spend"], presets[0].get("performance", "yes"), assumptions)
+        cap_html = f'\n  <p class="note">{esc(cap_line)}</p>' if cap_line else ""
         related_q = [x for x in questions if any(t["name"] == name for t in x.get("top", []))]
         rel_html = f'<li><a href="{esc(e_url)}" target="_blank" rel="noopener">GenRank.com에서 {esc(name)} 페이지 보기 ↗</a></li>'
         rel_html += f'<li><a href="{esc(cat_url)}" target="_blank" rel="noopener">GenRank.com {cat_name} 카테고리에서 직접 보기 ↗</a></li>'
@@ -296,7 +344,7 @@ def main() -> int:
     <thead><tr><th>소비 유형</th><th class="num">연간 혜택</th><th class="num">연회비</th><th class="num">1년 순혜택</th><th class="num">8장 중 순위</th></tr></thead>
     <tbody>{preset_rows}</tbody>
   </table>
-  <p class="note">‘{esc(presets[0]['label'])}’ 프리셋에서 {esc(name)}의 1년 순혜택은 <b class="num">{signed(starter['net'])}</b>입니다. 다른 소비는 계산기에서 직접 넣어볼 수 있습니다.</p>
+  <p class="note">‘{esc(presets[0]['label'])}’ 프리셋에서 {esc(name)}의 1년 순혜택은 <b class="num">{signed(starter['net'])}</b>입니다. 다른 소비는 계산기에서 직접 넣어볼 수 있습니다.</p>{cap_html}
   <p><a class="cta" href="{BASE}">내 소비로 직접 계산하기 →</a></p>
 </section>
 <section>
