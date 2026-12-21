@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'self'">
+<title>로비의 AI 취향 궁합 테스트 · 30초 AI 취향 테스트 | 진로브 작업실</title>
+<meta name="description" content="ChatGPT·네이버 AI 브리핑·Claude·Gemini·구글 AI 개요·네이버 AI탭, AI 6곳이 같은 질문에 서로 다른 1픽을 낸다. 8문제 30초 고르면 내 취향과 가장 붙는 AI 1등과 일치율, 문항별 내 편, 출처 성향을 알려준다냥. 측정 주 2026-52 · 출처: GenRank.com · 품질/판매 순위 아님. 입력값은 서버로 전송되지 않는다냥.">
+<meta property="og:title" content="로비의 AI 취향 궁합 테스트 🐾">
+<meta property="og:description" content="AI 6곳이 서로 딴소리 한다. 8문제 30초 고르면 내 취향과 제일 붙는 AI 1등이 나온다냥. 결과 카드 PNG 저장 · 링크 복사까지. 측정 주 2026-52 · 출처: GenRank.com.">
+<meta property="og:image" content="https://jinrov41-spec.github.io/tools/rovy-ai-match/og.png">
+<meta property="og:url" content="https://jinrov41-spec.github.io/tools/rovy-ai-match/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+<header class="bar shell">
+  <a class="brand" href="../../" aria-label="진로브 작업실 메인으로"><img src="../rovy.webp" alt="" width="30" height="30">진로브 작업실</a>
+  <span class="bar-tag" id="weekTag">측정 주 2026-52 · 출처: GenRank.com</span>
+</header>
+
+<main id="main" class="shell" tabindex="-1">
+  <section id="loadingView" class="loading-view" aria-live="polite">
+    <div class="loading-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    <p>이번 주 AI 1픽 데이터를 불러오는 중이다냥…</p>
+  </section>
+
+  <section id="errorView" class="error-view" hidden>
+    <div class="error-art" aria-hidden="true">😿</div>
+    <h1>이번 주 데이터를 아직 받지 못했어요</h1>
+    <p id="errorDetail">GenRank 스냅샷을 불러오지 못했다냥. 인터넷을 확인하고 다시 시도해 보라냥.</p>
+    <button type="button" class="btn primary" id="retryLoadBtn">다시 불러오기</button>
+  </section>
+
+  <!-- 홈 -->
+  <section id="view-home" class="view" hidden>
+    <div class="home-hero">
+      <div class="home-copy">
+        <span class="kicker">🐾 로비의 30초 AI 취향 테스트</span>
+        <h1>AI 6곳이<br>서로 <span class="hl hl-pink">딴소리</span> 한다.</h1>
+        <p class="home-lead">같은 질문에 <b>ChatGPT·네이버 AI·Claude·Gemini</b>가 1등으로 꼽는 게 다르다냥. 8문제만 고르면 <b>내 취향과 제일 붙는 AI 1등</b>을 찾아준다냥.</p>
+        <div class="home-cta-row">
+          <button type="button" class="btn primary big" id="startBtn">30초, 8문제 시작 <span aria-hidden="true">→</span></button>
+          <button type="button" class="btn ghost" id="resumeBtn" hidden>지난 답안으로 다시 보기</button>
+        </div>
+        <p class="home-note">가입·로그인 0 · 답안은 링크에만 저장 · 개인정보 0 · 선지출 0원</p>
+      </div>
+      <div class="home-art" aria-hidden="true">
+        <div class="avatar-frame"><img src="../rovy.webp" alt="" width="180" height="180"></div>
+        <div class="speech">“넌 누구 편이냐냥?”</div>
+        <span class="blob blob-a"></span>
+        <span class="blob blob-b"></span>
+      </div>
+    </div>
+
+    <div class="ai-roster">
+      <span class="roster-label">비교하는 AI 6곳</span>
+      <ul id="rosterList" class="roster-list"></ul>
+    </div>
+
+    <div class="home-grid">
+      <article class="mini-card">
+        <h2>이렇게 나온다냥</h2>
+        <ol class="steps">
+          <li><span class="step-n">1</span><span>오늘 저녁 메뉴부터 카드·은행까지, <b>8문제</b>를 1탭으로 고른다.</span></li>
+          <li><span class="step-n">2</span><span>문제마다 GenRank 1~4위 브랜드 중 <b>내 1픽</b>을 찍는다.</span></li>
+          <li><span class="step-n">3</span><span>6개 AI가 같은 문제에서 뭘 1픽으로 꼽았는지랑 <b>내 일치율</b>을 비교한다.</span></li>
+        </ol>
+      </article>
+      <article class="mini-card">
+        <h2>왜 다시 열까?</h2>
+        <p>AI의 1픽은 매주 일요일 측정 때 바뀐다냥. 결과 링크를 저장해 두면 다음 주에 열었을 때 <b>새 데이터로 자동 재계산</b>된다냥.</p>
+        <p class="mini-strong" id="homeDataLine">데이터: GenRank API v2 · 2026-52주 (2026-12-20 측정)</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 퀴즈 -->
+  <section id="view-quiz" class="view" hidden>
+    <div class="quiz-top">
+      <div class="quiz-meta">
+        <span class="qcount" id="qCount">Q1 / 8</span>
+        <span class="qcat" id="qCat">외식 프랜차이즈</span>
+      </div>
+      <div class="quiz-progress" id="qProgress" role="progressbar" aria-label="진행률" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1"><span id="qProgressFill"></span></div>
+    </div>
+    <div class="quiz-card" id="quizCard">
+      <p class="quiz-hint" id="qHint"></p>
+      <h1 class="quiz-prompt" id="qPrompt"></h1>
+      <p class="quiz-sub" id="qSub">GenRank 2026-52 집계 1~4위 중 하나를 고르면 된다냥</p>
+      <div class="options" id="options"></div>
+      <button type="button" class="none-btn" id="noneBtn"><span>취향 없음 · 다 상관없다</span><span aria-hidden="true">→</span></button>
+      <div class="quiz-nav">
+        <button type="button" class="btn ghost small" id="backBtn">← 이전 문제</button>
+        <button type="button" class="link-btn" id="quizRestartBtn">처음부터</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 결과 -->
+  <section id="view-result" class="view" hidden>
+    <div id="sharedBanner" class="shared-banner" hidden>
+      <span class="shared-tag">공유받은 결과</span>
+      <span id="sharedText">누군가의 AI 취향 결과다냥. 너도 30초 해보고 비교해 보라냥.</span>
+      <button type="button" class="btn primary small" id="sharedTryBtn">나도 해보기 →</button>
+    </div>
+    <div id="compareBanner" class="compare-banner" hidden></div>
+    <div id="resultBody">
+    <header class="result-head">
+      <span class="kicker" id="resultKicker">나의 AI 취향 궁합 결과</span>
+      <h1 id="resultTitle">나는 <span class="hl">ChatGPT파!</span></h1>
+      <p class="result-rate" id="resultRate">8문제 중 6개 일치 · 75%</p>
+      <p class="result-roast" id="resultRoast"></p>
+    </header>
+
+    <div class="card-stage">
+      <div class="canvas-wrap">
+        <canvas id="card" width="1080" height="1350" role="img" aria-label="AI 취향 궁합 결과 카드"></canvas>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="savePngBtn">결과 카드 PNG 저장</button>
+        <button type="button" class="btn" id="copyLinkBtn">링크 복사</button>
+        <button type="button" class="btn ghost" id="retryBtn">다시 하기</button>
+      </div>
+      <p class="share-note" id="shareNote">답안은 주소 뒤 #에만 들어간다냥. 서버 저장 0, 개인정보 0.</p>
+      <div id="recalcBanner" class="recalc-banner" hidden></div>
+    </div>
+
+    <section class="panel" aria-labelledby="rankTitle">
+      <div class="panel-head">
+        <h2 id="rankTitle">6개 AI 궁합 순위</h2>
+        <span class="panel-chip" id="rankChip">8문제 응답 기준</span>
+      </div>
+      <div id="rankBars" class="rank-bars"></div>
+      <p class="panel-note">일치율 = 내가 고른 문제에서 그 AI의 1픽이 내 선택과 같은 비율. 그 AI가 이 문제에 답하지 않았으면 그 문항은 빼고 센다냥. 1픽은 4개 선택지 안에서 가장 많이 언급한 브랜드(동률이면 전체 순위가 높은 쪽)다냥.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="perQTitle">
+      <div class="panel-head">
+        <h2 id="perQTitle">문항별 내 편</h2>
+        <span class="panel-chip" id="perQChip">내 편 0/6</span>
+      </div>
+      <div id="perQuestionList" class="perq-list"></div>
+    </section>
+
+    <div class="detail-grid">
+      <section class="panel" aria-labelledby="sourceTitle">
+        <div class="panel-head">
+          <h2 id="sourceTitle">AI별 출처 성향 한 줄</h2>
+        </div>
+        <p class="panel-sub">각 AI가 답할 때 많이 인용한 사이트와 출처 유형이다냥. 8개 카테고리의 인용 상위 30개 도메인을 합쳐서 셌다냥.</p>
+        <div id="sourceProfile" class="source-list"></div>
+      </section>
+
+      <div class="side-stack">
+        <section class="panel worst-panel" aria-labelledby="worstTitle">
+          <div class="panel-head"><h2 id="worstTitle">가장 안 맞는 AI</h2></div>
+          <div id="worstCard"></div>
+        </section>
+        <section class="panel" aria-labelledby="askTitle">
+          <div class="panel-head"><h2 id="askTitle">1등 AI에게 물어볼 질문 3개</h2></div>
+          <div id="askList" class="ask-list"></div>
+          <p class="panel-note">GenRank에 실제로 측정된 질문 중에서 골랐다냥. 궁금하면 그 AI에게 직접 물어보라냥.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="panel" aria-labelledby="changeTitle">
+      <div class="panel-head">
+        <h2 id="changeTitle">이번 주 순위가 바뀐 문제</h2>
+        <span class="panel-chip" id="changeChip"></span>
+      </div>
+      <div id="rankChanges" class="rank-changes"></div>
+    </section>
+
+    <section class="cta-cards" aria-label="더 보기">
+      <a class="cta-card cta-yt" href="https://www.youtube.com/@jinrov72" target="_blank" rel="noopener noreferrer">
+        <span class="cta-kind">YouTube</span>
+        <span class="cta-title">「진로브 작업실」 @jinrov72</span>
+        <span class="cta-desc">AI 꿀팁 쇼츠와 직접 만든 서비스 이야기 보러 가기</span>
+        <span class="cta-go">구독하러 가기 →</span>
+      </a>
+      <a class="cta-card cta-counsel" href="https://jinrov41-spec.github.io/ai-cert-counselor/" target="_blank" rel="noopener noreferrer">
+        <span class="cta-kind">AI 자격증 상담소</span>
+        <span class="cta-title">학원비 내기 전에 AI 6곳에 물어봤다</span>
+        <span class="cta-desc">자격증 추천이 AI마다 어떻게 다른지, 근거 출처까지 한 장으로 비교</span>
+        <span class="cta-go">구경하러 가기 →</span>
+      </a>
+    </section>
+    <div id="emptyResult" class="panel empty-result" hidden>
+      <div class="empty-art" aria-hidden="true">🙀</div>
+      <h1>전부 “취향 없음”이냥?</h1>
+      <p>8문제를 다 넘기면 로비도 누구 편인지 못 정한다냥. 한 문제라도 골라서 다시 해보라냥.</p>
+      <button type="button" class="btn primary" id="emptyRetryBtn">8문제 다시 하기 →</button>
+    </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer shell">
+  <p class="attr" id="footAttr">측정 주 2026-52 · 출처: GenRank.com · 품질/판매 순위 아님</p>
+  <p class="disclaimer">GenRank.com 수치는 AI 6곳이 브랜드를 얼마나 자주·앞서 언급했는지 집계한 것이며, 브랜드의 품질이나 판매 순위가 아닙니다. AI 추천은 매주 바뀝니다.</p>
+  <p class="foot-links"><a href="https://www.youtube.com/@jinrov72" target="_blank" rel="noopener noreferrer">YouTube @jinrov72</a> · <a href="https://jinrov41-spec.github.io/ai-cert-counselor/" target="_blank" rel="noopener noreferrer">AI 자격증 상담소</a> · <a href="../../">진로브 작업실</a></p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<textarea id="copyFallback" class="sr-only" aria-hidden="true" tabindex="-1"></textarea>
+<script src="./app.js" defer></script>
+</body>
+</html>
