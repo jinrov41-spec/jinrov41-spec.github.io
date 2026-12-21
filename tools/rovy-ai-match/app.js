@@ -21,7 +21,7 @@
     'serpapi/google-ai-overview': '#F2B705',
     'serpapi/naver-ai-mode': '#00A6C0'
   };
-  const PALETTE = ['#6D4AFF', '#FF5CA8', '#22C69B', '#F2B705', '#5B8DEF', '#FF7A59'];
+  const PALETTE = ['#8F6008', '#B3402A', '#E5A93B', '#6A6254', '#7A6A4F', '#C77C2E'];
   const TYPE_LABELS = {
     portal: '포털·블로그',
     social: '소셜',
@@ -880,13 +880,13 @@
     const top = res.top;
 
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#F2EEFF';
+    ctx.fillStyle = '#F6F1E7';
     ctx.fillRect(0, 0, W, H);
 
-    [[1030, 70, 230, '#FFD6E9'], [20, 1315, 270, '#CFF9ED'], [1050, 1270, 170, '#FFE99B'], [170, 40, 80, '#D9CCFF']]
+    [[1030, 70, 230, '#F7E6BF'], [20, 1315, 270, '#EFE7D6'], [1050, 1270, 170, '#F8EDD3'], [170, 40, 80, '#E7C87E']]
       .forEach(([cx, cy, r, c]) => { ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = c; ctx.fill(); });
 
-    ctx.fillStyle = 'rgba(36,26,74,.12)';
+    ctx.fillStyle = 'rgba(28,27,24,.12)';
     for (let i = 0; i < 6; i++) {
       for (let j = 0; j < 2; j++) {
         ctx.beginPath();
@@ -896,10 +896,10 @@
     }
 
     roundRectPath(ctx, 34, 34, 1012, 1282, 54);
-    ctx.fillStyle = '#FFFFFF';
+    ctx.fillStyle = '#FFFDF7';
     ctx.fill();
-    ctx.lineWidth = 7;
-    ctx.strokeStyle = '#241A4A';
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = '#1C1B18';
     ctx.stroke();
 
     // Top pills
@@ -909,9 +909,9 @@
     ctx.font = `800 28px ${SAns}`;
     const pillW = ctx.measureText(pillText).width + 52;
     roundRectPath(ctx, 84, 82, pillW, 56, 28);
-    ctx.fillStyle = '#6D4AFF';
+    ctx.fillStyle = '#E5A93B';
     ctx.fill();
-    ctx.fillStyle = '#FFFFFF';
+    ctx.fillStyle = '#1C1B18';
     ctx.fillText(pillText, 84 + 26, 82 + 30);
 
     const weekText = `측정 주 ${data.weekLabel}`;
@@ -919,41 +919,41 @@
     const weekW = ctx.measureText(weekText).width + 46;
     const weekX = 996 - weekW;
     roundRectPath(ctx, weekX, 84, weekW, 52, 26);
-    ctx.fillStyle = '#F2EEFF';
+    ctx.fillStyle = '#F7E6BF';
     ctx.fill();
     ctx.lineWidth = 4;
-    ctx.strokeStyle = '#241A4A';
+    ctx.strokeStyle = '#E7C87E';
     ctx.stroke();
-    ctx.fillStyle = '#241A4A';
+    ctx.fillStyle = '#8F6008';
     ctx.textAlign = 'center';
     ctx.fillText(weekText, weekX + weekW / 2, 84 + 28);
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
 
     // Headline
-    ctx.fillStyle = '#5F5688';
+    ctx.fillStyle = '#6A6254';
     ctx.font = `800 54px ${SAns}`;
     ctx.fillText('나는', 84, 225);
 
     const headline = headlinePlain(res);
     const titleSize = fitFontSize(ctx, headline, 900, 912, 150, 64);
     ctx.font = `900 ${titleSize}px ${SAns}`;
-    ctx.fillStyle = '#241A4A';
+    ctx.fillStyle = '#1C1B18';
     ctx.fillText(headline, 84, 368);
     const tw = Math.min(912, ctx.measureText(headline).width);
     roundRectPath(ctx, 84, 390, Math.max(70, tw), 20, 10);
-    ctx.fillStyle = res.topRate === 0 ? '#FFB3D5' : '#FFD447';
+    ctx.fillStyle = res.topRate === 0 ? '#E9B9A8' : '#F2CF7E';
     ctx.fill();
 
     const rateText = top && top.rate != null ? `${top.denom}문제 중 ${top.match}개 일치 · ${top.rate}%` : '이번 주 데이터 없음';
     const rateSize = fitFontSize(ctx, rateText, 850, 912, 46, 26);
     ctx.font = `850 ${rateSize}px ${SAns}`;
-    ctx.fillStyle = '#4B2BD6';
+    ctx.fillStyle = '#8F6008';
     ctx.fillText(rateText, 84, 462);
 
     // Rovy
     roundRectPath(ctx, 84, 510, 220, 220, 44);
-    ctx.fillStyle = '#FFE7F3';
+    ctx.fillStyle = '#F3E6CE';
     ctx.fill();
     ctx.save();
     roundRectPath(ctx, 84, 510, 220, 220, 44);
@@ -961,7 +961,7 @@
     if (rovyImg && (rovyImg.naturalWidth || rovyImg.width)) {
       drawImageCover(ctx, rovyImg, 84, 510, 220, 220);
     } else {
-      ctx.fillStyle = '#FF5CA8';
+      ctx.fillStyle = '#B3402A';
       ctx.font = `900 72px ${SAns}`;
       ctx.textAlign = 'center';
       ctx.fillText('로비', 194, 640);
@@ -970,7 +970,7 @@
     ctx.restore();
     roundRectPath(ctx, 84, 510, 220, 220, 44);
     ctx.lineWidth = 6;
-    ctx.strokeStyle = '#241A4A';
+    ctx.strokeStyle = '#1C1B18';
     ctx.stroke();
 
     // Speech bubble
@@ -979,19 +979,19 @@
     ctx.lineTo(286, 638);
     ctx.lineTo(345, 668);
     ctx.closePath();
-    ctx.fillStyle = '#FFF7FB';
+    ctx.fillStyle = '#FFFDF7';
     ctx.fill();
     ctx.lineWidth = 5;
-    ctx.strokeStyle = '#241A4A';
+    ctx.strokeStyle = '#1C1B18';
     ctx.stroke();
     roundRectPath(ctx, 336, 504, 660, 242, 40);
-    ctx.fillStyle = '#FFF7FB';
+    ctx.fillStyle = '#FFFDF7';
     ctx.fill();
     ctx.lineWidth = 5;
-    ctx.strokeStyle = '#241A4A';
+    ctx.strokeStyle = '#1C1B18';
     ctx.stroke();
 
-    ctx.fillStyle = '#C03158';
+    ctx.fillStyle = '#B3402A';
     ctx.font = `850 24px ${SAns}`;
     ctx.fillText('로비 팩폭 한 줄', 368, 544);
 
@@ -1006,14 +1006,14 @@
     }
     const lh = 43;
     const startY = lines.length >= 4 ? 592 : (lines.length === 3 ? 600 : 620);
-    ctx.fillStyle = '#241A4A';
+    ctx.fillStyle = '#1C1B18';
     lines.forEach((ln, i) => ctx.fillText(ln, 368, startY + i * lh));
 
     // Ranking bars
-    ctx.fillStyle = '#241A4A';
+    ctx.fillStyle = '#1C1B18';
     ctx.font = `900 34px ${SAns}`;
     ctx.fillText('AI별 궁합', 84, 802);
-    ctx.fillStyle = '#5F5688';
+    ctx.fillStyle = '#6A6254';
     ctx.font = `750 24px ${SAns}`;
     ctx.textAlign = 'right';
     ctx.fillText('1픽 일치율 · 높은 순', 996, 800);
@@ -1022,7 +1022,7 @@
     ctx.moveTo(84, 822);
     ctx.lineTo(996, 822);
     ctx.lineWidth = 3;
-    ctx.strokeStyle = 'rgba(36,26,74,.18)';
+    ctx.strokeStyle = 'rgba(28,27,24,.18)';
     ctx.stroke();
 
     const rowTop0 = 838;
@@ -1030,13 +1030,13 @@
     res.sorted.forEach((p, i) => {
       const cy = rowTop0 + i * rowH + rowH / 2;
       const color = modelColorFor(p.model);
-      ctx.fillStyle = i === 0 ? '#241A4A' : '#5F5688';
+      ctx.fillStyle = i === 0 ? '#1C1B18' : '#6A6254';
       ctx.font = `900 26px ${SAns}`;
       ctx.fillText(String(i + 1), 84, cy + 9);
 
       const nameSize = fitFontSize(ctx, p.model.short, i === 0 ? 900 : 800, 302, 30, 20);
       ctx.font = `${i === 0 ? 900 : 800} ${nameSize}px ${SAns}`;
-      ctx.fillStyle = '#241A4A';
+      ctx.fillStyle = '#1C1B18';
       ctx.fillText(p.model.short, 124, cy + 10);
 
       const tx = 446;
@@ -1044,10 +1044,10 @@
       const th = 26;
       const ty = cy - 13;
       roundRectPath(ctx, tx, ty, twTrack, th, 13);
-      ctx.fillStyle = '#EFEAFF';
+      ctx.fillStyle = '#EFE7D6';
       ctx.fill();
       ctx.lineWidth = 3;
-      ctx.strokeStyle = '#241A4A';
+      ctx.strokeStyle = '#1C1B18';
       ctx.stroke();
       const pct = p.rate == null ? 0 : Math.max(0, Math.min(100, p.rate));
       if (pct > 0) {
@@ -1058,7 +1058,7 @@
       }
       const pctText = p.rate == null ? '답 없음' : `${p.rate}%`;
       ctx.textAlign = 'right';
-      ctx.fillStyle = i === 0 ? '#B22C5D' : '#241A4A';
+      ctx.fillStyle = i === 0 ? '#B3402A' : '#1C1B18';
       ctx.font = `900 ${p.rate == null ? 24 : 32}px ${SAns}`;
       ctx.fillText(pctText, 996, cy + 11);
       ctx.textAlign = 'left';
@@ -1068,26 +1068,26 @@
     ctx.moveTo(84, 1172);
     ctx.lineTo(996, 1172);
     ctx.lineWidth = 3;
-    ctx.strokeStyle = 'rgba(36,26,74,.18)';
+    ctx.strokeStyle = 'rgba(28,27,24,.18)';
     ctx.stroke();
 
     const w = res.worst;
     const worstText = w && w.rate != null ? `가장 안 맞는 AI: ${w.model.short} (${w.rate}%)` : '가장 안 맞는 AI: –';
     const wSize = fitFontSize(ctx, worstText, 850, 912, 32, 19);
     ctx.font = `850 ${wSize}px ${SAns}`;
-    ctx.fillStyle = '#B22C5D';
+    ctx.fillStyle = '#B3402A';
     ctx.fillText(worstText, 84, 1218);
 
     const f1 = `측정 주 ${data.weekLabel} (${data.weekStart} 측정) · 출처: GenRank.com`;
     const f1Size = fitFontSize(ctx, f1, 850, 912, 28, 19);
     ctx.font = `850 ${f1Size}px ${SAns}`;
-    ctx.fillStyle = '#241A4A';
+    ctx.fillStyle = '#1C1B18';
     ctx.fillText(f1, 84, 1262);
 
     const f2 = '품질·판매 순위 아님 · AI 추천은 매주 바뀜 · jinrov41-spec.github.io/tools/rovy-ai-match';
     const f2Size = fitFontSize(ctx, f2, 700, 912, 22, 14);
     ctx.font = `700 ${f2Size}px ${SAns}`;
-    ctx.fillStyle = '#5F5688';
+    ctx.fillStyle = '#6A6254';
     ctx.fillText(f2, 84, 1296);
   }
 
