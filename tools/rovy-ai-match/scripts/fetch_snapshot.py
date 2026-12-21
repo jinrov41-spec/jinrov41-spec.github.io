@@ -40,17 +40,6 @@ MODEL_SHORT = {
 
 CATEGORIES = [
     {
-        "id": "restaurant",
-        "categoryKey": "services-restaurant-brands",
-        "emoji": "🍔",
-        "prompt": "오늘 저녁, 하나만 먹는다면?",
-        "hint": "배달이든 매장이든, 지금 제일 땡기는 한 곳",
-        "preferredQuestions": [
-            "restaurant-brands-best-general-3",
-            "restaurant-brands-best-general",
-        ],
-    },
-    {
         "id": "streaming",
         "categoryKey": "software-entertainment-videostreaming",
         "emoji": "📺",
@@ -59,8 +48,7 @@ CATEGORIES = [
         "preferredQuestions": [
             "video-streaming-apps-ko",
             "entertainment-videostreaming-best-general-3",
-        ],
-    },
+        ],    },
     {
         "id": "bank",
         "categoryKey": "services-financial-banks",
@@ -70,8 +58,17 @@ CATEGORIES = [
         "preferredQuestions": [
             "financial-banks-best-general",
             "financial-banks-transactional-general",
-        ],
-    },
+        ],    },
+    {
+        "id": "restaurant",
+        "categoryKey": "services-restaurant-brands",
+        "emoji": "🍔",
+        "prompt": "오늘 저녁, 하나만 먹는다면?",
+        "hint": "배달이든 매장이든, 지금 제일 땡기는 한 곳",
+        "preferredQuestions": [
+            "restaurant-brands-best-general-3",
+            "restaurant-brands-best-general",
+        ],    },
     {
         "id": "card",
         "categoryKey": "services-financial-creditcards",
@@ -81,19 +78,7 @@ CATEGORIES = [
         "preferredQuestions": [
             "credit-cards-offer-rewards-ko",
             "financial-creditcards-best-general-6",
-        ],
-    },
-    {
-        "id": "study",
-        "categoryKey": "places-study-cafes",
-        "emoji": "📚",
-        "prompt": "집중 안 될 때, 어디로 갈까?",
-        "hint": "조용히 앉아 있어야 한다면",
-        "preferredQuestions": [
-            "study-cafes-best-general",
-            "study-cafes-best-general-4",
-        ],
-    },
+        ],    },
     {
         "id": "ecommerce",
         "categoryKey": "software-ecommerce-platforms",
@@ -103,8 +88,17 @@ CATEGORIES = [
         "preferredQuestions": [
             "e-commerce-platforms-easiest-beginners-launching-first-store-ko",
             "ecommerce-platforms-best-general",
-        ],
-    },
+        ],    },
+    {
+        "id": "study",
+        "categoryKey": "places-study-cafes",
+        "emoji": "📚",
+        "prompt": "집중 안 될 때, 어디로 갈까?",
+        "hint": "조용히 앉아 있어야 한다면",
+        "preferredQuestions": [
+            "study-cafes-best-general",
+            "study-cafes-best-general-4",
+        ],    },
     {
         "id": "sitebuilder",
         "categoryKey": "software-ecommerce-sitebuilders",
@@ -114,8 +108,7 @@ CATEGORIES = [
         "preferredQuestions": [
             "website-builders-ko",
             "website-builders-small-businesses-ko",
-        ],
-    },
+        ],    },
     {
         "id": "travel",
         "categoryKey": "places-travel-attractions",

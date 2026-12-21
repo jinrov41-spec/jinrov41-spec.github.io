@@ -1,7 +1,18 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'rovyAiMatch_v1';
+  const STORAGE_KEY = 'rovyAiMatch_v2';
+  // v1 공유 링크는 옛 문항 순서로 저장돼 있었다. 현재 순서로 옮겨 읽기 위한 매핑.
+  const LEGACY_V1_ORDER = [
+    'services-restaurant-brands',
+    'software-entertainment-videostreaming',
+    'services-financial-banks',
+    'services-financial-creditcards',
+    'places-study-cafes',
+    'software-ecommerce-platforms',
+    'software-ecommerce-sitebuilders',
+    'places-travel-attractions'
+  ];
   const DATA_URL = './data.json';
   const SAns = '"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",system-ui,sans-serif';
 
@@ -21,7 +32,7 @@
     'serpapi/google-ai-overview': '#F2B705',
     'serpapi/naver-ai-mode': '#00A6C0'
   };
-  const PALETTE = ['#8F6008', '#B3402A', '#E5A93B', '#6A6254', '#7A6A4F', '#C77C2E'];
+  const PALETTE = ['#7E5406', '#B3402A', '#E5A93B', '#6A6254', '#7A6A4F', '#C77C2E'];
   const TYPE_LABELS = {
     portal: '포털·블로그',
     social: '소셜',
@@ -31,7 +42,7 @@
     media: '언론·미디어',
     reference: '백과·참고',
     public: '공공기관',
-    other: '기업·공식 사이트'
+    other: '기타 사이트'
   };
   const PERSONA = {
     'openai/gpt-6-luna': '제일 먼저 떠오르는 무난한 1픽을 집는 안전빵 대장. 고민 길어지면 일단 ChatGPT부터 연다냥.',
@@ -53,6 +64,7 @@
     shared: false,
     rovy: null,
     lastResult: null,
+    shareFile: null,
     toastTimer: 0
   };
 
@@ -74,6 +86,11 @@
     let h = 0;
     for (const ch of String(model.id || model.short || '')) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
     return PALETTE[h % PALETTE.length];
+  }
+
+  function focusQuiet(el) {
+    if (!el || typeof el.focus !== 'function') return;
+    try { el.focus({ preventScroll: true }); } catch (_) { try { el.focus(); } catch (__) {} }
   }
 
   function toast(message) {
@@ -126,24 +143,36 @@
   }
 
   function encodeAnswers(answers) {
-    return 'v1-' + normalizeAnswers(answers).map((a) => (a === 'x' ? 'x' : String(a))).join('');
+    return 'v2-' + normalizeAnswers(answers).map((a) => (a === 'x' ? 'x' : String(a))).join('');
   }
 
-  function decodeAnswers(code) {
-    if (!state.data) return null;
-    const m = /^v1-([0-3x]+)$/.exec(String(code || ''));
-    if (!m) return null;
-    const qs = state.data.questions;
-    if (m[1].length !== qs.length) return null;
+  function decodeChars(chars, qs) {
+    if (chars.length !== qs.length) return null;
     const out = [];
     for (let i = 0; i < qs.length; i++) {
-      const ch = m[1][i];
+      const ch = chars[i];
       if (ch === 'x') { out.push('x'); continue; }
       const n = Number(ch);
       if (!(n >= 0 && n < (qs[i].options || []).length)) return null;
       out.push(n);
     }
     return out;
+  }
+
+  function decodeAnswers(code) {
+    if (!state.data) return null;
+    const m = /^(v1|v2)-([0-3x]+)$/.exec(String(code || ''));
+    if (!m) return null;
+    const qs = state.data.questions;
+    if (m[1] === 'v2') return decodeChars(m[2], qs);
+    // v1: 옛 문항 순서 → 현재 순서로 재배열. 매핑이 없으면 현재 순서로 간주한다.
+    const chars = m[2];
+    if (chars.length !== qs.length) return null;
+    const legacyChars = qs.map((q, i) => {
+      const li = LEGACY_V1_ORDER.indexOf(q.categoryKey);
+      return li >= 0 ? chars[li] : chars[i];
+    });
+    return decodeChars(legacyChars, qs);
   }
 
   function arraysEqual(a, b) {
@@ -259,7 +288,7 @@
     const top = res.top;
     const totalQ = state.data.questions.length;
     const skipped = totalQ - res.answeredCount;
-    if (!top || top.rate == null) return '이번 주엔 비교할 수 있는 응답이 없었다냥.';
+    if (!top || top.rate == null) return '이번 주엔 비교할 수 있는 응답이 없었다.';
     let text = `${top.denom}문제 중 ${top.match}개 일치 · ${top.rate}%`;
     const extras = [];
     if (top.denom !== res.answeredCount) extras.push(`내 응답 ${res.answeredCount}문제 기준`);
@@ -268,7 +297,7 @@
     return text + (extras.length ? ` (${extras.join(' · ')})` : '');
   }
 
-  function roastLine(res) {
+  function baseRoast(res) {
     if (!res.top || res.top.rate == null) return '이번 주엔 로비도 할 말을 잃었다냥. 다음 주에 다시 보자냥.';
     if (res.topRate === 0) return '6곳이 하나같이 딴 길을 갔다냥. 네 취향은 아직 AI가 못 따라왔다는 뜻이다냥!';
     const base = PERSONA[res.top.model.id] || '취향이 또렷한 탐험가다냥.';
@@ -277,6 +306,32 @@
     else if (res.topRate < 50) prefix = '아무 AI도 못 맞힐 뻔한 독특한 취향이다냥! ';
     if (res.tiedTop.length > 1) prefix += `${res.tiedTop.length}곳이 공동 1위다냥. `;
     return prefix + base;
+  }
+
+  function patternLine(res) {
+    if (!res.top || res.top.rate == null || res.topRate === 0) return '';
+    const qs = state.data.questions;
+    const norm = res.norm || [];
+    const picked = [];
+    qs.forEach((q, i) => {
+      const a = norm[i];
+      if (typeof a === 'number' && q.options && q.options[a]) picked.push({ q, opt: q.options[a] });
+    });
+    if (!picked.length) return '';
+    const rank1Only = picked.length >= 4 && picked.every(({ opt }) => opt.rank === 1);
+    if (rank1Only) return '1~4위 중 1위만 골랐다냥. 검색 맨 위만 누르는 타입이다냥.';
+    if (res.topRate <= 25) return 'AI 6곳이 다 틀렸다냥. 오히려 상위 1% 독고다이 취향이다냥.';
+    const stream = picked.find(({ q }) => q.categoryKey === 'software-entertainment-videostreaming');
+    if (stream && /TVING|티빙/i.test(stream.opt.name)) return '넷플릭스 대신 TVING 고른 순간 취향 증명 끝났다냥.';
+    const bank = picked.find(({ q }) => q.categoryKey === 'services-financial-banks');
+    if (bank && /신한|국민|KB/i.test(bank.opt.name)) return '카카오뱅크·토스뱅크 대신 시중은행을 고른 안정파다냥.';
+    return '';
+  }
+
+  function roastLine(res) {
+    const base = baseRoast(res);
+    const pattern = patternLine(res);
+    return pattern ? `${base} ${pattern}` : base;
   }
 
   /* ---------- Data loading ---------- */
@@ -298,9 +353,10 @@
     } catch (err) {
       const aborted = err && err.name === 'AbortError';
       $('errorDetail').textContent = aborted
-        ? '데이터 응답이 너무 늦어서 멈췄다냥. 다시 시도해 보라냥.'
-        : 'GenRank 스냅샷을 불러오지 못했다냥. 잠시 후 다시 시도해 보라냥.';
+        ? '데이터 응답이 너무 늦어서 요청을 멈췄습니다. 다시 시도해 주세요.'
+        : 'GenRank 스냅샷을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
       showView('error');
+      focusQuiet($('errorTitle'));
     } finally {
       window.clearTimeout(timer);
     }
@@ -308,7 +364,10 @@
 
   function setupFromData() {
     const data = state.data;
-    $('weekTag').textContent = `측정 주 ${data.weekLabel} · 출처: GenRank.com`;
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(data.weekStart || ''));
+    const shortDate = m ? `${Number(m[2])}/${Number(m[3])}` : String(data.weekStart || '');
+    $('weekTag').textContent = `${shortDate} 측정 · GenRank`;
+    $('weekTag').title = `측정 주 ${data.weekLabel} · 출처: GenRank.com`;
     $('footAttr').textContent = `측정 주 ${data.weekLabel} (${data.weekStart} 측정) · 출처: GenRank.com · 품질/판매 순위 아님`;
     $('homeDataLine').textContent = `데이터: GenRank API v2 · ${data.weekLabel}주 (${data.weekStart} 측정) · 방법론 v${data.methodologyVersion}`;
 
@@ -317,7 +376,7 @@
     data.models.forEach((m) => {
       const li = document.createElement('li');
       li.className = 'roster-chip';
-      li.innerHTML = `<span class="roster-dot" style="background:${modelColorFor(m)}"></span>${esc(m.short)}<span class="roster-weight">${Math.round((m.weight || 0) * 100)}%</span>`;
+      li.innerHTML = `<span class="roster-dot" style="background:${modelColorFor(m)}"></span>${esc(m.short)}`;
       roster.appendChild(li);
     });
   }
@@ -351,9 +410,10 @@
         state.source = sameAsStored ? 'own' : 'shared';
         renderResult({ fromShared: !sameAsStored, recalc: false, stored });
         showView('result');
+        focusQuiet($('resultTitle'));
         return;
       }
-      toast('공유 링크를 읽지 못했다냥. 새로 해보자냥.');
+      toast('공유 링크를 읽지 못했다. 처음부터 다시 해보자.');
       try { window.history.replaceState(null, '', window.location.pathname + window.location.search); } catch (_) {}
     }
     prepareHome();
@@ -378,7 +438,7 @@
     if (opt.previousRank == null) return { cls: 'new', text: 'NEW · 지난주 순위 없음' };
     if (opt.previousRank > opt.rank) return { cls: 'up', text: `▲ ${opt.previousRank - opt.rank}단계 · 지난주 ${opt.previousRank}위` };
     if (opt.previousRank < opt.rank) return { cls: 'down', text: `▼ ${opt.rank - opt.previousRank}단계 · 지난주 ${opt.previousRank}위` };
-    return { cls: 'same', text: `– 변동 없음 · 지난주 ${opt.previousRank}위` };
+    return null;
   }
 
   function renderQuestion() {
@@ -403,14 +463,14 @@
     const noneLabel = $('noneBtn').querySelector('span');
 
     if (!opts.length) {
-      $('qSub').textContent = '이 문제는 이번 주 집계가 없다냥. 넘어가자냥.';
+      $('qSub').textContent = '이 문제는 이번 주 집계가 없다. 넘어가자.';
       const msg = document.createElement('p');
       msg.className = 'change-empty';
-      msg.textContent = '이 문제는 이번 주 집계가 없어서 건너뛴다냥.';
+      msg.textContent = '이 문제는 이번 주 집계가 없어서 건너뛴다.';
       optionsEl.appendChild(msg);
       noneLabel.textContent = '이 문제 건너뛰기 →';
     } else {
-      $('qSub').textContent = `GenRank ${data.weekLabel} 집계 1~4위 중 하나를 고르면 된다냥`;
+      $('qSub').textContent = '이번 주 1~4위 중 하나만 고르면 된다';
       noneLabel.textContent = '취향 없음 · 다 상관없다';
       opts.forEach((opt, idx) => {
         const mv = movementInfo(opt);
@@ -420,12 +480,12 @@
         btn.dataset.rank = String(opt.rank || idx + 1);
         btn.dataset.idx = String(idx);
         btn.setAttribute('aria-pressed', state.answers[i] === idx ? 'true' : 'false');
-        btn.setAttribute('aria-label', `${opt.rank || idx + 1}위 ${opt.name}, ${mv.text.replace(/[▲▼–]/g, '').trim()}`);
+        btn.setAttribute('aria-label', `${opt.rank || idx + 1}위 ${opt.name}${mv ? ', ' + mv.text.replace(/[▲▼–]/g, '').trim() : ''}`);
         btn.innerHTML = `
           <span class="opt-rank" aria-hidden="true">${esc(opt.rank != null ? opt.rank : idx + 1)}</span>
           <span class="opt-body">
             <span class="opt-name">${esc(opt.name)}</span>
-            <span class="opt-move ${mv.cls}">${esc(mv.text)}</span>
+            ${mv ? `<span class="opt-move ${mv.cls}">${esc(mv.text)}</span>` : ''}
           </span>
           <span class="opt-go" aria-hidden="true">→</span>`;
         btn.addEventListener('click', () => selectOption(idx));
@@ -439,6 +499,7 @@
     card.classList.remove('swap');
     void card.offsetWidth;
     card.classList.add('swap');
+    focusQuiet($('qPrompt'));
   }
 
   function selectOption(value) {
@@ -474,6 +535,7 @@
     setHash(state.answers);
     renderResult({ fromShared: false, recalc: false });
     showView('result');
+    focusQuiet($('resultTitle'));
   }
 
   function setHash(answers) {
@@ -499,8 +561,8 @@
       sharedBanner.hidden = false;
       const storedDiff = !!(stored && stored.answers && !arraysEqual(normalizeAnswers(stored.answers), answers));
       $('sharedText').textContent = storedDiff
-        ? '공유받은 결과다냥. 내 지난 답안과 나란히 비교해 봤다냥.'
-        : '누군가의 AI 취향 결과다냥. 너도 30초 해보고 비교해 보라냥.';
+        ? `공유받은 결과다. 내 지난 답안과 나란히 비교해 봤다. (이번 주 ${data.weekLabel} 데이터 기준)`
+        : `누군가의 AI 취향 결과다. 너도 30초 해보고 비교해 보라냥. (이번 주 ${data.weekLabel} 데이터 기준)`;
       if (storedDiff) {
         const ownAnswers = normalizeAnswers(stored.answers);
         const ownRes = computeResult(ownAnswers, data);
@@ -524,7 +586,7 @@
     if (opts.recalc && stored) {
       const { count, names } = changedPicks(stored);
       recalcBanner.hidden = false;
-      recalcBanner.innerHTML = `<b>지난주(${esc(stored.weekLabel || stored.weekStart)}) 답안을 이번 주(${esc(data.weekLabel)}) 데이터로 다시 계산했다냥.</b> AI 1픽이 지난주와 달라진 문제: ${count ? `${esc(names.join(', '))} (${count}문제)` : '없음'}`;
+      recalcBanner.innerHTML = `<b>지난주(${esc(stored.weekLabel || stored.weekStart)}) 답안을 이번 주(${esc(data.weekLabel)}) 데이터로 다시 계산했다.</b> AI 1픽이 지난주와 달라진 문제: ${count ? `${esc(names.join(', '))} (${count}문제)` : '없음'}`;
     } else {
       recalcBanner.hidden = true;
       recalcBanner.textContent = '';
@@ -542,7 +604,11 @@
     $('resultKicker').textContent = shared ? '공유받은 AI 취향 궁합 결과' : '나의 AI 취향 궁합 결과';
     $('resultTitle').innerHTML = titleHtml(res);
     $('resultRate').textContent = rateLine(res);
-    $('resultRoast').textContent = '로비 한마디 — ' + roastLine(res);
+    $('resultRoast').textContent = '로비 한마디 — ' + baseRoast(res);
+    const pattern = patternLine(res);
+    const patternEl = $('resultPattern');
+    patternEl.textContent = pattern;
+    patternEl.hidden = !pattern;
 
     renderRankBars(res);
     renderPerQuestion(res, answers);
@@ -559,8 +625,12 @@
     el.innerHTML = '';
     const skipped = state.data.questions.length - res.answeredCount;
     $('rankChip').textContent = `${res.answeredCount}문제 응답 기준` + (skipped > 0 ? ` · ${skipped}문제 넘김` : '');
+    const weightEl = $('weightList');
+    if (weightEl) {
+      weightEl.innerHTML = state.data.models.map((m) => `<span class="weight-chip">${esc(m.short)} <b>${Math.round((m.weight || 0) * 100)}%</b></span>`).join('');
+    }
     if (!res.sorted.length) {
-      el.innerHTML = '<p class="change-empty">이번 주 궁합 데이터가 없다냥.</p>';
+      el.innerHTML = '<p class="change-empty">이번 주 궁합 데이터가 없다.</p>';
       return;
     }
     res.sorted.forEach((p, idx) => {
@@ -570,7 +640,7 @@
       row.className = 'rank-row' + (isTop ? ' is-top' : '');
       row.innerHTML = `
         <span class="rank-num">${idx + 1}</span>
-        <span class="rank-name">${esc(p.model.short)}<small>${esc(p.model.name)} · 가중치 ${Math.round((p.model.weight || 0) * 100)}%</small></span>
+        <span class="rank-name">${esc(p.model.short)}<small>${esc(p.model.name)}</small></span>
         <span class="rank-track" aria-hidden="true"><span class="rank-fill" style="width:${pct}%;background:${modelColorFor(p.model)}"></span></span>
         <span class="rank-score">${p.rate == null ? '답 없음' : `${p.match}/${p.denom} · ${p.rate}%`}</span>`;
       el.appendChild(row);
@@ -687,7 +757,7 @@
     const stats = computeSourceStats();
     const rows = state.data.models.map((m) => {
       const st = stats[m.id] || { denom: 0, topTypes: [], topDomains: [] };
-      let lineHtml = '이번 주 인용 기록이 없다냥.';
+      let lineHtml = '이번 주 인용 기록이 없다.';
       if (st.denom > 0 && st.topTypes.length) {
         const typesHtml = st.topTypes.map((t) => `<span class="source-type">${esc(TYPE_LABELS[t.type] || t.type)} ${t.share}%</span>`).join(' ');
         const domHtml = st.topDomains.length
@@ -704,25 +774,38 @@
         <p class="source-line">${lineHtml}</p>
       </div>`;
     }).join('');
-    el.innerHTML = rows || '<p class="change-empty">출처 데이터가 없다냥.</p>';
+    el.innerHTML = rows || '<p class="change-empty">출처 데이터가 없다.</p>';
+  }
+
+  function worstTieInfo(res) {
+    const w = res.worst;
+    if (!w || w.rate == null) return { ties: [], allTied: false, rankable: 0 };
+    const rankable = res.perModel.filter((p) => p.denom > 0 && p.rate != null);
+    const ties = rankable.filter((p) => p.rate === w.rate);
+    return { ties, allTied: rankable.length > 0 && ties.length === rankable.length, rankable: rankable.length };
   }
 
   function renderWorst(res) {
     const el = $('worstCard');
     const w = res.worst;
     if (!w || w.rate == null) {
-      el.innerHTML = '<p class="worst-line">이번 주엔 비교할 수 있는 답이 없다냥.</p>';
+      el.innerHTML = '<p class="worst-line">이번 주엔 비교할 수 있는 답이 없다.</p>';
       return;
     }
+    const info = worstTieInfo(res);
     let line;
-    if (res.topRate === 0) line = '6곳이 하나같이 내 선택과 어긋났다냥. 그래도 굳이 꼽자면 여기다냥.';
-    else if (res.top && w.rate === res.top.rate) line = '1등이랑 꼴찌가 똑같은 점수다냥. 6곳이 비슷비슷하게 맞혔다냥.';
+    if (res.topRate === 0) line = '6곳이 하나같이 내 선택과 어긋났다냥. 그래도 굳이 꼽자면 여기다.';
+    else if (info.allTied || (res.top && w.rate === res.top.rate)) line = '1등이랑 꼴찌가 똑같은 점수다냥. 6곳이 비슷하게 맞혔다.';
+    else if (info.ties.length > 1) line = `최저 일치 AI가 ${info.ties.length}곳이나 된다냥. 여기들은 한 번 더 의심하고 보자.`;
     else line = `${w.model.short} 추천은 한 번 더 의심하고 보라냥.`;
+    const nameText = info.allTied
+      ? `${info.rankable}곳 모두 동률`
+      : (info.ties.length > 1 ? `${w.model.short} 외 ${info.ties.length - 1}곳` : w.model.short);
     el.innerHTML = `
-      <div class="worst-name">${esc(w.model.short)}</div>
+      <div class="worst-name">${esc(nameText)}</div>
       <p class="worst-score">${w.denom}문제 중 ${w.match}개 일치 · ${w.rate}%</p>
       <p class="worst-line">${esc(line)}</p>
-      <div class="worst-tag">가중치 ${Math.round((w.model.weight || 0) * 100)}% · ${esc(w.model.name)}</div>`;
+      <div class="worst-tag">${esc(w.model.name)}</div>`;
   }
 
   function renderAskList(res) {
@@ -730,7 +813,7 @@
     el.innerHTML = '';
     const top = res.top;
     if (!top) {
-      el.innerHTML = '<p class="change-empty">질문 예시를 불러오지 못했다냥.</p>';
+      el.innerHTML = '<p class="change-empty">질문 예시를 불러오지 못했다.</p>';
       return;
     }
     const matched = [];
@@ -750,7 +833,7 @@
       picks.push(item);
     }
     if (!picks.length) {
-      el.innerHTML = '<p class="change-empty">질문 예시를 불러오지 못했다냥.</p>';
+      el.innerHTML = '<p class="change-empty">질문 예시를 불러오지 못했다.</p>';
       return;
     }
     picks.forEach(({ q, qn }) => {
@@ -758,7 +841,8 @@
       item.className = 'ask-item';
       item.innerHTML = `
         <span class="ask-cat">${esc(q.emoji || '🐾')} ${esc(q.categoryName)}</span>
-        <a class="ask-text" href="https://www.genrank.com/ko-kr/q/${encodeURIComponent(qn.slug)}" target="_blank" rel="noopener noreferrer">${esc(qn.text)}</a>`;
+        <p class="ask-q">${esc(qn.text)}</p>
+        <a class="ask-text" href="https://www.genrank.com/ko-kr/q/${encodeURIComponent(qn.slug)}" target="_blank" rel="noopener noreferrer">GenRank 질문 원본 보기 <span aria-hidden="true">↗</span></a>`;
       el.appendChild(item);
     });
   }
@@ -785,7 +869,7 @@
     });
     $('changeChip').textContent = rows.length ? `${rows.length}문제 변동` : '변동 없음';
     if (!rows.length) {
-      el.innerHTML = '<p class="change-empty">이번 주는 1~4위 순위가 그대로다냥. 다음 주에 또 보자냥.</p>';
+      el.innerHTML = '<p class="change-empty">이번 주는 1~4위 순위가 그대로다. 다음 주에 또 보자.</p>';
       return;
     }
     el.innerHTML = rows.map(({ q, qi, changes }) => `
@@ -831,28 +915,49 @@
   }
 
   function wrapLines(ctx, text, maxWidth, maxLines) {
-    const chars = Array.from(String(text || ''));
+    const NO_LINE_START = /^[.,!?…·:;)\]}’”」』、。]/;
+    const paragraphs = String(text || '').split('\n');
     const lines = [];
-    let line = '';
-    for (const ch of chars) {
-      if (ch === '\n') { lines.push(line); line = ''; continue; }
-      const test = line + ch;
-      if (ctx.measureText(test).width > maxWidth && line) {
-        lines.push(line);
-        line = ch;
-      } else {
-        line = test;
+    paragraphs.forEach((para) => {
+      const words = para.split(/\s+/).filter(Boolean);
+      let line = '';
+      const pushLine = () => { if (line) { lines.push(line); line = ''; } };
+      for (const word of words) {
+        const test = line ? line + ' ' + word : word;
+        if (ctx.measureText(test).width <= maxWidth) { line = test; continue; }
+        if (line) pushLine();
+        if (ctx.measureText(word).width <= maxWidth) { line = word; continue; }
+        // 한 단어가 maxWidth보다 길 때만 글자 단위로 쪼갠다.
+        for (const ch of Array.from(word)) {
+          const t = line + ch;
+          if (ctx.measureText(t).width > maxWidth && line) {
+            if (NO_LINE_START.test(ch) && line.length > 1) { line = t; }
+            else { pushLine(); line = ch; }
+          } else {
+            line = t;
+          }
+        }
+      }
+      pushLine();
+    });
+    // 줄 첫 글자가 구두점이면 앞 줄 끝에 붙인다.
+    for (let i = 1; i < lines.length; i++) {
+      while (lines[i] && NO_LINE_START.test(lines[i][0])) {
+        lines[i - 1] += lines[i][0];
+        lines[i] = lines[i].slice(1);
       }
     }
-    if (line) lines.push(line);
-    if (lines.length > maxLines) {
-      const kept = lines.slice(0, maxLines);
+    const cleaned = lines.filter((l) => l.length > 0);
+    if (cleaned.length > maxLines) {
+      const kept = cleaned.slice(0, maxLines);
       let last = kept[maxLines - 1];
-      while (last.length > 1 && ctx.measureText(last + '…').width > maxWidth) last = last.slice(0, -1);
+      while (Array.from(last).length > 1 && ctx.measureText(last + '…').width > maxWidth) {
+        last = Array.from(last).slice(0, -1).join('');
+      }
       kept[maxLines - 1] = last + '…';
       return kept;
     }
-    return lines;
+    return cleaned;
   }
 
   function drawImageCover(ctx, img, x, y, w, h) {
@@ -873,6 +978,65 @@
     const rovy = await ensureRovy();
     drawResultCard(ctx, canvas.width, canvas.height, res, rovy);
     canvas.setAttribute('aria-label', `AI 취향 궁합 결과 카드: 나는 ${headlinePlain(res)}, ${rateLine(res)}. ${roastLine(res)}`);
+    await prepareShare(res);
+  }
+
+  function canvasBlob(canvas) {
+    return new Promise((resolve) => {
+      if (!canvas.toBlob) { resolve(null); return; }
+      canvas.toBlob((blob) => resolve(blob || null), 'image/png');
+    });
+  }
+
+  function buildSharePayload() {
+    const res = state.lastResult;
+    if (!res || !res.top) return null;
+    const code = encodeAnswers(state.answers);
+    const base = window.location.href.split('#')[0].split('?')[0];
+    const top = res.top;
+    const caption = top.rate == null
+      ? `나는 ${headlinePlain(res)}`
+      : `나는 ${headlinePlain(res)} ${top.match}/${top.denom} · ${top.rate}%`;
+    return {
+      title: '로비의 AI 취향 궁합 테스트',
+      text: `${caption} — 너는?`,
+      url: `${base}#s=${code}`
+    };
+  }
+
+  async function prepareShare() {
+    const btn = $('shareBtn');
+    if (!btn) return;
+    state.shareFile = null;
+    if (typeof navigator.share !== 'function') { btn.hidden = true; return; }
+    btn.hidden = false;
+    try {
+      const blob = await canvasBlob($('card'));
+      if (blob && typeof File === 'function') {
+        const file = new File([blob], `rovy-ai-taste-${state.data.weekLabel}.png`, { type: 'image/png' });
+        let canFiles = true;
+        try { canFiles = typeof navigator.canShare !== 'function' || navigator.canShare({ files: [file] }); } catch (_) { canFiles = false; }
+        if (canFiles) state.shareFile = file;
+      }
+    } catch (_) { state.shareFile = null; }
+  }
+
+  async function shareCard() {
+    const payload = buildSharePayload();
+    if (!payload || typeof navigator.share !== 'function') { toast('이 브라우저에서는 공유창을 열 수 없다. 링크 복사를 써보자.'); return; }
+    const shareData = { title: payload.title, text: payload.text, url: payload.url };
+    if (state.shareFile) {
+      let canFiles = true;
+      try { canFiles = typeof navigator.canShare !== 'function' || navigator.canShare({ files: [state.shareFile] }); } catch (_) { canFiles = false; }
+      if (canFiles) shareData.files = [state.shareFile];
+    }
+    try {
+      await navigator.share(shareData);
+      toast('공유창을 열었다!');
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+      toast('공유가 안 됐다. 링크 복사를 써보자.');
+    }
   }
 
   function drawResultCard(ctx, W, H, res, rovyImg) {
@@ -924,7 +1088,7 @@
     ctx.lineWidth = 4;
     ctx.strokeStyle = '#E7C87E';
     ctx.stroke();
-    ctx.fillStyle = '#8F6008';
+    ctx.fillStyle = '#7E5406';
     ctx.textAlign = 'center';
     ctx.fillText(weekText, weekX + weekW / 2, 84 + 28);
     ctx.textAlign = 'left';
@@ -948,7 +1112,7 @@
     const rateText = top && top.rate != null ? `${top.denom}문제 중 ${top.match}개 일치 · ${top.rate}%` : '이번 주 데이터 없음';
     const rateSize = fitFontSize(ctx, rateText, 850, 912, 46, 26);
     ctx.font = `850 ${rateSize}px ${SAns}`;
-    ctx.fillStyle = '#8F6008';
+    ctx.fillStyle = '#7E5406';
     ctx.fillText(rateText, 84, 462);
 
     // Rovy
@@ -996,16 +1160,16 @@
     ctx.fillText('로비 팩폭 한 줄', 368, 544);
 
     const roast = roastLine(res);
-    let roastSize = 34;
+    let roastSize = 32;
+    const lineCountAt = (size) => {
+      ctx.font = `800 ${size}px ${SAns}`;
+      return wrapLines(ctx, roast, 592, 20).length;
+    };
+    while (roastSize > 26 && lineCountAt(roastSize) > 4) roastSize -= 1;
     ctx.font = `800 ${roastSize}px ${SAns}`;
-    let lines = wrapLines(ctx, roast, 592, 4);
-    while (lines.length > 3 && roastSize > 27) {
-      roastSize -= 2;
-      ctx.font = `800 ${roastSize}px ${SAns}`;
-      lines = wrapLines(ctx, roast, 592, 4);
-    }
-    const lh = 43;
-    const startY = lines.length >= 4 ? 592 : (lines.length === 3 ? 600 : 620);
+    const lines = wrapLines(ctx, roast, 592, 4);
+    const lh = Math.round(roastSize * 1.28);
+    const startY = lines.length >= 4 ? 586 : (lines.length === 3 ? 600 : 620);
     ctx.fillStyle = '#1C1B18';
     lines.forEach((ln, i) => ctx.fillText(ln, 368, startY + i * lh));
 
@@ -1072,7 +1236,13 @@
     ctx.stroke();
 
     const w = res.worst;
-    const worstText = w && w.rate != null ? `가장 안 맞는 AI: ${w.model.short} (${w.rate}%)` : '가장 안 맞는 AI: –';
+    let worstText = '가장 안 맞는 AI: –';
+    if (w && w.rate != null) {
+      const info = worstTieInfo(res);
+      if (info.allTied) worstText = `최저 일치 AI: ${info.rankable}곳 모두 ${w.rate}%`;
+      else if (info.ties.length > 1) worstText = `최저 일치 AI: ${w.model.short} 외 ${info.ties.length - 1}곳 (${w.rate}%)`;
+      else worstText = `가장 안 맞는 AI: ${w.model.short} (${w.rate}%)`;
+    }
     const wSize = fitFontSize(ctx, worstText, 850, 912, 32, 19);
     ctx.font = `850 ${wSize}px ${SAns}`;
     ctx.fillStyle = '#B3402A';
@@ -1095,7 +1265,7 @@
 
   function resumeStored() {
     const stored = readStored();
-    if (!stored) { toast('저장된 답안이 없다냥.'); return; }
+    if (!stored) { toast('저장된 답안이 없다.'); return; }
     const recalc = !!(stored.weekStart && stored.weekStart !== state.data.weekStart);
     state.answers = normalizeAnswers(stored.answers);
     state.shared = false;
@@ -1103,6 +1273,7 @@
     setHash(state.answers);
     renderResult({ fromShared: false, recalc, stored });
     showView('result');
+    focusQuiet($('resultTitle'));
   }
 
   function showMyStoredResult() {
@@ -1115,6 +1286,7 @@
     setHash(state.answers);
     renderResult({ fromShared: false, recalc, stored });
     showView('result');
+    focusQuiet($('resultTitle'));
   }
 
   function savePng() {
@@ -1131,38 +1303,38 @@
     };
     if (canvas.toBlob) {
       canvas.toBlob((blob) => {
-        if (!blob) { toast('이미지 저장에 실패했다냥. 다시 시도해 보라냥.'); return; }
+        if (!blob) { toast('이미지 저장에 실패했다. 다시 시도해 보자.'); return; }
         download(URL.createObjectURL(blob), true);
-        toast('결과 카드를 PNG로 저장했다냥!');
+        toast('결과 카드를 PNG로 저장했다!');
       }, 'image/png');
     } else {
       download(canvas.toDataURL('image/png'), false);
-      toast('결과 카드를 PNG로 저장했다냥!');
+      toast('결과 카드를 PNG로 저장했다!');
     }
   }
 
   async function copyShareLink() {
-    const code = encodeAnswers(state.answers);
-    const base = window.location.href.split('#')[0].split('?')[0];
-    const url = `${base}#s=${code}`;
+    const payload = buildSharePayload();
+    if (!payload) return;
+    const copyText = `${payload.text}\n${payload.url}`;
     let ok = false;
     try {
       if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(url);
+        await navigator.clipboard.writeText(copyText);
         ok = true;
       }
     } catch (_) { ok = false; }
     if (!ok) {
       try {
         const ta = $('copyFallback');
-        ta.value = url;
+        ta.value = copyText;
         ta.focus();
         ta.select();
         ok = document.execCommand('copy');
       } catch (_) { ok = false; }
     }
-    if (ok) toast('결과 링크를 복사했다냥! 친구가 열면 자기 취향과 비교할 수 있다냥.');
-    else toast('링크 복사가 안 됐다냥. 주소창의 링크를 복사해 달라냥.');
+    if (ok) toast('결과 문구와 링크를 복사했다! 친구가 열면 자기 취향과 비교할 수 있다.');
+    else toast('링크 복사가 안 됐다. 주소창의 링크를 복사해 달라.');
   }
 
   function bindEvents() {
@@ -1171,9 +1343,10 @@
     $('resumeBtn').addEventListener('click', resumeStored);
     $('sharedTryBtn').addEventListener('click', startQuiz);
     $('backBtn').addEventListener('click', goBack);
-    $('quizRestartBtn').addEventListener('click', () => { startQuiz(); toast('처음부터 다시 시작한다냥!'); });
+    $('quizRestartBtn').addEventListener('click', () => { startQuiz(); toast('처음부터 다시 시작한다!'); });
     $('noneBtn').addEventListener('click', () => selectOption('x'));
     $('savePngBtn').addEventListener('click', savePng);
+    $('shareBtn').addEventListener('click', shareCard);
     $('copyLinkBtn').addEventListener('click', copyShareLink);
     $('retryBtn').addEventListener('click', startQuiz);
     $('emptyRetryBtn').addEventListener('click', startQuiz);
@@ -1194,6 +1367,7 @@
           state.shared = !sameAsStored;
           renderResult({ fromShared: !sameAsStored, recalc: false, stored });
           showView('result');
+          focusQuiet($('resultTitle'));
         }
       }
     });
