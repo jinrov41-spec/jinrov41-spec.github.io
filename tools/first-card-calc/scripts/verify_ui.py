@@ -16,7 +16,8 @@
  1. 스냅샷 무결성          SHA-256 재계산·측정 주·179브랜드·8질문
  1a. 계산 가정 정합        카페 50% · NH 연회비 국내전용 10,000원
  1b. 첫 렌더 <1s·깜빡임 0  선렌더 값에서 시작(0→카운트업 없음), 로딩 문구 0
- 2. 계산 일치(독립 구현)   프리셋 5종×8장 40개 + 커스텀 1종, 계산 과정 문구, 금액 표기
+ 2. 계산 일치(독립 구현)   프리셋 6종×8장 48개 + 커스텀 1종, 계산 과정 문구, 금액 표기
+ 2b. D1 마감 반영          입력 Affordance·스티키 숨김·프리셋 그리드·동적 축·행당 배지 1개·사람 한마디·정렬 토글·펄스·PNG 저장·접힌 텍스트 0
  3. 내 소비 판정서 위계    Hero = 내 소비 1위·1년 순혜택(최대 글자), GenRank 1위는 보조 비교+도장, 판정 전환
  4. GenRank.com 연결       카드·질문·카테고리 원문 링크 + 측정 주를 데이터 옆에
  5. 근거·기준·출처 모달    #why-ai 1줄 접힘, 03·04 번호 잔재 0, 모달 inert·스크롤 잠금·초점
@@ -317,14 +318,17 @@ BAR_JS = r"""
 () => [...document.querySelectorAll('#ledger .ledger-row')].map(r => {
   const fill = r.querySelector('.bar-fill');
   const trackEl = r.querySelector('.bar-track');
+  const axisEl = r.querySelector('.bar-axis');
   if (!fill || !trackEl) return { id: r.dataset.cardId, missing: true };
   const tr = trackEl.getBoundingClientRect();
   const fr = fill.getBoundingClientRect();
+  const ar = axisEl ? axisEl.getBoundingClientRect() : null;
   const cs = getComputedStyle(fill);
   const m = cs.transform.match(/matrix\(([^,]+)/);
   return {
     id: r.dataset.cardId,
     net: Number(r.dataset.net),
+    mode: trackEl.className,
     cls: fill.className,
     scale: Number(fill.dataset.scale),
     matrixScale: m ? parseFloat(m[1]) : 0,
@@ -332,7 +336,8 @@ BAR_JS = r"""
     tp: cs.transitionProperty,
     td: cs.transitionDuration,
     willChange: cs.willChange,
-    trackL: tr.left, trackR: tr.right, trackMid: (tr.left + tr.right) / 2,
+    trackL: tr.left, trackR: tr.right, trackMid: (tr.left + tr.right) / 2, trackW: tr.width,
+    axisL: ar ? ar.left : null,
     fillL: fr.left, fillR: fr.right, w: fr.width, h: fr.height
   };
 })
@@ -397,7 +402,7 @@ def main(argv=None) -> int:
         if re.search(r"border-radius\s*:\s*999px", css):
             found_banned.append("border-radius:999px")
         rep.add(not found_banned, "styles.css에 파랑·크림·머스타드·옛 흰 토큰 0", ", ".join(found_banned))
-        tokens_ok = all(t in css for t in ["#F4EFE6", "#F8F5EE", "#1F1B16", "#D8CFBE", "#B3261E", "tabular-nums", "prefers-reduced-motion", "@media print", "border-radius: 50%", ".fold", ".dog-ear", ".tear", ".crease", ".hero-card", ".ai-compare", ".line-item", ".bar-fill", ".modal", "opacity='.06'"])
+        tokens_ok = all(t in css for t in ["#F4EFE6", "#F8F5EE", "#1F1B16", "#D8CFBE", "#B3261E", "tabular-nums", "prefers-reduced-motion", "@media print", "border-radius: 50%", ".fold", ".dog-ear", ".tear", ".crease", ".hero-card", ".ai-compare", ".line-item", ".bar-fill", ".modal", "opacity='.06'", ".cell-input", ".edit-pen", ".sort-toggle", ".ledger-quip", ".pages-details", "rowPulse", ".bar-track.mode-pos", ".result-notes"])
         rep.add(tokens_ok, "서류지 토큰·톱니(.tear)·세로접힘(.crease)·영수증 줄표(.line-item)·Hero·도장·접힘선·인쇄 규칙 존재")
         html_emoji = re.findall(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", raw_html)
         rep.add(not html_emoji, "index.html 이모지 0", "".join(html_emoji[:5]))
@@ -425,7 +430,12 @@ def main(argv=None) -> int:
         modal_html = raw_html[modal_start:sticky_start] if modal_start >= 0 and sticky_start > modal_start else ""
         rep.add(modal_start > 0 and 'class="sec-label"' not in modal_html, "모달 안 .sec-label 번호(03/04) 제거")
         rep.add('class="bar-scale' not in raw_html, "행마다 반복되던 .bar-scale 8개 제거")
-        rep.add(raw_html.count("연회비 초과 손실") == 1 and raw_html.count("+ 순혜택") == 1, "‘연회비 초과 손실’·‘+ 순혜택’ 범례 1회만", f"손실 {raw_html.count('연회비 초과 손실')} · 순혜택 {raw_html.count('+ 순혜택')}")
+        rep.add("+ 순혜택" in plain and "연회비 초과 손실" not in plain, "전부 플러스 기본 상태 범례: 0원·+ 순혜택만(손실 라벨은 음수일 때만)", f"순혜택 {raw_html.count('+ 순혜택')}")
+        rep.add("약관 2026-12-20 기준 · 실제 발급 전 카드사 확인 필요" in plain, "결과 근처 약관 기준일 고지 문구", "약관 2026-12-20 기준 · 실제 발급 전 카드사 확인 필요")
+        rep.add("발급 링크·수수료 없음" in plain and "내 브라우저 안에서만 계산" in plain and "서버 전송 없음" in plain, "신뢰 한 줄: 발급 링크·수수료 없음 · 내 브라우저 계산(서버 전송 없음)")
+        rep.add("주소엔 내 소비 금액만 담겨요" in plain, "링크 복사 옆 안내: 주소엔 내 소비 금액만 담겨요")
+        rep.add(re.search(r"검증 \d+/\d+", raw_html) is None and "data/ui-verification.txt" not in raw_html and "344/344" not in raw_html, "본문·푸터에 내부 검증 숫자(검증 N/N·SHA·로그 파일) 0")
+        rep.add("class=\"edit-pen\"" in raw_html and raw_html.count('class=\"edit-pen\"') == 9, "입력 9칸 모두 연필 편집 아이콘 포함", f"{raw_html.count('class=\"edit-pen\"')}개")
         rep.add('class="ledger-net-label"' not in raw_html, "원장 행마다 반복되던 ‘1년 순혜택’ 라벨 제거")
         bad_josa = re.findall(r"(?:FLEX|SUPER|Mr\.Life|Deep Oil|SOL트래블 체크|트래블로그)(?:이|은|을)\b", plain)
         rep.add(not bad_josa, "받침 조사 오류 0(생 HTML)", ", ".join(bad_josa[:3]))
@@ -440,14 +450,14 @@ def main(argv=None) -> int:
             ("NH 올바른 FLEX", "내 소비 1위 NH 올바른 FLEX"),
             ("+290,000원", "NH +290,000원"),
             ("신한카드 Mr.Life", "GenRank 1위 신한카드 Mr.Life"),
-            ("+267,000원", "Mr.Life +267,000원"),
-            ("+23,000원", "차액 +23,000원"),
-            ("780,000원", "한 달 소비 합계 780,000원"),
+            ("+189,000원", "Mr.Life +189,000원"),
+            ("+101,000원", "차액 +101,000원"),
+            ("550,000원", "한 달 소비 합계 550,000원"),
         ]
         for tok, label in starter_plain_checks:
             rep.add(tok in plain, f"생 HTML에 사회초년생 실제 계산 결과 '{label}' 포함")
-        rep.add('id="num-convenience"' in raw_html and 'value="40,000"' in raw_html and 'value="200,000"' in raw_html and raw_html.count('class="ledger-row') >= 8,
-                "생 HTML에 사회초년생 프리셋 입력값·손익계산서 8장 행 채움", f"ledger-row {raw_html.count('class=\"ledger-row')}개")
+        rep.add('id="num-convenience"' in raw_html and 'value="30,000"' in raw_html and 'value="170,000"' in raw_html and raw_html.count('class="ledger-row') >= 8,
+                "생 HTML에 55만 원 스타터 프리셋 입력값·손익계산서 8장 행 채움", f"ledger-row {raw_html.count('class=\"ledger-row')}개")
         rep.add(raw_html.count('class="bar-fill') >= 8 and raw_html.count('class="fold') >= 2 and raw_html.count('class="dog-ear"') == 1, "생 HTML에 0원 기준 막대 8개·접힘선·귀퉁이 접힘 포함")
         rep.add(raw_html.count('class="tear ') >= 2 and raw_html.count('class="crease"') >= 1 and raw_html.count('class="line-item"') == 9 and 'class="cell"' not in raw_html,
                 "영수증 톱니 절취선 2개·세로 접힘·줄표 입력 9행(상자 격자 .cell 0)", f"tear {raw_html.count('class=\"tear ')} · line-item {raw_html.count('class=\"line-item\"')}")
@@ -455,8 +465,8 @@ def main(argv=None) -> int:
         rep.add(all(t in modal_html for t in ['id="basis"', 'id="next-week"', 'id="assumption-list"', 'id="source-list"', 'id="verify-line"', 'id="movers"', 'id="perf-hint"']),
                 "모달 안에 기준과 출처(가정·전월실적 안내·공식 출처·면책·검증 로그) + 다음 주(후보 변동) 포함")
         rep.add(raw_html.find('id="basis"') > modal_start and raw_html.find('id="next-week"') > modal_start, "본문은 01·02만 두고 03·04는 모달로 이동")
-        rep.add(re.search(r'<button id="open-docs"[^>]*>검증 \d+/\d+ · 출처·근거 보기</button>', raw_html) is not None, "푸터 버튼 '검증 N/N · 출처·근거 보기' 존재")
-        rep.add(snap["integrity"]["sha256"][:8] in modal_html and "data/ui-verification.txt" in modal_html and "SHA-256" in modal_html, "모달에 스냅샷 SHA-256 앞 8자·검증 로그 파일 표기")
+        rep.add(re.search(r'<button id="open-docs"[^>]*>출처·근거 보기</button>', raw_html) is not None, "푸터 버튼 '출처·근거 보기' 존재(내부 검증 숫자 없음)")
+        rep.add("카드 혜택 기준일 " in modal_html and "카드사 공식 상품 페이지" in modal_html and "GenRank.com" in modal_html, "모달에 기준일·출처 한 줄 표기(내부 검증 숫자 없음)")
         rep.add(raw_html.find("</main>") > 0 and raw_html.find("<footer") > raw_html.find("</main>"), "footer가 main 밖(contentinfo 랜드마크)")
         rep.add(raw_html.find('id="hero-card"') > 0 and raw_html.find('id="hero-card"') < raw_html.find('id="ai-compare"') < raw_html.find('id="ledger"'), "판정서 맨 위 Hero(#hero-card) → 보조 비교(#ai-compare) → 원장(#ledger) 순서")
         # GenRank 링크(정적 HTML)
@@ -498,7 +508,9 @@ def main(argv=None) -> int:
         rep.add(nh.get("annual_fee") == 10000 and "국내전용(일반)" in (nh.get("annual_fee_basis") or ""), "NH 올바른 FLEX 연회비 기준(국내전용 일반 10,000원 · 모바일 제외) 명시", nh.get("annual_fee_basis", ""))
         starter_mr = compute_card(cards["shinhan-mr-life"], presets["starter"]["spend"], "yes", assumptions)
         starter_nh = compute_card(cards["nh-bareun-flex"], presets["starter"]["spend"], "yes", assumptions)
-        rep.add(starter_mr["net"] == 267000 and starter_nh["net"] == 290000, "카페 50% 반영 사회초년생: Mr.Life +267,000원 · NH +290,000원", f"mr={starter_mr['net']}, nh={starter_nh['net']}")
+        rep.add(starter_mr["net"] == 189000 and starter_nh["net"] == 290000, "55만 원 사회초년생 스타터: Mr.Life +189,000원 · NH +290,000원", f"mr={starter_mr['net']}, nh={starter_nh['net']}")
+        rep.add(sum(presets["starter"]["spend"].values()) == 550000, "기본 프리셋 = 첫 월급 기준 55만 원대", f"{sum(presets['starter']['spend'].values()):,}원")
+        rep.add(len(presets) == 6 and any(sum(x["spend"].values()) == 780000 for x in presets.values()), "프리셋 6종(기존 78만 원 프리셋 유지)", str([(x["id"], sum(x["spend"].values())) for x in presets.values()]))
 
         with sync_playwright() as pw:
             browser = pw.chromium.launch(headless=True, args=["--no-sandbox"])
@@ -522,8 +534,10 @@ def main(argv=None) -> int:
             page_nj.goto(base_url, wait_until="load")
             page_nj.wait_for_timeout(300)
             nj_text = page_nj.inner_text("body")
-            rep.add(all(t in nj_text for t in ["NH 올바른 FLEX", "+290,000원", "신한카드 Mr.Life", "+267,000원", "+23,000원", "이득", "내 소비 판정서"]),
-                    "JS 꺼진 브라우저(크롤러)에서도 내 소비 1위·금액·비교·도장 텍스트 노출")
+            rep.add(all(t in nj_text for t in ["NH 올바른 FLEX", "+290,000원", "신한카드 Mr.Life", "+189,000원", "+101,000원", "이득", "내 소비 판정서", "약관 2026-12-20 기준"]),
+                    "JS 꺼진 브라우저(크롤러)에서도 내 소비 1위·금액·비교·도장·약관 기준일 텍스트 노출")
+            rep.add(page_nj.evaluate("() => [...document.querySelectorAll('#pages-nav details a')].filter(a => /^(cards|questions)\\//.test(a.getAttribute('href') || '')).length") == 16,
+                    "첫 HTML의 접힌 페이지 목록 안에도 카드·질문 16링크 유지(크롤러 노출)")
             rep.add("—" not in nj_text and "불러오는 중" not in nj_text and "후보 데이터가 비어" not in nj_text, "JS 꺼진 화면에 '—'·로딩·빈결과 문구 0")
             rep.add(page_nj.evaluate("() => [...document.querySelectorAll('#state-slot > *')].every(e => e.hidden)"), "non-JS에서 상태 배너·오류 카드 숨김 유지")
             rep.add(len(page_nj.query_selector_all("#ledger .ledger-row")) == 8 and page_nj.evaluate("() => [...document.querySelectorAll('#ledger .bar-fill')].every(f => Number(f.dataset.scale) >= 0)"),
@@ -588,7 +602,7 @@ def main(argv=None) -> int:
 
             total_checked = 0
             mismatches = []
-            for pid in ["starter", "driver", "traveler", "foodie", "small"]:
+            for pid in ["starter", "monthly78", "driver", "traveler", "foodie", "small"]:
                 page.click(f'.preset-btn[data-preset="{pid}"]')
                 page.wait_for_timeout(300)
                 rows = read_ledger(page)
@@ -609,7 +623,7 @@ def main(argv=None) -> int:
                 nets = [v["net"] for _, v in ordered]
                 if nets != sorted(nets, reverse=True):
                     mismatches.append(f"{pid}: 손익계산서 정렬이 순혜택 내림차순이 아님 {nets}")
-            rep.add(not mismatches, f"프리셋 5종 × 카드 8장 = {total_checked}회 독립 재계산 일치 + 금액 '원' 표기 일치", "; ".join(mismatches[:6]) or "전부 일치")
+            rep.add(not mismatches, f"프리셋 {len(presets)}종 × 카드 8장 = {total_checked}회 독립 재계산 일치 + 금액 '원' 표기 일치", "; ".join(mismatches[:6]) or "전부 일치")
 
             # 커스텀 소비
             page.click('.preset-btn[data-preset="starter"]')
@@ -654,11 +668,12 @@ def main(argv=None) -> int:
             mr_steps = page.inner_text('#ledger .ledger-row[data-card-id="shinhan-mr-life"] details').replace("\n", " ")
             page.click('#ledger .ledger-row[data-card-id="shinhan-mr-life"] details > summary')
             page.wait_for_timeout(350)
-            rep.add("기준 50,000원 × 10% × 50% 가정" in mr_steps, "계산 과정 줄: 카페 '기준 50,000원 × 10% × 50% 가정'")
-            rep.add("기준 40,000원 × 10%" in mr_steps and "기준 260,000원 × 10%" in mr_steps, "계산 과정 줄: 편의점·월납요금 기준 금액 × 할인율 표시")
+            rep.add("기준 40,000원 × 10% × 50% 가정" in mr_steps, "계산 과정 줄: 카페 '기준 40,000원 × 10% × 50% 가정'")
+            rep.add("기준 30,000원 × 10%" in mr_steps and "기준 220,000원 × 10%" in mr_steps, "계산 과정 줄: 편의점·월납요금 기준 금액 × 할인율 표시")
             rep.add("기준 주유 0원 × 2/7 가정 ÷ 1,700원/ℓ × 60원/ℓ" in mr_steps, "계산 과정 줄: 주유 0원의 2/7 가정 계산식 표시")
-            rep.add("건당 한도 5,000원 미반영" in mr_steps, "계산 과정 줄: 건당 한도 미반영 명시")
-            rep.add("그룹 월 한도 7,000원 적용: 계산 26,000원 → 7,000원" in mr_steps, "계산 과정 줄: 그룹 월 한도 적용 전→후 표시")
+            rep.add("건당 한도 5,000원은 반영 안 함" in mr_steps, "계산 과정 줄: 건당 한도 미반영 명시")
+            rep.add("월 한도 7,000원에 막혀 22,000원 → 7,000원만 받았어요" in mr_steps, "계산 과정 줄: 월 한도에 막힌 계산 전→후 표시(구어체)")
+            rep.add("+ 204,000원" in mr_steps or "204,000원" in mr_steps, "계산 과정에 연간 혜택·연회비 반영(Mr.Life)")
             page.click('#ledger .ledger-row[data-card-id="nh-bareun-flex"] details > summary')
             page.wait_for_timeout(350)
             nh_steps = page.inner_text('#ledger .ledger-row[data-card-id="nh-bareun-flex"] details')
@@ -674,11 +689,11 @@ def main(argv=None) -> int:
             rep.add(page.inner_text("#best-card-name") == "NH 올바른 FLEX" and page.inner_text("#best-net") == "+290,000원", "Hero = 내 소비 1위 NH 올바른 FLEX +290,000원", f"{page.inner_text('#best-card-name')} / {page.inner_text('#best-net')}")
             rep.add(" ".join(page.inner_text("#best-sub").split()) == "연간 혜택 300,000원 − 연회비 10,000원", "Hero 부제 = 연간 혜택 − 연회비", page.inner_text("#best-sub"))
             reason = page.inner_text("#best-reason")
-            rep.add("커피 50% 할인" in reason and len(reason) <= 40, "Hero 핵심 1줄(≤40자)", f"{reason} ({len(reason)}자)")
-            rep.add(page.inner_text("#ai-top-name") == "신한카드 Mr.Life" and page.inner_text("#ai-top-net") == "+267,000원", "보조 비교 = GenRank 1위 신한카드 Mr.Life +267,000원", f"{page.inner_text('#ai-top-name')} / {page.inner_text('#ai-top-net')}")
+            rep.add("한도까지 받아요" in reason and "전월실적" in reason and len(reason) <= 40, "Hero 핵심 1줄: 사람 말투(한도까지 받아요 + 전월실적, ≤40자)", f"{reason} ({len(reason)}자)")
+            rep.add(page.inner_text("#ai-top-name") == "신한카드 Mr.Life" and page.inner_text("#ai-top-net") == "+189,000원", "보조 비교 = GenRank 1위 신한카드 Mr.Life +189,000원", f"{page.inner_text('#ai-top-name')} / {page.inner_text('#ai-top-net')}")
             rep.add(page.inner_text("#verdict-stamp") == "이득" and "GenRank 2026-52 종합 1위" in page.inner_text("#ai-compare-role"), "GenRank 1위 판정 '이득' 도장 + 측정 주 라벨")
             note = " ".join(page.inner_text("#ai-compare-note").split())
-            rep.add("+23,000원" in note and "더 남아요" in note, "차액은 짧은 문장(+23,000원 더 남아요)", note)
+            rep.add("+101,000원" in note and "더 남아요" in note and "내 1위" in note and "AI 1위" in note, "판정서 맨 위 순위 뒤집힘 한 문장(내 1위가 AI 1위보다 +101,000원 더 남아요)", note)
             fs = page.evaluate("""() => {
               const f = s => parseFloat(getComputedStyle(document.querySelector(s)).fontSize);
               let max = 0, who = '';
@@ -698,6 +713,33 @@ def main(argv=None) -> int:
             st_txt = page.inner_text("#statement")
             rep.add("반전" not in st_txt and "시각화" not in st_txt, "판정서에 ‘반전’·‘시각화’ 문구 0")
 
+            # D1 마감: 사람 한마디 · 행당 배지 1개 · 금액/메타 위계 · 접힌 텍스트 0
+            q0 = page.evaluate("() => [...document.querySelectorAll('#ledger .ledger-row')].map(r => ({id:r.dataset.cardId, quip:(r.querySelector('.ledger-quip')||{}).textContent||'', badges:r.querySelectorAll('.ledger-badges .tag').length}))")
+            rep.add(all(q["quip"].strip() for q in q0) and "한도까지 받았어요" in q0[0]["quip"] and "갈렸어요" in q0[1]["quip"],
+                    "1·2위 카드 옆 사람 한마디(1위 한도까지 받았어요 · 2위 커피·배달에서 갈렸어요)", f"1위 {q0[0]['quip']} / 2위 {q0[1]['quip']}")
+            rep.add(all(q["badges"] <= 1 for q in q0), "카드 행마다 배지 최대 1개(내 소비 1위/GenRank 1위/무실적 등)", str([q["badges"] for q in q0]))
+            rep.add(q0[0]["badges"] == 1 and q0[1]["badges"] == 1, "1위=내 소비 1위 배지 · 2위=GenRank 1위 배지 단일")
+            hyst = page.evaluate("""() => ({
+              net: parseFloat(getComputedStyle(document.querySelector('.ledger-net')).fontSize),
+              netW: getComputedStyle(document.querySelector('.ledger-net')).fontWeight,
+              meta: parseFloat(getComputedStyle(document.querySelector('.ledger-meta')).fontSize),
+              nameH: [...document.querySelectorAll('.ledger-name')].map(e => Math.round(e.getBoundingClientRect().height)),
+              quipH: [...document.querySelectorAll('.ledger-quip')].map(e => Math.round(e.getBoundingClientRect().height))
+            })""")
+            rep.add(hyst["net"] >= 21 and int(hyst["netW"]) >= 700 and hyst["meta"] == 13 and hyst["net"] >= hyst["meta"] + 8, "순위 행 금액 크고 굵게(21px+·800) · 메타 13px", str(hyst))
+            rep.add(max(hyst["nameH"]) - min(hyst["nameH"]) <= 1, "긴 카드명에서도 행 제목 높이 일정(2줄 고정)", str(hyst["nameH"]))
+            clip = page.evaluate("""() => {
+              const bad = [];
+              document.querySelectorAll('#statement .ledger-sub, #statement .ledger-basis, #statement .ledger-quip, #statement .ledger-meta, #statement .ledger-name, #statement .hero-line, #statement .ai-compare-note, #statement .terms-note, #statement .trust-note, .footer-line, .pages-nav-note').forEach(el => {
+                const s = getComputedStyle(el);
+                if ((s.overflow !== 'visible' || s.webkitLineClamp !== 'none') && el.scrollHeight > el.clientHeight + 2) bad.push(el.className + ':' + el.textContent.slice(0, 20));
+                if (s.textOverflow === 'ellipsis' && el.scrollWidth > el.clientWidth + 1) bad.push(el.className + ':ellipsis');
+              });
+              return bad;
+            }""")
+            rep.add(len(clip) == 0, "설명 문단·카드명·한마디 잘림(overflow/ellipsis) 0", "; ".join(clip[:4]) or "0개")
+            sub_txt = page.inner_text(".ledger-sub")
+            rep.add(sub_txt.strip().endswith("보여요.") and "‘계산 과정’을 누르면" in sub_txt and "30~40분" in sub_txt, "계산 근거 설명이 완전한 한 문장(구어체·중간 잘림 0)", sub_txt)
             page.click('.preset-btn[data-preset="small"]')
             page.wait_for_timeout(400)
             rep.add(page.inner_text("#verdict-stamp") == "손해" and page.inner_text("#ai-top-net") == "−15,000원", "소액 소비 → GenRank 1위 Mr.Life −15,000원 '손해'", f"{page.inner_text('#verdict-stamp')} / {page.inner_text('#ai-top-net')}")
@@ -708,7 +750,7 @@ def main(argv=None) -> int:
 
             page.click('.preset-btn[data-preset="starter"]')
             page.wait_for_timeout(400)
-            rep.add(page.inner_text("#verdict-stamp") == "이득" and page.inner_text("#ai-top-net") == "+267,000원", "사회초년생 → GenRank 1위 '이득' +267,000원")
+            rep.add(page.inner_text("#verdict-stamp") == "이득" and page.inner_text("#ai-top-net") == "+189,000원", "사회초년생 → GenRank 1위 '이득' +189,000원")
 
             page.click('.preset-btn[data-preset="foodie"]')
             page.wait_for_timeout(400)
@@ -802,7 +844,7 @@ def main(argv=None) -> int:
             rep.add(len(page.query_selector_all("#ledger .ledger-row")) == 8, "손익계산서 카드 8장 표시")
             rep.add(page.is_visible("#statement") and not page.is_visible("#basis") and not page.is_visible("#next-week") and not page.is_visible("#doc-modal"), "03·04 영역(#basis·#next-week)은 기본 닫힘 상태(모달 hidden)")
             btn_text = page.inner_text("#open-docs").strip()
-            rep.add(re.match(r"^검증 \d+/\d+ · 출처·근거 보기$", btn_text) is not None, "푸터 버튼 '검증 N/N · 출처·근거 보기' 노출", btn_text)
+            rep.add(btn_text == "출처·근거 보기", "푸터 버튼 '출처·근거 보기' 노출(내부 검증 숫자 없음)", btn_text)
             page.click("#open-docs")
             page.wait_for_timeout(400)
             rep.add(page.is_visible("#doc-modal") and page.get_attribute("#doc-modal", "role") == "dialog" and page.get_attribute("#doc-modal", "aria-modal") == "true", "버튼 클릭 → #doc-modal(role=dialog, aria-modal) 열림")
@@ -818,7 +860,7 @@ def main(argv=None) -> int:
             rep.add(page.get_attribute("#open-docs", "aria-expanded") == "true", "푸터 버튼 aria-expanded=true 갱신")
             rep.add(page.query_selector(".modal-kicker") is None and len(page.query_selector_all("#doc-modal .sec-label")) == 0, "모달에 modal-kicker·sec-label 번호 잔재 0")
             rules_basis = page.inner_text("#rules-basis")
-            rep.add("카드 혜택 기준일 2026-12-21" in rules_basis, "카드 혜택 기준일 2026-12-21 표시")
+            rep.add("카드 혜택 기준일 2026-12-21" in rules_basis and "확인해 주세요" in rules_basis, "카드 혜택 기준일 2026-12-21 표시(구어체)")
             assumptions_txt = page.inner_text("#assumption-list")
             rep.add("카페" in assumptions_txt and "50%" in assumptions_txt and "온라인쇼핑" in assumptions_txt, "가정 목록에 카페·온라인 야간 50% 명시")
             rep.add("전월실적" in page.inner_text("#perf-hint") and "최소 금액" in page.inner_text("#perf-hint"), "모달에 '전월실적이 뭐예요?' 안내 수록")
@@ -827,9 +869,9 @@ def main(argv=None) -> int:
             official_expected = ["shinhancard.com", "samsungcard.com", "hanacard.co.kr", "hyundaicard.com", "wooricard.com", "card.nonghyup.com"]
             rep.add(len(src_links) >= 8 and all(any(dom in h for h in hrefs) for dom in official_expected), f"카드사 공식 출처 URL 링크 {len(src_links)}개")
             verify_line = page.inner_text("#verify-line")
-            rep.add(snap["integrity"]["sha256"][:8] in verify_line and "SHA-256" in verify_line and "data/ui-verification.txt" in verify_line, "검증 증거 1줄(SHA-256 앞 8자·검증 로그 파일)", verify_line)
+            rep.add("GenRank.com" in verify_line and "2026-52" in verify_line and "검증 " not in verify_line and "SHA-256" not in verify_line, "모달 출처 1줄(내부 검증 숫자 없이 GenRank.com 스냅샷 표기)", verify_line)
             disclaim = page.inner_text("#basis-disclaimer")
-            rep.add("추정치" in disclaim and "금융 조언이나 광고가 아닙니다" in disclaim, "면책 문구 표시")
+            rep.add("참고용" in disclaim and "금융 조언이나 광고가 아니에요" in disclaim, "면책 문구 표시(구어체)")
             movers_txt = page.inner_text("#movers")
             rep.add("26→15" in movers_txt and len(page.query_selector_all("#movers .mover-item")) >= 1, "다음 주 · 이번 주 후보 변동 표시")
             rep.add("저장" in page.inner_text("#saved-note") and "localStorage" in page.inner_text("#saved-note"), "localStorage 저장 안내 문구 표시")
@@ -852,40 +894,67 @@ def main(argv=None) -> int:
             foot = page.inner_text("#footer-week")
             rep.add(week_text in foot, "화면 최하단에 측정 주·출처 1줄 유지", foot)
             footer_line = page.inner_text(".footer-line")
-            rep.add("AI 추천 순위는 품질·판매 순위가 아닙니다" in footer_line and "금융 조언·광고 아님" in footer_line and "카드 혜택 기준일 2026-12-21" in footer_line, "화면 최하단에 면책 1줄 유지")
+            rep.add("AI 추천은 품질·판매 순위가 아니에요" in footer_line and "금융 조언·광고 아님" in footer_line and "카드 혜택 기준일 2026-12-21" in footer_line, "화면 최하단에 면책 1줄 유지(구어체)")
             issue = page.inner_text("#issue-week").strip()
             rep.add(issue == "2026-52주 · 출처: GenRank.com", "상단 메타 '2026-52주 · 출처: GenRank.com'", issue)
             rep.add("NO. 2026-52-1220" in page.inner_text(".topbar"), "상단 전표번호 NO. 2026-52-1220")
             rep.add(page.evaluate("() => document.querySelector('footer').closest('main') === null"), "footer가 main 밖에 있음")
             rep.add(len(errors) == 0, "콘솔/페이지 오류 없음(계산·모달 세션)", "; ".join(errors[:3]))
 
-            # ── 6. 원장 막대·범례
-            rep.section("6. 8장 손익계산서 — 0원 기준 수평 막대 · 범례 1회 · 반복 라벨 0 · 재애니메이션 0")
+            # ── 6. 원장 동적 축·범례 · 정렬 토글 · 펄스
+            rep.section("6. 8장 손익계산서 — 동적 축(전부 플러스=0원 왼쪽 끝 100% / 음수 있을 때만 -영역) · 범례 · 정렬 토글 · 펄스")
             page.click('.preset-btn[data-preset="starter"]')
             page.wait_for_timeout(900)
             rep.add(len(page.query_selector_all(".bar-scale")) == 0, ".bar-scale 요소 0")
             legend = page.inner_text("#ledger-legend")
-            rep.add("연회비 초과 손실" in legend and "0원" in legend and "+ 순혜택" in legend, "원장 범례 1회(연회비 초과 손실 · 0원 · + 순혜택)", " ".join(legend.split()))
+            rep.add("0원" in legend and "+ 순혜택" in legend and "연회비 초과 손실" not in legend, "전부 플러스 범례: 0원 · + 순혜택만", " ".join(legend.split()))
             ptxt = page.inner_text("body")
-            rep.add(ptxt.count("연회비 초과 손실") == 1 and ptxt.count("+ 순혜택") == 1, "본문에 '연회비 초과 손실'·'+ 순혜택' 각 1회", f"{ptxt.count('연회비 초과 손실')} / {ptxt.count('+ 순혜택')}")
+            rep.add(ptxt.count("+ 순혜택") == 1 and ptxt.count("연회비 초과 손실") == 0, "전부 플러스일 때 '연회비 초과 손실' 반복 0 · '+ 순혜택' 1회", f"{ptxt.count('연회비 초과 손실')} / {ptxt.count('+ 순혜택')}")
             rep.add(len(page.query_selector_all(".ledger-net-label")) == 0 and "1년 순혜택" not in page.inner_text("#ledger"), "원장 행에 '1년 순혜택' 라벨 반복 0")
             bars = page.evaluate(BAR_JS)
-            max_abs = max(abs(b["net"]) for b in bars)
-            rep.add(len(bars) == 8 and all(not b.get("missing") for b in bars), "8장 모든 행에 0원 기준 막대(.bar-fill) 존재", f"{len(bars)}개")
-            rep.add(all(abs(b["scale"] - min(1.0, abs(b["net"]) / max_abs)) < 0.001 for b in bars), "막대 길이(data-scale) = |순혜택| ÷ 최대 |순혜택| 비례")
-            pos_bars = [b for b in bars if b["net"] > 0]
-            pos_ok = all(abs(b["fillL"] - b["trackMid"]) <= 2 and b["fillR"] > b["trackMid"] + 4 and "pos" in b["cls"] and b["bg"] == "rgb(31, 27, 22)" for b in pos_bars)
-            rep.add(pos_ok and len(pos_bars) == 8, "플러스 순혜택 8장: 0원 기준선에서 오른쪽으로 잉크 막대")
+            max_pos = max(b["net"] for b in bars)
+            rep.add(len(bars) == 8 and all(not b.get("missing") for b in bars), "8장 모든 행에 막대(.bar-fill) 존재", f"{len(bars)}개")
+            rep.add(all("mode-pos" in b["mode"] for b in bars), "전부 플러스(스타터) → 8행 모두 mode-pos 동적 축")
+            rep.add(all(abs(b["axisL"] - b["trackL"]) <= 2 for b in bars), "동적 축: 0원 기준선이 트랙 왼쪽 끝에 붙음(왼쪽 절반 비움 0)", f"axisL {bars[0]['axisL']:.1f} / trackL {bars[0]['trackL']:.1f}")
+            rep.add(all(abs(b["fillL"] - b["trackL"]) <= 2 for b in bars if b["net"] > 0), "플러스 막대가 0원 왼쪽 끝에서 오른쪽으로 출발")
+            rep.add(all(abs(b["scale"] - b["net"] / max_pos) < 0.001 for b in bars), "전부 플러스일 때 막대 길이 = 순혜택 ÷ 최대 순혜택(1위가 트랙 100%)")
+            rep.add(max(b["w"] for b in bars) >= bars[0]["trackW"] * 0.95, "1위 막대가 트랙 너비 95%+ 차도록 100% 확장", f"{max(b['w'] for b in bars):.0f}/{bars[0]['trackW']:.0f}")
             rep.add(all(abs(b["matrixScale"] - b["scale"]) < 0.01 for b in bars), "막대 렌더 길이(transform scaleX)가 계산 비율과 일치")
             rep.add(all(b["willChange"] == "auto" for b in bars), ".bar-fill 상시 will-change 제거", bars[0]["willChange"])
+            rep.add(all(b["bg"] == "rgb(31, 27, 22)" for b in bars if b["net"] > 0), "플러스 막대 잉크색(#1F1B16)")
+            # 정렬 토글: 기본 내 소비 순혜택순, GenRank 순위순 전환 시 1위 Mr.Life가 맨 위
+            rep.add(page.get_attribute('.sort-btn[data-sort="net"]', "aria-pressed") == "true" and page.get_attribute('.sort-btn[data-sort="genrank"]', "aria-pressed") == "false", "정렬 토글 기본값 = 내 소비 순혜택순")
+            first_net_order = page.get_attribute("#ledger .ledger-row", "data-card-id")
+            page.click('.sort-btn[data-sort="genrank"]')
+            page.wait_for_timeout(350)
+            gen_order = page.evaluate("() => [...document.querySelectorAll('#ledger .ledger-row')].map(r => r.dataset.cardId)")
+            expected_gen = [cid for cid, _ in sorted(tracked.items(), key=lambda kv: kv[1]["rank"])]
+            rep.add(gen_order == expected_gen and gen_order[0] == "shinhan-mr-life" and first_net_order == "nh-bareun-flex", "GenRank 순위순 토글 → Mr.Life가 맨 위(내 소비 순혜택순은 NH 1위)", f"{gen_order[:3]}")
+            rep.add(page.get_attribute('.sort-btn[data-sort="genrank"]', "aria-pressed") == "true" and page.get_attribute('.sort-btn[data-sort="net"]', "aria-pressed") == "false", "정렬 토글 aria-pressed 상태 갱신")
+            pulse_on_sort = page.evaluate("() => document.querySelectorAll('.ledger-row.is-pulsed').length")
+            rep.add(pulse_on_sort == 0, "정렬 토글 클릭은 입력 변경이 아니므로 펄스 0", f"pulse {pulse_on_sort}")
+            page.click('.sort-btn[data-sort="net"]')
+            page.wait_for_timeout(300)
+            rep.add(page.get_attribute("#ledger .ledger-row", "data-card-id") == "nh-bareun-flex", "내 소비 순혜택순 토글 복귀 → NH 1위")
+            # 음수가 있는 소액 프리셋 → 왼쪽(-) 영역 열림 + 펄스
             page.click('.preset-btn[data-preset="small"]')
-            page.wait_for_timeout(500)
+            page.wait_for_timeout(650)
+            legend_s = page.inner_text("#ledger-legend")
+            ptxt_s = page.inner_text("body")
+            rep.add("연회비 초과 손실" in legend_s and "0원" in legend_s and "+ 순혜택" in legend_s and ptxt_s.count("연회비 초과 손실") == 1, "음수 카드가 있을 때만 범례에 '연회비 초과 손실' 등장(1회)")
             bars_small = page.evaluate(BAR_JS)
             negs = [b for b in bars_small if b["net"] < 0]
+            max_abs_s = max(abs(b["net"]) for b in bars_small)
+            rep.add(all("mode-both" in b["mode"] for b in bars_small), "음수 카드가 있으면 mode-both로 왼쪽(-) 영역 열림")
+            rep.add(abs(bars_small[0]["axisL"] - bars_small[0]["trackMid"]) <= 2, "혼합일 때 0원 기준선이 트랙 중앙", f"axis {bars_small[0]['axisL']:.1f} / mid {bars_small[0]['trackMid']:.1f}")
             rep.add(len(negs) == 4 and all(abs(b["fillR"] - b["trackMid"]) <= 2 and b["fillL"] < b["trackMid"] - 4 and "neg" in b["cls"] and b["bg"] == "rgb(179, 38, 30)" for b in negs),
                     "손해 4장(소액 프리셋): 0원 기준선에서 왼쪽으로 빨간 막대", f"{len(negs)}개")
+            rep.add(all(abs(b["scale"] - min(1.0, abs(b["net"]) / max_abs_s)) < 0.001 for b in bars_small), "혼합일 때 막대 길이 = |순혜택| ÷ 최대 |순혜택| 비례")
+            rep.add(page.evaluate("() => [...document.querySelectorAll('#ledger .ledger-row.is-pulsed')].map(r => r.dataset.cardId)") != [], "입력(프리셋) 변경 → 순위가 바뀐 행에 하이라이트 펄스(is-pulsed) 적용")
+            pulse_anim = page.evaluate("() => getComputedStyle(document.querySelector('#ledger .ledger-row.is-pulsed') || document.querySelector('#ledger .ledger-row')).animationName")
+            rep.add("rowPulse" in pulse_anim, "펄스 CSS 애니메이션(rowPulse) 연결", pulse_anim)
             page.click('.preset-btn[data-preset="starter"]')
-            page.wait_for_timeout(400)
+            page.wait_for_timeout(700)
 
             # ── 7. 해진 종이·영수증 디자인
             rep.section("7. 해진 종이 영수증 — 줄표 입력 · 톱니 절취선 · 세로 접힘 · 펀치홀 · 섬유 6% · 원형 도장")
@@ -911,7 +980,7 @@ def main(argv=None) -> int:
                 stampTransform: sc.transform, stampFilter: sc.filter,
                 stickyRadius: ss.borderRadius, stickyColor: ss.color,
                 folds, dog:{w: Math.round(de.width), h: Math.round(de.height), right: Math.round(de.right), sheetRight: Math.round(sh.right)}, holes, tears,
-                crease: cr ? {pos: ccs.position, w: Math.round(cr.getBoundingClientRect().width), bg: ccs.backgroundImage.slice(0, 30)} : null
+                crease: cr ? {pos: ccs.position, w: Math.round(cr.getBoundingClientRect().width), bg: ccs.backgroundImage} : null
               };
             }""")
             rep.add(paper["bodyBg"] == "rgb(244, 239, 230)" and paper["sheetBg"] == "rgb(248, 245, 238)", "옅게 바랜 서류지 바탕(#F4EFE6) + 시트(#F8F5EE)", f"body {paper['bodyBg']} · sheet {paper['sheetBg']}")
@@ -921,7 +990,9 @@ def main(argv=None) -> int:
             rep.add(paper["dog"]["w"] >= 20 and abs(paper["dog"]["right"] - paper["dog"]["sheetRight"]) <= 2, "시트 귀퉁이 미세 접힘(.dog-ear)")
             rep.add(paper["holes"] == 3, "펀치 구멍 3개(데스크톱)", f"{paper['holes']}개")
             rep.add(len(paper["tears"]) == 2 and all(t["h"] >= 6 and "data:image/svg" in t["mask"] and t["aria"] == "true" for t in paper["tears"]), "영수증 톱니 절취선 2개(상·하 · 마스크 · aria-hidden)", str([(t['w'], t['h']) for t in paper['tears']]))
-            rep.add(paper["crease"] is not None and paper["crease"]["pos"] == "absolute" and paper["crease"]["w"] <= 3 and "gradient" in paper["crease"]["bg"], "세로 접힘선(.crease) DOM 구현")
+            ca = re.search(r"rgba\(31, 27, 22, ([0-9.]+)\)", paper["crease"]["bg"]) if paper["crease"] else None
+            rep.add(paper["crease"] is not None and paper["crease"]["pos"] == "absolute" and paper["crease"]["w"] <= 1 and ca is not None and float(ca.group(1)) <= 0.04,
+                    "세로 접힘선(.crease) 아주 옅게 완화(1px · alpha ≤ 0.04)", f"{paper['crease']['w']}px · {paper['crease']['bg'][:60]}")
             rep.add(paper["stampRadius"] == "50%" and float(paper["stampBorder"].rstrip("px")) >= 2 and paper["stampColor"] == "rgb(179, 38, 30)" and "ink-bleed" in paper["stampFilter"], "원형 빨간 인주 도장(#B3261E · 번짐 필터)")
             m = re.match(r"matrix\(([^)]+)\)", paper["stampTransform"])
             vals = [float(x) for x in m.group(1).split(",")] if m else [1, 0, 0, 1, 0, 0]
@@ -948,6 +1019,38 @@ def main(argv=None) -> int:
             rep.add(lay["n"] == 9 and lay["cells"] == 0, "소비 입력 = 영수증 줄표 9행(동일 테두리 상자 .cell 0)")
             rep.add(lay["borderTop"] == "0px" and lay["borderLeft"] == "0px" and lay["borderBottomStyle"] == "dotted" and lay["leaderStyle"] == "dotted", "항목 행은 상자 테두리 없이 점선 구분 + 점선 리더", str(lay))
             rep.add(lay["h"] >= 44 and lay["align"] == "right" and lay["units"] == 9 and lay["labelFont"] >= 13, "줄표 행 높이 44px · 금액 우측 정렬 · '원' 단위 9개", f"h={lay['h']} label={lay['labelFont']}px")
+            aff = page.evaluate("""() => {
+              const inputs = [...document.querySelectorAll('#spend-rows .cell-input')];
+              const sheet = getComputedStyle(document.querySelector('.sheet')).backgroundColor;
+              const first = inputs[0];
+              const out = {
+                n: inputs.length, sheet,
+                bg: inputs.map(i => getComputedStyle(i).backgroundColor),
+                bw: inputs.map(i => getComputedStyle(i).borderBottomWidth),
+                bs: inputs.map(i => getComputedStyle(i).borderBottomStyle),
+                pens: [...document.querySelectorAll('#spend-rows .edit-pen svg')].filter(s => s.getBoundingClientRect().width > 4).length,
+                focusOutline: '',
+                focusBorder: '',
+                items: [...document.querySelectorAll('#spend-rows .line-item')].map(e => { const r = e.getBoundingClientRect(); return Math.round(r.width); }),
+                rowsW: Math.round(document.querySelector('#spend-rows').getBoundingClientRect().width),
+                totalBg: getComputedStyle(document.querySelector('.spend-total-row')).backgroundColor,
+                totalBorder: getComputedStyle(document.querySelector('.spend-total-row')).borderTopWidth + ' ' + getComputedStyle(document.querySelector('.spend-total-row')).borderTopStyle
+              };
+              first.blur();
+              first.focus();
+              const foc = getComputedStyle(first);
+              out.focusOutline = foc.outlineStyle + ' ' + foc.outlineWidth;
+              out.focusBorder = foc.borderBottomColor;
+              first.blur();
+              return out;
+            }""")
+            rep.add(aff["n"] == 9 and all(b != aff["sheet"] and b != "rgba(0, 0, 0, 0)" for b in aff["bg"]), "입력 9칸 옅은 배경음영(인쇄 글자와 구분)", aff["bg"][0])
+            rep.add(all(b == "2px" for b in aff["bw"]) and all(x == "solid" for x in aff["bs"]), "입력 9칸 분명한 밑줄(2px solid)", f"{aff['bw'][0]} {aff['bs'][0]}")
+            rep.add(aff["pens"] == 9, "입력 9칸 연필 편집 아이콘 표시", f"{aff['pens']}개")
+            rep.add("solid" in aff["focusOutline"] and aff["focusBorder"] == "rgb(31, 27, 22)", "입력 포커스 링 + 잉크 밑줄", aff["focusOutline"])
+            rep.add(aff["items"][8] >= aff["rowsW"] - 2 and aff["items"][0] < aff["rowsW"] * 0.55, "2열 마지막 9번째 항목이 한 줄 전체를 차지(왼쪽 홀로 남지 않음)", f"9번째 {aff['items'][8]}px / 행 {aff['rowsW']}px")
+            rep.add(aff["totalBg"] != "rgba(0, 0, 0, 0)" and aff["totalBg"] not in ("rgb(248, 245, 238)",), "합계 행 옅은 배경음영으로 입력 행과 분리", aff["totalBg"])
+            rep.add(aff["totalBorder"] == "1px solid", "합계 행 상단 경계선", aff["totalBorder"])
 
             # ── 8. 상태 UI
             rep.section("8. 상태 UI — 빈 결과·오류·느린 응답·지난 주·치명 오류 (JS가 상태 시에만 문구 삽입)")
@@ -1029,42 +1132,53 @@ def main(argv=None) -> int:
             cmp_r = page_m.evaluate(RECT_JS, "#ai-compare")
             stamp_r = page_m.evaluate(RECT_JS, "#verdict-stamp")
             ai_net_r = page_m.evaluate(RECT_JS, "#ai-top-net")
+            note_r = page_m.evaluate(RECT_JS, "#ai-compare-note")
             why_r = page_m.evaluate(RECT_JS, "#why-ai")
-            rep.add(hero_r["top"] >= 0 and name_r["top"] >= 0 and net_r["bottom"] <= sticky_r["top"] and page_m.inner_text("#best-net") == "+290,000원",
-                    "첫 화면 안에 Hero(내 소비 1위 카드명·+290,000원) 전체 노출(스티키 바에 가리지 않음)", f"hero {hero_r['top']}~{hero_r['bottom']} · sticky top {sticky_r['top']}")
-            rep.add(cmp_r["top"] > 0 and ai_net_r["top"] >= 0 and stamp_r["top"] >= 0 and stamp_r["bottom"] <= sticky_r["top"] and page_m.inner_text("#verdict-stamp") == "이득",
-                    "첫 화면 안에 GenRank 1위 비교 금액·원형 도장 노출", f"compare {cmp_r['top']}~{cmp_r['bottom']} · stamp {stamp_r['top']}~{stamp_r['bottom']}")
+            rep.add(hero_r["top"] >= 0 and name_r["top"] >= 0 and hero_r["bottom"] <= 844 and page_m.inner_text("#best-net") == "+290,000원",
+                    "첫 화면 안에 Hero(내 소비 1위 카드명·+290,000원) 전체 노출", f"hero {hero_r['top']}~{hero_r['bottom']}")
+            rep.add(cmp_r["top"] > 0 and ai_net_r["top"] >= 0 and stamp_r["top"] >= 0 and stamp_r["bottom"] <= 844 and cmp_r["bottom"] <= 844 and note_r["bottom"] <= 844 and page_m.inner_text("#verdict-stamp") == "이득",
+                    "첫 화면 안에 GenRank 1위 비교 금액·차액 줄·원형 도장 노출(가림 0)", f"compare {cmp_r['top']}~{cmp_r['bottom']} · note bottom {note_r['bottom']} · stamp {stamp_r['top']}~{stamp_r['bottom']}")
+            rep.add(page_m.evaluate("() => document.querySelector('#sticky-result').hidden") is True and not page_m.is_visible("#sticky-result"),
+                    "결과 섹션(Hero)이 보이는 첫 화면 → 하단 스티키 바 자동 숨김(IntersectionObserver)")
+            stamp_count = page_m.evaluate("""() => [...document.querySelectorAll('.stamp, .sticky-stamp')].filter(e => {
+              let n = e; while (n) { if (n.hidden || getComputedStyle(n).display === 'none' || getComputedStyle(n).visibility === 'hidden') return false; n = n.parentElement; }
+              const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && r.bottom > 0 && r.top < 844;
+            }).length""")
+            rep.add(stamp_count == 1, "한 화면(390×844)에 이득 도장 2개 뜨는 현상 0", f"보이는 도장 {stamp_count}개")
             rep.add(page_m.evaluate("() => parseFloat(getComputedStyle(document.querySelector('#best-net')).fontSize)") >= 32, "모바일 Hero 금액 32px+")
             rep.add(page_m.evaluate("() => parseFloat(getComputedStyle(document.querySelector('#duel-delta-amount')).fontSize)") <= 16, "모바일 차액은 16px 이하 문장")
-            sticky_text = page_m.inner_text("#sticky-result")
-            rep.add(sticky_r["shown"] and sticky_r["bottom"] <= 844 and sticky_r["top"] >= 700 and sticky_r["h"] >= 44 and "+290,000원" in sticky_text and "NH 올바른 FLEX" in sticky_text and "이득" in sticky_text,
-                    "하단 스티키 결과 바(금액·원형 판정 도장)가 첫 화면에 고정 노출", sticky_text.replace("\n", " · "))
-            rep.add(page_m.get_attribute("#sticky-result", "href") == "#statement", "스티키 바 탭 → 판정서(#statement) 이동")
-            rep.add(why_r["top"] >= sticky_r["top"] - 2, "GenRank 1위 근거(#why-ai)는 첫 화면(스티키 바 위) 밖 접힘 블록", f"why top={why_r['top']} sticky top={sticky_r['top']}")
+            rep.add(page_m.get_attribute("#sticky-result", "href") == "#statement", "스티키 바 링크 → 판정서(#statement) 이동 유지")
+            terms_r = page_m.evaluate(RECT_JS, "#terms-note")
+            trust_r = page_m.evaluate(RECT_JS, "#trust-note")
+            rep.add("약관 2026-12-20 기준 · 실제 발급 전 카드사 확인 필요" in page_m.inner_text("#terms-note") and "발급 링크·수수료 없음" in page_m.inner_text("#trust-note") and "서버 전송 없음" in page_m.inner_text("#trust-note"),
+                    "판정서 바로 아래 약관 기준일 + 신뢰 한 줄 배치", f"terms {terms_r['top']}~{terms_r['bottom']} · trust {trust_r['top']}~{trust_r['bottom']}")
+            rep.add(why_r["top"] > cmp_r["bottom"] and why_r["h"] < 80, "GenRank 1위 근거(#why-ai)는 접힌 1줄 블록", f"why top={why_r['top']} h={why_r['h']}px")
 
             presets_info = page_m.evaluate("""() => {
-              const p = document.querySelector('#presets'); const more = document.querySelector('#presets-more');
-              const mr = more.getBoundingClientRect(); const ms = getComputedStyle(more);
+              const p = document.querySelector('#presets');
+              const pr = p.getBoundingClientRect();
               const btns = [...document.querySelectorAll('.preset-btn')];
-              const before = {sw: p.scrollWidth, cw: p.clientWidth};
-              return {moreShown: mr.width > 1 && ms.display !== 'none', moreText: more.textContent.trim(), scrollable: p.scrollWidth > p.clientWidth + 4, n: btns.length, before};
+              const rects = btns.map(b => { const r = b.getBoundingClientRect(); return {t: b.textContent.trim(), l: Math.round(r.left), r: Math.round(r.right), t2: Math.round(r.top), b: Math.round(r.bottom), w: Math.round(r.width), clipped: b.scrollWidth > b.clientWidth + 1}; });
+              const overlap = rects.some((a, i) => rects.some((bb, j) => i < j && a.l < bb.r && bb.l < a.r && a.t2 < bb.b && bb.t2 < a.b));
+              return {cols: getComputedStyle(p).gridTemplateColumns.split(' ').length, n: btns.length, sw: p.scrollWidth, cw: p.clientWidth, within: rects.every(r => r.l >= pr.left - 1 && r.r <= pr.right + 1 && r.w >= 44), clipped: rects.some(r => r.clipped), overlap, more: !!document.querySelector('#presets-more'), rects};
             }""")
-            rep.add(presets_info["moreShown"] and "5개" in presets_info["moreText"] and presets_info["scrollable"], "모바일 프리셋 가로 스크롤 + '5개 ▸' 안내 버튼 표시", str(presets_info))
-            page_m.click("#presets-more")
-            page_m.wait_for_timeout(480)
-            moved = page_m.evaluate("() => document.querySelector('#presets').scrollLeft")
-            rep.add(moved > 10, "‘5개 ▸’ 버튼 탭 → 프리셋 가로 스크롤 이동(한 손 조작)", f"scrollLeft={round(moved)}")
-            page_m.evaluate("() => { const p = document.querySelector('#presets'); p.scrollLeft = p.scrollWidth; p.dispatchEvent(new Event('scroll')); }")
-            page_m.wait_for_timeout(250)
-            last_btn = page_m.evaluate("""() => { const p = document.querySelector('#presets'); const b = document.querySelector('.preset-btn[data-preset="small"]'); const pr = p.getBoundingClientRect(); const br = b.getBoundingClientRect(); return {inView: br.left >= pr.left - 1 && br.right <= pr.right + 1 && br.width > 40, l: Math.round(br.left), r: Math.round(br.right), pl: Math.round(pr.left), pr: Math.round(pr.right), more: document.querySelector('#presets-more').textContent.trim()}; }""")
-            rep.add(last_btn["inView"] and "처음" in last_btn["more"], "프리셋을 끝까지 밀면 5번째 탭이 잘리지 않고 전체 보임 + '◂ 처음' 표시", str(last_btn))
-            page_m.click("#presets-more")
-            page_m.wait_for_timeout(550)
-            back = page_m.evaluate("() => ({sl: document.querySelector('#presets').scrollLeft, more: document.querySelector('#presets-more').textContent.trim()})")
-            rep.add(back["sl"] <= 2 and "5개" in back["more"], "‘◂ 처음’ 버튼 탭 → 프리셋 맨 앞으로 복귀", str(back))
+            rep.add(presets_info["n"] == 6 and presets_info["cols"] >= 2 and presets_info["sw"] <= presets_info["cw"] + 1 and presets_info["within"] and not presets_info["clipped"] and not presets_info["overlap"] and not presets_info["more"],
+                    "모바일 프리셋 6개 그리드 — 잘림·겹침·가로 스크롤 0, '5개 ▸' 버튼 제거", f"{presets_info['cols']}열 · n={presets_info['n']} · sw/cw {presets_info['sw']}/{presets_info['cw']} · clipped={presets_info['clipped']} overlap={presets_info['overlap']}")
+            page_m.click('.preset-btn[data-preset="monthly78"]')
+            page_m.wait_for_timeout(450)
+            rep.add(page_m.inner_text("#spend-total") == "780,000원" and page_m.inner_text("#best-net") == "+290,000원" and page_m.inner_text("#ai-top-net") == "+267,000원",
+                    "78만 원 프리셋 유지 동작(합계 780,000원 · NH +290,000원 · Mr.Life +267,000원)", f"{page_m.inner_text('#spend-total')} / {page_m.inner_text('#best-net')}")
+            page_m.click('.preset-btn[data-preset="starter"]')
+            page_m.wait_for_timeout(500)
 
             audit_m = audit(page_m, rep, "모바일", True)
             page_m.screenshot(path=str(ROOT / "data" / "ui-mobile-390.png"), full_page=False)
+            page_m.evaluate("() => document.querySelector('#ledger-head').scrollIntoView({block: 'start'})")
+            page_m.wait_for_timeout(350)
+            page_m.screenshot(path=str(ROOT / "data" / "ui-mobile-390-ledger.png"), full_page=False)
+            rep.add(page_m.evaluate("() => document.querySelector('#sticky-result').hidden") is True, "순위 목록을 보고 있을 때도(결과 섹션) 스티키 바 숨김")
+            page_m.evaluate("() => window.scrollTo(0, 0)")
+            page_m.wait_for_timeout(200)
 
             # 최대 입력에서도 줄표 행 넘침 없음
             page_m.evaluate("() => { const p = document.querySelector('#presets'); p.scrollLeft = 0; }")
@@ -1106,11 +1220,33 @@ def main(argv=None) -> int:
               const e = document.getElementById('user-line');
               const range = document.createRange(); range.selectNodeContents(e);
               const lines = [...range.getClientRects()].filter(x => x.width > 1 && x.height > 1).length;
-              return { lines, ulH: Math.round(e.getBoundingClientRect().height), hero: Math.round(document.getElementById('hero-card').getBoundingClientRect().bottom), stamp: Math.round(document.getElementById('verdict-stamp').getBoundingClientRect().bottom), sticky: Math.round(document.getElementById('sticky-result').getBoundingClientRect().top), sw: document.documentElement.scrollWidth, iw: innerWidth };
+              return { lines, ulH: Math.round(e.getBoundingClientRect().height), hero: Math.round(document.getElementById('hero-card').getBoundingClientRect().bottom), cmp: Math.round(document.getElementById('ai-compare').getBoundingClientRect().bottom), stamp: Math.round(document.getElementById('verdict-stamp').getBoundingClientRect().bottom), stickyHidden: document.getElementById('sticky-result').hidden, sw: document.documentElement.scrollWidth, iw: innerWidth };
             }""")
-            rep.add(hd["lines"] == 2 and hd["hero"] <= hd["sticky"] and hd["stamp"] <= hd["sticky"] and hd["sw"] <= hd["iw"] + 1,
-                    "고밀도 화면(DPR 2 · 390px)에서도 첫 화면 문장 2줄 유지 · Hero·도장이 스티키 바에 가리지 않음", str(hd))
+            rep.add(hd["lines"] == 2 and hd["hero"] <= 844 and hd["stamp"] <= 844 and hd["cmp"] <= 844 and hd["stickyHidden"] is True and hd["sw"] <= hd["iw"] + 1,
+                    "고밀도 화면(DPR 2 · 390px)에서도 첫 화면 문장 2줄 유지 · Hero·도장·차액 줄 844px 안 + 스티키 숨김", str(hd))
             ctx_hd.close()
+
+            # 스티키 바는 입력 구간만 보일 때(짧은 화면)에만 나타나고, 결과가 보이면 다시 숨는다
+            ctx_sv = browser.new_context(viewport={"width": 390, "height": 500}, locale="ko-KR")
+            page_sv = ctx_sv.new_page()
+            page_sv.goto(base_url, wait_until="domcontentloaded")
+            page_sv.wait_for_selector("#result-main:not([hidden])", timeout=8000)
+            page_sv.wait_for_timeout(600)
+            sv = page_sv.evaluate("""() => {
+              const r = s => { const e = document.querySelector(s); const b = e.getBoundingClientRect(); return {top: Math.round(b.top), bottom: Math.round(b.bottom), shown: e.getClientRects().length > 0}; };
+              return {inp: r('#input-panel'), st: r('#statement'), hero: r('#hero-card'), sticky: r('#sticky-result'), stickyHidden: document.getElementById('sticky-result').hidden, ih: innerHeight};
+            }""")
+            rep.add(sv["stickyHidden"] is False and sv["sticky"]["shown"] and sv["sticky"]["bottom"] <= 500 + 1 and sv["hero"]["top"] >= 500,
+                    "짧은 화면(390×500): 입력 구간만 보일 때 하단 스티키 바 자동 노출", str(sv))
+            page_sv.evaluate("() => window.scrollTo(0, document.querySelector('#statement').offsetTop)")
+            page_sv.wait_for_timeout(500)
+            sv2 = page_sv.evaluate("() => ({stickyHidden: document.getElementById('sticky-result').hidden, shown: document.getElementById('sticky-result').getClientRects().length > 0, y: Math.round(scrollY)})")
+            rep.add(sv2["stickyHidden"] is True and sv2["shown"] is False, "같은 화면에서 판정서로 스크롤 → 스티키 바 자동 숨김", str(sv2))
+            page_sv.evaluate("() => window.scrollTo(0, 0)")
+            page_sv.wait_for_timeout(400)
+            sv3 = page_sv.evaluate("() => ({stickyHidden: document.getElementById('sticky-result').hidden, shown: document.getElementById('sticky-result').getClientRects().length > 0})")
+            rep.add(sv3["stickyHidden"] is False and sv3["shown"] is True, "다시 위 입력 구간으로 돌아오면 스티키 바 다시 노출(결과 없음)", str(sv3))
+            ctx_sv.close()
 
             # ── 10. 데스크톱 1280×800
             rep.section("10. 데스크톱 1280×800 — 2단 문서·첫 화면 Hero·접근성 실측")
@@ -1143,7 +1279,38 @@ def main(argv=None) -> int:
             rep.add(page_d.evaluate("() => document.querySelector('#doc-modal').hidden") is True, "데스크톱에서 #doc-modal 기본 숨김")
             rep.add(page_d.query_selector(".fold") is not None and page_d.query_selector(".dog-ear") is not None and page_d.query_selector(".tear") is not None and page_d.query_selector(".crease") is not None, "해진 명세서 흔적 요소(접힘선·귀퉁이·톱니·세로접힘) 존재")
             rep.add(page_d.evaluate("() => !!document.querySelector('#ink-bleed') && getComputedStyle(document.querySelector('#verdict-stamp')).filter.indexOf('ink-bleed') >= 0"), "인주 도장 번짐 SVG 필터(#ink-bleed) 인라인 적용")
+            presets_d = page_d.evaluate("""() => {
+              const p = document.querySelector('#presets'); const pr = p.getBoundingClientRect();
+              const btns = [...document.querySelectorAll('.preset-btn')];
+              const rects = btns.map(b => { const r = b.getBoundingClientRect(); return {l: Math.round(r.left), r: Math.round(r.right), t: Math.round(r.top), b: Math.round(r.bottom), w: Math.round(r.width), clipped: b.scrollWidth > b.clientWidth + 1}; });
+              const overlap = rects.some((a, i) => rects.some((bb, j) => i < j && a.l < bb.r && bb.l < a.r && a.t < bb.b && bb.t < a.b));
+              return {cols: getComputedStyle(p).gridTemplateColumns.split(' ').length, n: btns.length, sw: p.scrollWidth, cw: p.clientWidth, within: rects.every(r => r.l >= pr.left - 1 && r.r <= pr.right + 1 && r.w >= 44), clipped: rects.some(r => r.clipped), overlap};
+            }""")
+            rep.add(presets_d["n"] == 6 and presets_d["cols"] >= 2 and presets_d["sw"] <= presets_d["cw"] + 1 and presets_d["within"] and not presets_d["clipped"] and not presets_d["overlap"],
+                    "데스크톱 프리셋 6개 그리드 — 잘림·겹침·가로 스크롤 0", str(presets_d))
+            rep.add(page_d.get_attribute('.sort-btn[data-sort="net"]', "aria-pressed") == "true" and page_d.query_selector('#sort-toggle') is not None, "데스크톱 정렬 토글(내 소비 순혜택순 기본) 존재")
             page_d.screenshot(path=str(ROOT / "data" / "ui-desktop-1280.png"), full_page=False)
+            # 영수증 결과 PNG 저장
+            page_d.click('.preset-btn[data-preset="starter"]')
+            page_d.wait_for_timeout(600)
+            png_out = ROOT / "data" / "ui-receipt-sample.png"
+            with page_d.expect_download(timeout=6000) as dl_info:
+                page_d.click("#save-png")
+            dl = dl_info.value
+            dl.save_as(str(png_out))
+            png_bytes = png_out.read_bytes()
+            png_size = (0, 0)
+            try:
+                from PIL import Image
+                import io as _io
+                png_size = Image.open(_io.BytesIO(png_bytes)).size
+            except Exception:
+                pass
+            rep.add(png_bytes[:8] == b"\x89PNG\r\n\x1a\n" and png_size == (1080, 1520) and len(png_bytes) > 20000,
+                    "‘영수증 결과 한 장 저장(PNG)’ 버튼 → 1080×1520 PNG 다운로드", f"{dl.suggested_filename} · {png_size} · {len(png_bytes):,} bytes")
+            rep.add("저장했어요" in page_d.inner_text("#save-png"), "PNG 저장 후 버튼 안내 문구 표시")
+            page_d.wait_for_timeout(1900)
+            rep.add(page_d.inner_text("#save-png").strip() == "영수증 결과 한 장 저장(PNG)", "PNG 저장 안내 문구가 잠시 뒤 원래대로 복귀")
             audit_d = audit(page_d, rep, "데스크톱", False)
             rep.add(len(err_d) == 0, "데스크톱 콘솔/페이지 오류 없음", "; ".join(err_d[:3]))
 
@@ -1289,7 +1456,7 @@ def main(argv=None) -> int:
             page_u.wait_for_selector("#result-main:not([hidden])", timeout=8000)
             page_u.wait_for_timeout(500)
             clean_url = page_u.evaluate("() => location.search")
-            rep.add(clean_url == "" and page_u.input_value("#num-convenience") == "40,000", "첫 방문·기본 URL은 파라미터 없이 스타터 프리셋으로 즉시 렌더", repr(clean_url))
+            rep.add(clean_url == "" and page_u.input_value("#num-convenience") == "30,000" and page_u.inner_text("#spend-total") == "550,000원", "첫 방문·기본 URL은 파라미터 없이 55만 원 스타터 프리셋으로 즉시 렌더", repr(clean_url))
             page_u.goto(base_url + "?spend=" + shared_csv + "&perf=half", wait_until="domcontentloaded")
             page_u.wait_for_selector("#result-main:not([hidden])", timeout=8000)
             page_u.wait_for_timeout(700)
@@ -1320,6 +1487,7 @@ def main(argv=None) -> int:
             page_c.click('.preset-btn[data-preset="foodie"]')
             page_c.wait_for_timeout(400)
             rep.add(page_c.inner_text("#copy-link").strip() == "이 소비 링크 복사", "푸터 ‘이 소비 링크 복사’ 버튼 노출")
+            rep.add("주소엔 내 소비 금액만 담겨요" in page_c.inner_text("#copy-note"), "링크 복사 옆 짧은 안내('주소엔 내 소비 금액만 담겨요') 노출")
             page_c.click("#copy-link")
             page_c.wait_for_timeout(500)
             copied = page_c.evaluate("() => navigator.clipboard.readText()")
@@ -1366,7 +1534,7 @@ def main(argv=None) -> int:
                 b_ok["canonical"] &= f'<link rel="canonical" href="{canon}"' in page_html
                 b_ok["twitter"] &= 'name="twitter:image"' in page_html
                 b_ok["h1"] &= page_html.count("<h1") == 1 and html_lib.escape(card["name"], quote=False) in page_html
-                b_ok["content"] &= f"GenRank {week_label}" in b_text and f"종합 {tr['rank']}위" in b_text and "1년 순혜택" in b_text and "프리셋 5종" in b_text
+                b_ok["content"] &= f"GenRank {week_label}" in b_text and f"종합 {tr['rank']}위" in b_text and "1년 순혜택" in b_text and f"프리셋 {len(presets)}종" in b_text
                 b_ok["genrank"] &= f"{GENRANK}/e/{q(slug)}" in page_html and f"{GENRANK}/c/{q(cat_key)}" in page_html
                 b_ok["home"] &= f'href="{BASE}"' in page_html
                 b_ok["num"] &= bool(re.search(r"[+\-−]?[\d,]+원", b_text))
@@ -1382,7 +1550,7 @@ def main(argv=None) -> int:
             nh_txt = html_to_text(nh_page)
             rep.add(st_nh == 200 and "+290,000원" in nh_txt and "종합 24위" in nh_txt and "33.9점" in nh_txt, "NH 카드 페이지: 사회초년생 +290,000원 · 종합 24위 · 33.9점", f"HTTP {st_nh}")
             st_ml, ml_page = fetch(base_url + "cards/" + q(tracked["shinhan-mr-life"]["slug"]) + "/")
-            rep.add(st_ml == 200 and "+267,000원" in html_to_text(ml_page) and "165.9점" in html_to_text(ml_page) and "종합 1위" in html_to_text(ml_page), "Mr.Life 카드 페이지: +267,000원 · 165.9점 · 종합 1위")
+            rep.add(st_ml == 200 and "+189,000원" in html_to_text(ml_page) and "165.9점" in html_to_text(ml_page) and "종합 1위" in html_to_text(ml_page), "Mr.Life 카드 페이지: 55만 스타터 +189,000원 · 165.9점 · 종합 1위")
 
             q_ok = {"status": True, "meta": True, "content": True, "links": True, "h1": True}
             for qq in snap["questions"]:
@@ -1424,14 +1592,16 @@ def main(argv=None) -> int:
                     home_missing.append(f"{href} HTTP {st}")
             rep.add(not home_missing, "홈에서 링크한 17개 하위 페이지 모두 200", "; ".join(home_missing[:4]) or "전부 200")
 
-            # ── 14. 검증 카운트 정합
-            rep.section("14. 검증 카운트 표기 정합 · 페이지 오류")
+            # ── 14. 내부 검증 숫자 비노출 정합 · 페이지 오류
+            rep.section("14. 본문 내부 검증 숫자 비노출 · 출처 표기 · 페이지 오류")
             rep.add(len(errors) == 0 and len(err_d) == 0, "콘솔·페이지 오류 없음(전체 세션)", "; ".join((errors + err_d)[:4]))
-            total_expected = rep.passed + rep.failed + 2
             btn_label = page_d.inner_text("#open-docs").strip()
-            rep.add(btn_label == f"검증 {total_expected}/{total_expected} · 출처·근거 보기", "푸터 버튼 검증 카운트가 실제 통과 수와 일치", btn_label)
+            rep.add(btn_label == "출처·근거 보기" and re.search(r"검증 \d+/\d+", page_d.inner_text("body")) is None,
+                    "푸터 버튼·본문에 내부 검증 숫자(검증 N/N) 0", btn_label)
             verify_line_dom = page_d.evaluate("() => document.getElementById('verify-line').textContent")
-            rep.add(f"계산 검증 {total_expected}/{total_expected} 통과" in verify_line_dom, "모달 verify-line 검증 카운트가 실제 통과 수와 일치", verify_line_dom)
+            rep.add("GenRank.com" in verify_line_dom and "2026-52" in verify_line_dom and "검증 " not in verify_line_dom and "SHA-256" not in verify_line_dom,
+                    "모달 출처 줄에 내부 검증 수치 0 · GenRank 스냅샷 표기", verify_line_dom)
+            rep.add("피드백" not in page_d.inner_text("body") and "검증 통과" not in page_d.inner_text("body"), "보고서식 문구('피드백'·'검증 통과') 본문 0")
 
             ctx_d.close()
             browser.close()

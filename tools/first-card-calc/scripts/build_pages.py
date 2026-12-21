@@ -160,7 +160,7 @@ def page_shell(*, title, desc, canonical, ogtype, up, body):
         + "\n</main>\n<div class=\"tear tear-bottom\" aria-hidden=\"true\"></div>\n"
         + '<footer class="footer"><p class="footer-line">측정 주 2026-52 (2026-12-20) · 출처: <a class="genrank-link" href="'
         + esc(f"{GENRANK}/c/{q('services-financial-creditcards')}")
-        + '" target="_blank" rel="noopener">GenRank.com</a> · AI 추천 순위는 품질·판매 순위가 아닙니다 · 금융 조언·광고 아님 · 카드 혜택 기준일 2026-12-21</p></footer>\n'
+        + '" target="_blank" rel="noopener">GenRank.com</a> · AI 추천은 품질·판매 순위가 아니에요 · 금융 조언·광고 아님 · 카드 혜택 기준일 2026-12-21</p></footer>\n'
         + "</div>\n</body>\n</html>\n"
     )
 
@@ -216,7 +216,7 @@ def main() -> int:
         starter = preset_results["starter"][cid]
         desc = (
             f"{name}({card.get('issuer','')} {card.get('kind','')}) GenRank {label} {cat_name} 종합 {tr['rank']}위·{float(tr['score']):.1f}점. "
-            f"사회초년생 1인 가구 프리셋에서 1년 순혜택 {signed(starter['net'])}. 연회비 {won(card.get('annual_fee',0))}·전월실적 {won(card.get('performance',{}).get('threshold',0)) if card.get('performance',{}).get('threshold') else '없음'}. 내 소비로 직접 계산. 출처: GenRank.com"
+            f"{presets[0]['label']} 프리셋에서 1년 순혜택 {signed(starter['net'])}. 연회비 {won(card.get('annual_fee',0))}·전월실적 {won(card.get('performance',{}).get('threshold',0)) if card.get('performance',{}).get('threshold') else '없음'}. 내 소비로 직접 계산. 출처: GenRank.com"
         )
         title = f"{name} · GenRank {label} {cat_name} 종합 {tr['rank']}위 · 첫 카드 손익계산서"
         stats = [
@@ -291,7 +291,7 @@ def main() -> int:
   <p class="sub-note">추정치이며 카드사 공식 약관·상품설명서가 우선합니다.</p>
 </section>
 <section>
-  <h2>프리셋 5종에서 {esc(name)}의 1년 순혜택</h2>
+  <h2>프리셋 {len(presets)}종에서 {esc(name)}의 1년 순혜택</h2>
   <table class="sub-table">
     <thead><tr><th>소비 유형</th><th class="num">연간 혜택</th><th class="num">연회비</th><th class="num">1년 순혜택</th><th class="num">8장 중 순위</th></tr></thead>
     <tbody>{preset_rows}</tbody>
@@ -361,7 +361,7 @@ def main() -> int:
     <thead><tr><th class="num">순위</th><th>카드</th><th class="num">4주 언급</th><th class="num">말한 AI</th><th class="num">1위 횟수</th></tr></thead>
     <tbody>{rows}</tbody>
   </table>
-  <p class="sub-note">AI 추천 순위는 품질·판매 순위가 아닙니다. 측정 주 {label} ({start}) · 출처: GenRank.com · 방법론 v{esc(week.get('methodology_version',''))}</p>
+  <p class="sub-note">AI 추천은 품질·판매 순위가 아니에요. 측정 주 {label} ({start}) · 출처: GenRank.com · 방법론 v{esc(week.get('methodology_version',''))}</p>
   <p><a class="cta" href="{BASE}">내 소비에 맞는 1위 카드 계산하기 →</a></p>
 </section>
 <section>
@@ -436,12 +436,12 @@ def main() -> int:
   </table>
 </section>
 <section>
-  <h2>이 계산기가 추적하는 카드 8장 — 사회초년생 프리셋 1년 순혜택</h2>
+  <h2>이 계산기가 추적하는 카드 8장 — {esc(presets[0]['label'])} 프리셋 1년 순혜택</h2>
   <table class="sub-table">
     <thead><tr><th class="num">GenRank 종합</th><th>카드</th><th class="num">점수</th><th class="num">1년 순혜택</th><th>GenRank</th></tr></thead>
     <tbody>{tracked_rows}</tbody>
   </table>
-  <p class="sub-note">순혜택은 카드사 공식 약관을 ‘사회초년생 · 1인 가구’ 프리셋 소비에 적용해 계산한 추정치입니다. <a href="{BASE}">계산기에서 내 소비로 직접 계산 →</a></p>
+  <p class="sub-note">순혜택은 카드사 공식 약관을 ‘{esc(presets[0]['label'])}’ 프리셋 소비에 적용해 계산한 추정치입니다. <a href="{BASE}">계산기에서 내 소비로 직접 계산 →</a></p>
 </section>
 <section>
   <h2>이번 주 순위 변동 (전주 → 이번 주)</h2>
