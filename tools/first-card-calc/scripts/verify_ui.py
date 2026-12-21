@@ -417,7 +417,7 @@ def main(argv=None) -> int:
         rep.add("₩" not in raw_html and "₩" not in app_js, "금액 표기 '원' 하나로 통일(HTML·app.js에 ₩ 0)")
         rep.add("반전 판정" not in raw_html and "시각화" not in raw_html and "AI 1위 vs" not in raw_html, "‘반전 판정’·‘시각화’·‘AI 1위 vs’ 문구 0")
         rep.add("내 소비 판정서" in plain and 'id="statement-title">내 소비 판정서<' in raw_html, "섹션 제목 '내 소비 판정서'")
-        rep.add("첫 월급 받고 첫 신용카드를 만들기 직전" in plain and "전날 밤 내 소비로 직접 따져보는" in plain and "30~40분" in plain and "1분" in plain, "첫 화면에 사용자·순간·개선점 문장 노출(첫 월급·전날 밤·30~40분→1분)")
+        rep.add("첫 월급 받고 첫 신용카드를 만들기 직전" in plain and "전날 밤 내 소비로 직접 따져보는" in plain and "30~40분" in plain and "1분" in plain and "또래가 많이 쓴다" in plain and "광고 대신" in plain, "첫 화면에 사용자·순간·개선점 + 또래 추천·광고 대신 약관 계산 맥락(첫 월급·전날 밤·30~40분→1분)")
         rep.add('class="verdict-notes"' not in raw_html and "ai-verdict-reason" not in raw_html and "ai-verdict-detail" not in raw_html, "대결 카드 아래 4문단 .verdict-notes 제거")
         rep.add("modal-kicker" not in raw_html, "모달 modal-kicker('03 · 04') 제거")
         modal_start = raw_html.find('id="doc-modal"')
