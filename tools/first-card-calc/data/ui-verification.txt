@@ -1,0 +1,194 @@
+첫 카드 손익계산서 — Playwright UI·계산·디자인·모션 검증 리포트
+검증 스크립트: scripts/verify_ui.py (Python + Playwright Chromium)
+뷰포트: 390×844(모바일) · 1280×800(데스크톱)
+결과: 163/163 통과, 0 실패
+
+
+## 0. 정적 HTML·디자인 토큰
+[PASS] index.html 원문에 측정 주·출처 표기 — 측정 주 2026-52 (2026-12-20) · 출처: GenRank.com
+[PASS] index.html 원문에 '측정 주 —' 자리표시자 없음
+[PASS] 모바일 viewport 메타 태그 존재
+[PASS] 정적 HTML에 서비스명·설명 존재
+[PASS] styles.css에 파랑·크림·머스타드·알약 토큰 0
+[PASS] 종이 명세서 토큰·tabular-nums·reduced-motion·인쇄 규칙 존재
+[PASS] index.html 이모지 0
+[PASS] card-rules.json 입력 항목에 이모지 없음
+[PASS] card-rules.json 카드 color 토큰 제거
+
+## 1. GenRank 스냅샷 무결성
+[PASS] 스냅샷 SHA-256 재계산 일치 — 43f17e18b414a3b0…
+[PASS] 측정 주 2026-52 (2026-12-20) — {'week_start': '2026-12-20', 'week_label': '2026-52', 'previous_week': '2026-12-13', 'methodology_version': '7.2', 'generated_at': '2026-12-21T06:08:05.087Z'}
+[PASS] 방법론 버전 7.2 — 7.2
+[PASS] 179개 브랜드 · 질문 8개 — brands=179, questions=8
+[PASS] 출처 GenRank.com 명시
+[PASS] 종합 1위 신한카드 Mr.Life — score=165.8802
+[PASS] 인용 출처 도메인 수집 — 50개 도메인
+[PASS] 8장 모두 GenRank 종합 순위 존재 — shinhan-mr-life:1, shinhan-deep-oil:2, samsung-mileage-platinum:3, hana-travelog:4, hyundai-zero-ed3-discount:5, shinhan-sol-travel-check:6, woori-jeongseok2-super:7, nh-bareun-flex:24
+
+## 1a. 계산 가정 정합 (카페 50% · NH 연회비)
+[PASS] Mr.Life 카페·온라인 야간 가정 50%로 통일 — cafe=0.5, online=0.5
+[PASS] 가정 목록에 카페 야간 50% 명시
+[PASS] NH 올바른 FLEX 연회비 기준(국내전용 일반 10,000원 · 모바일 제외) 명시 — 국내전용(일반) 10,000원 기준 — 국내전용(모바일) 4,000원·국내외겸용(VISA) 12,000원 등 다른 선택지는 미적용
+[PASS] 카페 50% 반영 사회초년생: Mr.Life +₩267,000 · NH +₩290,000 — mr=267000, nh=290000
+
+## 1b. 인라인 스냅샷 첫 렌더 (<1,000ms)
+[PASS] 인라인 스냅샷으로 첫 결과 렌더 < 1,000ms — 304ms
+[PASS] 정상 로드에서 '불러오는 중/확인하는 중' 로딩 문구 없음
+
+## 2. 계산 일치 — 독립 파이썬 재계산 vs 화면
+[PASS] 프리셋 5종 × 카드 8장 = 40회 독립 재계산 일치 — 전부 일치
+[PASS] 커스텀 소비(해외 100만·온라인 40만·편의점 5만) 재계산 일치 — 총 8장
+[PASS] 카운트업 종료 뒤 1위 순혜택 텍스트 = 계산값 — +₩290,000 (data-net 290000)
+[PASS] 한 달 카드 소비 합계 텍스트 표시 — ₩780,000
+[PASS] 화면 표시 원(₩) 금액과 계산 값 일치 — +₩174,000
+[PASS] 금액 tabular-nums 적용(#best-net · .ledger-net)
+[PASS] 계산 과정 줄: 카페 '기준 ₩50,000 × 10% × 50% 가정' — 커피전문점 등 식음료 10% (밤 9시~아침 9시) + ₩2,500 기준 ₩50,000 × 10% × 50% 가정 · 월 한도 ₩10,000 · 계산 ₩2,500 영역별 일 1회·월 10회, 건당 최대 1천원. 한식
+[PASS] 계산 과정 줄: 편의점·월납요금 기준 금액 × 할인율 표시
+[PASS] 계산 과정 줄: 주유 ₩0의 2/7 가정 계산식 표시
+[PASS] 계산 과정 줄: 건당 한도 미반영 명시
+[PASS] 계산 과정 줄: 그룹 월 한도 적용 전→후 표시
+[PASS] NH 연회비 기준 문구 정정(모바일 선택지 제외) — 확인됨
+[PASS] NH 순혜택 행 표시
+
+## 3. AI 1위 판정서 — 이득/손해 전환
+[PASS] 소액 소비 프리셋 → AI 1위 Mr.Life '손해' 판정 — 손해 / 당신의 소비에선 1년에 −₩15,000 — 손해
+[PASS] 손해 금액이 −₩15,000 으로 표시 — 당신의 소비에선 1년에 −₩15,000 — 손해
+[PASS] AI 1위와 내 소비 1위가 다를 때 차이 표시 — 내 소비 기준 1위는 우리 카드의정석 2 SUPER (+₩10,800) · 차이 ₩25,800
+[PASS] 소액 소비 1위 = 우리 카드의정석 2 SUPER +₩10,800 — 우리 카드의정석 2 SUPER +₩10,800
+[PASS] 사회초년생 프리셋 → AI 1위 Mr.Life '이득' +₩267,000 — 이득 / 당신의 소비에선 1년에 +₩267,000 남아요 — 이득
+[PASS] 판정서 대상이 GenRank 종합 1위 카드 — 신한카드 Mr.Life
+[PASS] 사회초년생: AI 1위 Mr.Life vs 내 1위 NH (+₩290,000) · 차이 ₩23,000 — 내 소비 기준 1위는 NH 올바른 FLEX (+₩290,000) · 차이 ₩23,000
+[PASS] 카페·배달 프리셋 → AI 1위 Mr.Life +₩201,000 이득 vs 내 1위 NH +₩278,000 — 내 소비 기준 1위는 NH 올바른 FLEX (+₩278,000) · 차이 ₩77,000
+[PASS] 전월실적 '거의 못 채움' → Mr.Life 혜택 0 · 순혜택 −₩15,000 — 화면 -15000
+[PASS] 전월실적 못 채움 → AI 1위 '손해' 판정 — 손해
+[PASS] 전월실적 '연 6개월만' → 6개월분만 계산 — annual=141000
+
+## 4. 근거·기준·출처 표기
+[PASS] #why-ai 기본 접힘(1줄) + 높이 < 160px — open=False, h=47px
+[PASS] GenRank 1위 근거 1줄 요약(점수·4주 언급·공식 인용) — GenRank 2026-52 종합 1위 · 165.9점 · 4주 192답변 중 51회(AI 6곳 모두) · 인용 127건 중 카드사 공식 13건(10.2%) ▾
+[PASS] 3색 출처 막대·모델 알약 칩 삭제
+[PASS] GenRank 1위 근거 펼침 동작
+[PASS] 종합 점수·순위 표시 — 165.9점 · 종합 1위
+[PASS] 4주 언급 192답변 중 51회 — 192답변 중 51회 · AI 6곳 모두
+[PASS] 출처 성향 비중 표시(127건 기준) — 카드사 공식 13건(10.2%) · 비교사이트·매체 78건(61.4%) · 포털·블로그·커뮤니티 36건(28.3%) — 이번 주 신용카드 답변 인용 127건
+[PASS] AI 6곳별 언급 표 6행(칩 아님) — 6행
+[PASS] 상위 인용 도메인 표시 — 많이 본 곳: blog.naver.com 20 · card-gorilla.com 19 · banksalad.com 18 · ajd.co.kr 9 · shinhancard.com 5 · card.kbcard.com 4
+[PASS] Mr.Life 근거 답변·공식 출처 비중 표시 — ‘신한카드 Mr.Life’를 언급한 이번 주 답변 11건(전체 48건)이 인용한 53건 중 카드사 공식 3건(5.7%) · 비교사이트·매체 34건 · 포털·블로그·커뮤니티 16건 — 많이 본 곳: m.card-gorilla.com 1
+[PASS] '사회초년생 첫 신용카드' 질문 4주 언급 표시 — “사회초년생 첫 신용카드 뭐가 좋아?” 4주 언급: 신한카드 Mr.Life 13회(5개 AI) · NH 올바른 FLEX 10회(5개 AI) · 신한카드 처음(ANNIVERSE) 9회(6개 AI)
+[PASS] 원장 헤더에 GenRank 후보 8장 기준 명시 — 후보 8장 = GenRank 2026-52 종합 1~7위 + ‘사회초년생 첫 신용카드’ 질문 2위(NH 24위)
+[PASS] 손익계산서 카드 8장 표시 — 8
+[PASS] 후보 8장 구성 문구 존재
+[PASS] 기준과 출처 기본 접힘
+[PASS] 카드 혜택 기준일 2026-12-21 표시 — 카드 혜택 기준일 2026-12-21 · 카드사 공식 상품 페이지 직접 확인 · 추정치이며 카드사 공식 약관·상품설명서가 우선합니다.
+[PASS] 가정 목록에 카페·온라인 야간 50% 명시 — 주유 리터당 할인은 휘발유 1,700원/ℓ 기준으로 할인율을 환산했습니다. 스카이패스 마일리지 1마일은 15원 가치로 환산했습니다(사용처에 따라 달라짐). Mr.Life 주말 주유 할인은 주유 금액의 2/7을 토·일요일에 결제한다고 가정했습니다. Mr
+[PASS] 카드사 공식 출처 URL 링크 11개 — shinhancard.com, samsungcard.com, hanacard.co.kr, hyundaicard.com, wooricard.com, card.nonghyup.com
+[PASS] 하단 측정 주·출처 상시 표기 — 측정 주 2026-52 (2026-12-20) · 출처: GenRank.com
+[PASS] 상단 측정 주·출처 상시 표기 — 측정 주 2026-52 (2026-12-20) · 출처: GenRank.com
+[PASS] 검증 증거 1줄(SHA-256 앞 8자) — 계산 검증 163/163 통과 · 스냅샷 SHA-256 43f17e18… · data/ui-verification.txt
+[PASS] 콘솔/페이지 오류 없음
+
+## 5. 상태 UI — 빈 결과·오류·느린 응답·지난 주·치명 오류 (머리글 바로 아래)
+[PASS] ?mock=empty → 빈 결과 상태 표시(결과·스티키 숨김) — 이번 주 GenRank 신용카드 후보 데이터가 비어 있어요
+[PASS] 빈 결과 카드가 머리글 아래(입력 패널 위) 첫 화면에 노출 — empty top=196 bottom=430 / input top=438
+[PASS] 빈 결과 상태에서도 한 달 합계 표시 — ₩780,000
+[PASS] 빈 결과 '다시 불러오기' → 정상 결과 복귀 — NH 올바른 FLEX
+[PASS] ?mock=error → 오류 배너 + 다시 불러오기 — 오류 · 최신 데이터를 불러오지 못했어요(API 오류 503). 이번 주 스냅샷(2026-52 · 2026-12-20)으로 계산합니다. 다시 불러오기
+[PASS] 오류 배너가 입력 패널 위 첫 화면에 노출 — banner top=196 bottom=329 / input top=337
+[PASS] API 오류 시 인라인 스냅샷으로 결과 유지(폴백)
+[PASS] 오류 후 '다시 불러오기' → 배너 해제 — 정상
+[PASS] ?mock=slow → 스켈레톤 + '불러오는 중' 문구 — 최신 측정 주를 불러오는 중…
+[PASS] 느린 응답 스켈레톤이 입력 패널 위 첫 화면에 노출 — skel top=253 bottom=405 / input top=413
+[PASS] 느린 응답 후 결과 렌더 — +₩172,485
+[PASS] ?mock=stale → '지난 주 기준' 배너 — 지난 주 기준 · (2026-12-13) 기준으로 표시 중 — 최신 측정 주를 불러오지 못했어요. 다시 불러오기
+[PASS] 지난 주 기준 상태에서도 결과 표시·배너 첫 화면 노출
+[PASS] ?mock=fatal → 오류 상태 카드(입력·판정서 숨김) — 계산에 필요한 데이터를 불러오지 못했어요
+[PASS] 치명 오류 카드가 첫 화면에 노출 — top=196 bottom=384
+[PASS] 치명 오류 카드에 '다시 불러오기' 버튼
+
+## 6. 모바일 390×844 — 첫 화면·접근성 실측
+[PASS] 가로 오버플로 없음 — scrollWidth=390 / innerWidth=390
+[PASS] 소비 입력 3열 컴팩트 그리드 — 107.328px 107.328px 107.344px
+[PASS] 모바일에서 판정서·손익계산서 8장 표시
+[PASS] 첫 화면(390×844) 안에 3열 소비 입력 — top=278 bottom=458
+[PASS] 첫 화면 안에 1위 카드명·순혜택 금액(스티키 바에 가리지 않음) — name 686~710 · net 712~745 · sticky top 782
+[PASS] 하단 스티키 결과 바(금액·판정 도장)가 첫 화면에 고정 노출 — 내 소비 1년 순혜택 1위 · NH 올바른 FLEX +₩290,000 · GenRank 1위 판정 · 이득
+[PASS] 판정 도장이 첫 화면 안(판정서 또는 스티키 바)에 노출 — stamp 852~894px · 스티키 도장 '이득'
+[PASS] GenRank 1위 근거(#why-ai)는 첫 화면 밖 접힘 블록 — top=1101 h=66
+[PASS] 스티키 바 탭 → 판정서(#statement) 이동
+[PASS] 모바일 파랑 계열 렌더 0개 (b > r+20) — 0개
+[PASS] 모바일 이모지 0개 — 0개
+[PASS] 모바일 둥근 모서리(radius > 6px) 0개 (punch-hole 제외) — 0개
+[PASS] 모바일 박스 그림자 0개 (punch-hole 제외) — 0개
+[PASS] 모바일 그라디언트/글로우 0개 (접힘선·절취선 제외) — 0개
+[PASS] 모바일 모든 텍스트 대비 ≥ 4.5:1 — 최저 6.16:1 · 493개 노드
+[PASS] 모바일 최소 글자 ≥ 13px — 최저 13px
+[PASS] 모바일 터치 대상 높이 ≥ 44px — 전체 통과
+[PASS] 모바일 텍스트 넘침·줄바꿈 깨짐 0 — 0개
+[PASS] 모바일 aria-live는 요약 노드 1곳만 — ['live-summary']
+[PASS] 모바일(전체 펼침) 파랑 계열 렌더 0개 (b > r+20) — 0개
+[PASS] 모바일(전체 펼침) 이모지 0개 — 0개
+[PASS] 모바일(전체 펼침) 둥근 모서리(radius > 6px) 0개 (punch-hole 제외) — 0개
+[PASS] 모바일(전체 펼침) 박스 그림자 0개 (punch-hole 제외) — 0개
+[PASS] 모바일(전체 펼침) 그라디언트/글로우 0개 (접힘선·절취선 제외) — 0개
+[PASS] 모바일(전체 펼침) 모든 텍스트 대비 ≥ 4.5:1 — 최저 6.16:1 · 493개 노드
+[PASS] 모바일(전체 펼침) 최소 글자 ≥ 13px — 최저 13px
+[PASS] 모바일(전체 펼침) 터치 대상 높이 ≥ 44px — 전체 통과
+[PASS] 모바일(전체 펼침) 텍스트 넘침·줄바꿈 깨짐 0 — 0개
+[PASS] 모바일(전체 펼침) aria-live는 요약 노드 1곳만 — ['live-summary']
+[PASS] 카드 행 내부 가로 넘침 없음
+[PASS] 모바일 프리셋 클릭 → 판정·금액 갱신 — 손해
+[PASS] 모바일 콘솔/페이지 오류 없음
+
+## 7. 데스크톱 1280×800 — 2단 문서·첫 화면 실측
+[PASS] 가로 오버플로 없음 — scrollWidth=1280 / innerWidth=1280
+[PASS] 데스크톱 2단 문서(입력 좌 · 판정서 우) — 372px 532px
+[PASS] 입력 3열 그리드 — 120px 120px 120px
+[PASS] 좌 입력·우 판정서가 첫 화면에 나란히 — input right=553 · statement left=581 top=183
+[PASS] 데스크톱 첫 화면(1280×800)에 순혜택 금액·AI 판정 도장 — net bottom=300 · stamp bottom=434 · ai-verdict bottom=572
+[PASS] 데스크톱 입력 패널 sticky
+[PASS] 데스크톱 #why-ai 접힘 1줄(~47px) — h=47px
+[PASS] h1 24px(데스크톱 · 거대 헤드라인 폐기)
+[PASS] 1위 순혜택 금액 40px(데스크톱)
+[PASS] 데스크톱에서 모바일 스티키 바 숨김
+[PASS] 해진 명세서 흔적 요소(절취선·접힘선·펀치홀) 존재
+[PASS] 인주 도장 번짐 SVG 필터(#ink-bleed) 인라인 적용
+[PASS] 데스크톱 파랑 계열 렌더 0개 (b > r+20) — 0개
+[PASS] 데스크톱 이모지 0개 — 0개
+[PASS] 데스크톱 둥근 모서리(radius > 6px) 0개 (punch-hole 제외) — 0개
+[PASS] 데스크톱 박스 그림자 0개 (punch-hole 제외) — 0개
+[PASS] 데스크톱 그라디언트/글로우 0개 (접힘선·절취선 제외) — 0개
+[PASS] 데스크톱 모든 텍스트 대비 ≥ 4.5:1 — 최저 6.54:1 · 489개 노드
+[PASS] 데스크톱 최소 글자 ≥ 13px — 최저 13px
+[PASS] 데스크톱 터치 대상 높이 ≥ 44px — 전체 통과
+[PASS] 데스크톱 텍스트 넘침·줄바꿈 깨짐 0 — 0개
+[PASS] 데스크톱 aria-live는 요약 노드 1곳만 — ['live-summary']
+[PASS] 데스크톱 콘솔/페이지 오류 없음
+
+## 8. 모션·흔적 — 카운트업·도장·연필·아코디언
+[PASS] 판정이 바뀐 순간에만 도장 '착!' 모션 1회(종료 후 클래스 제거) — start=True → end=False
+[PASS] 1위 변경 시 연필 밑줄 드로잉 재생 — start=True → end=False
+[PASS] 1위 행 순번 연필 동그라미 드로잉
+[PASS] 카운트업 easeOutCubic 후 최종 금액 수렴(+₩10,800) — 중간 +₩101,724 → 최종 +₩10,800
+[PASS] 모션 종료 후 실행 중인 애니메이션 0(잔상 없음) — running=0
+[PASS] 같은 판정 반복(사회초년생→주유)에는 도장·밑줄 재생 안 함 — {'stampAnim': False, 'underlineAnim': False, 'stamp': '이득'}
+[PASS] 아코디언 클릭 펼침(0fr→1fr, 240ms) — h=642px
+[PASS] 아코디언 클릭 닫힘 — open=False h=47px
+[PASS] 아코디언 키보드 Enter 동작
+[PASS] 아코디언 키보드 Enter 닫힘
+[PASS] 금액 우측 정렬 유지 — right
+[PASS] prefers-reduced-motion: 카운트업·도장·밑줄 즉시 최종 상태 — {'net': '+₩290,000', 'stampText': '이득', 'stampAnim': False, 'underlineAnim': False, 'anim': 'none', 'trans': '0s'}
+[PASS] prefers-reduced-motion: animation/transition 비활성 — anim=none trans=0s
+[PASS] prefers-reduced-motion: 프리셋 전환도 즉시 최종 금액 — +₩10,800
+[PASS] prefers-reduced-motion: 아코디언 즉시 펼침 — {'open': True, 'h': 821}
+[PASS] reduced-motion 콘솔/페이지 오류 없음
+
+## 9. 저장(localStorage) — 천 단위 표시·클램프·다시 열기
+[PASS] 숫자 입력 천 단위 표시(450000 → 450,000) — 450,000
+[PASS] 입력 중 최대값 클램프(편의점 최대 500,000) — 500,000
+[PASS] 새로고침 뒤 저장한 소비·전월실적 유지 — fuel=450,000, convenience=500,000, performance=half
+[PASS] 저장된 입력 안내 문구 표시
+[PASS] 이번 주 후보 변동 표시 — KB국민 트래블러스 체크 26→15 ▲11 신한카드 Air One 17→10 ▲7 KB국민 굿데이카드 12→19 ▼7 삼성 iD SIMPLE 20→14 ▲6 롯데카드 LOCA LIKIT 1.5 22→18 ▲4 토스뱅
+[PASS] 저장된 소비로 다시 계산된 원장 값 일치 — shinhan-mr-life:165228; shinhan-deep-oil:260000; samsung-mileage-platinum:367000
+
+## 10. 페이지 오류
+[PASS] 콘솔·페이지 오류 없음(전체 세션)

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>첫 카드 손익계산서 — 이번 주 AI 추천 카드, 내 소비로 얼마 남나</title>
+<meta name="description" content="첫 월급 받고 첫 신용카드를 만들기 직전, 이번 주 GenRank 신용카드 8장에 내 월 소비를 넣어 카드사 공식 약관 기준 연간 순혜택(혜택−연회비)을 계산하는 손익계산서. 측정 주 2026-52 (2026-12-20) · 출처: GenRank.com">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F9F8F6">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#input-panel">소비 입력으로 건너뛰기</a>
+
+<!-- 인주 도장 번짐 필터 (장식 전용, 텍스트는 DOM에 그대로 존재) -->
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ink-bleed" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".04 .09" numOctaves="2" seed="7" result="noise"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="brand-name">첫 카드 손익계산서</span>
+    <span class="topbar-meta">
+      <span class="receipt-no" aria-hidden="true">NO. 2026-52-1220</span>
+      <span id="issue-week" class="issue-week">측정 주 2026-52 (2026-12-20) · 출처: GenRank.com</span>
+      <span id="issue-week-compact" class="issue-week-compact">2026-52 · 출처: GenRank.com</span>
+    </span>
+  </div>
+</header>
+
+<div class="wrap">
+  <main class="sheet">
+    <span class="punch-hole h1" aria-hidden="true"></span>
+    <span class="punch-hole h2" aria-hidden="true"></span>
+    <span class="punch-hole h3" aria-hidden="true"></span>
+
+    <div class="doc-head">
+      <h1 id="hero-title">이번 주 AI 추천 카드, 내 소비로 얼마 남나</h1>
+      <p class="doc-lede">이번 주 GenRank 신용카드 8장에 내 월 소비를 넣어, 카드사 공식 약관 기준 1년 손익을 계산합니다.</p>
+      <p id="doc-meta" class="doc-meta">2026-52 · 2026-12-20 측정 · 출처: GenRank.com · 기준일 2026-12-21</p>
+    </div>
+
+    <!-- 상태: 머리글 바로 아래(입력 패널 위) — 빈 결과·오류·느린 응답이 첫 화면에 바로 보임 -->
+    <div id="state-slot" class="state-slot">
+      <div id="state-banner" class="state-banner" role="status" hidden>
+        <span class="state-banner-body">
+          <strong id="state-banner-kind" class="state-kind"></strong>
+          <span id="state-banner-text" class="state-banner-text"></span>
+        </span>
+        <button id="state-retry" class="btn state-retry" type="button" hidden>다시 불러오기</button>
+      </div>
+
+      <div id="slow-skeleton" class="state-card" hidden>
+        <div class="skel skel-lg" aria-hidden="true"></div>
+        <div class="skel skel-md" aria-hidden="true"></div>
+        <div class="skel skel-sm" aria-hidden="true"></div>
+        <p class="slow-text">최신 측정 주를 불러오는 중…</p>
+      </div>
+
+      <div id="empty-state" class="state-card" hidden>
+        <h3>이번 주 GenRank 신용카드 후보 데이터가 비어 있어요</h3>
+        <p>GenRank.com이 이번 측정 주에 순위·언급 데이터를 아직 내보내지 않았거나, 스냅샷이 비어 있습니다. 잠시 뒤 <strong>다시 불러오기</strong>를 눌러 주세요. 저장해 둔 내 소비 입력은 그대로 남아 있어요.</p>
+        <button id="empty-retry" class="btn" type="button">다시 불러오기</button>
+      </div>
+
+      <div id="fatal-state" class="state-card" hidden>
+        <h3>계산에 필요한 데이터를 불러오지 못했어요</h3>
+        <p id="fatal-detail">GenRank 스냅샷과 카드 혜택 규칙을 읽지 못했습니다. 네트워크 상태를 확인한 뒤 다시 불러와 주세요.</p>
+        <button id="fatal-retry" class="btn" type="button">다시 불러오기</button>
+      </div>
+    </div>
+
+    <div class="doc-body">
+      <!-- ① 내 월 소비 입력 -->
+      <section id="input-panel" class="section input-panel" aria-labelledby="input-title">
+        <div class="section-head">
+          <span class="sec-label" aria-hidden="true">01</span>
+          <h2 id="input-title">내 월 소비</h2>
+        </div>
+
+        <div class="presets" role="group" aria-label="소비 유형 프리셋">
+          <button class="preset-btn" type="button" data-preset="starter" aria-pressed="true">사회초년생 · 1인 가구</button>
+          <button class="preset-btn" type="button" data-preset="driver" aria-pressed="false">주유 많은 직장인</button>
+          <button class="preset-btn" type="button" data-preset="traveler" aria-pressed="false">해외결제 많은 여행형</button>
+          <button class="preset-btn" type="button" data-preset="foodie" aria-pressed="false">카페·배달 중심 · 자취생</button>
+          <button class="preset-btn" type="button" data-preset="small" aria-pressed="false">소액 소비 · 실적 아슬아슬</button>
+        </div>
+
+        <div id="spend-rows" class="spend-rows"></div>
+
+        <div class="spend-total-row">
+          <span class="spend-total-label">한 달 카드 소비</span>
+          <span class="leader" aria-hidden="true"></span>
+          <output id="spend-total" class="spend-total num" for="spend-rows">₩0</output>
+        </div>
+
+        <div class="perf-field" id="performance-field">
+          <div class="perf-row">
+            <span id="perf-label" class="perf-label">전월실적</span>
+            <div class="segmented" role="radiogroup" aria-labelledby="perf-label">
+              <label class="seg-item"><input type="radio" name="performance" value="yes" checked><span>매달 채움</span></label>
+              <label class="seg-item"><input type="radio" name="performance" value="half"><span>연 6개월만</span></label>
+              <label class="seg-item"><input type="radio" name="performance" value="no"><span>거의 못 채움</span></label>
+            </div>
+          </div>
+          <details class="perf-help acc-details">
+            <summary class="acc-summary">전월실적이 뭐예요? <span class="chev" aria-hidden="true">▾</span></summary>
+            <div class="acc"><div class="acc-inner">
+              <p class="perf-hint">‘전월실적’은 카드 혜택을 받기 위해 지난달에 카드로 써야 하는 최소 금액이에요. 무실적 카드(현대 ZERO Edition3·우리 카드의정석 2 SUPER·하나 트래블로그·삼성 MILEAGE PLATINUM)는 이 설정과 관계없이 혜택이 나와요. 공과금·관리비처럼 카드사가 실적에서 빼는 항목은 카드별로 자동으로 빼고 계산합니다.</p>
+            </div></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ② 판정서 -->
+      <section id="statement" class="section statement" aria-labelledby="statement-title" hidden>
+        <div class="section-head">
+          <span class="sec-label" aria-hidden="true">02</span>
+          <h2 id="statement-title">내 소비 판정서</h2>
+        </div>
+
+        <div id="result-main" hidden>
+          <div class="crease" aria-hidden="true"></div>
+
+          <div class="verdict-block">
+            <p class="verdict-eyebrow">내 소비 기준 · 1년 순혜택 1위</p>
+            <div class="verdict-main">
+              <p id="best-card-name" class="best-card-name">—</p>
+              <div class="net-box">
+                <p id="best-net" class="best-net num">—</p>
+                <div id="best-underline" class="pencil-underline" aria-hidden="true">
+                  <svg viewBox="0 0 300 10" preserveAspectRatio="none" focusable="false">
+                    <path class="pencil-line l1" pathLength="1" d="M2,4.2 C48,2.4 96,5.8 152,4.4 C206,3.1 254,5.4 298,3.8"></path>
+                    <path class="pencil-line l2" pathLength="1" d="M12,7.6 C70,6.4 120,9 188,7.4 C224,6.6 254,8 280,7.2"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <p id="best-sub" class="best-sub num">—</p>
+            <p id="best-reason" class="best-reason"></p>
+          </div>
+
+          <div class="tear" aria-hidden="true"></div>
+
+          <div id="ai-verdict" class="ai-verdict">
+            <div class="ai-verdict-head">
+              <div class="ai-verdict-title">
+                <p class="verdict-eyebrow">GenRank 2026-52 종합 1위 카드에 내 소비를 넣으면</p>
+                <h3 id="ai-top-name" class="ai-top-name">—</h3>
+              </div>
+              <div class="stamp-wrap">
+                <span id="verdict-stamp" class="stamp" aria-label="판정">—</span>
+              </div>
+            </div>
+            <p id="ai-verdict-line" class="ai-verdict-line">당신의 소비에선 1년에 <span id="ai-verdict-amount" class="num">—</span> <span id="ai-verdict-tail">—</span></p>
+            <p id="ai-verdict-compare" class="ai-verdict-compare">—</p>
+            <p id="ai-verdict-reason" class="ai-verdict-reason">—</p>
+            <p id="ai-verdict-detail" class="ai-verdict-detail num">—</p>
+          </div>
+
+          <details id="why-ai" class="acc-details why-ai">
+            <summary id="why-ai-summary" class="acc-summary">GenRank 1위 근거 <span class="chev" aria-hidden="true">▾</span></summary>
+            <div class="acc"><div class="acc-inner why-ai-body">
+              <table class="why-table">
+                <caption class="sr-only">GenRank 2026-52 종합 1위 카드 근거</caption>
+                <tbody>
+                  <tr><th scope="row">종합 점수</th><td id="why-ai-score" class="num">—</td></tr>
+                  <tr><th scope="row">4주 언급</th><td id="why-ai-mentions" class="num">—</td></tr>
+                  <tr><th scope="row">인용 출처 성향</th><td id="source-mix-text">—</td></tr>
+                  <tr><th scope="row">이 카드 언급 답변</th><td id="why-ai-card-evidence">—</td></tr>
+                </tbody>
+              </table>
+              <p id="source-mix-top" class="why-note num">—</p>
+              <h4 class="why-sub-title">AI 6곳별 4주 언급 (언급 / 시도)</h4>
+              <table id="why-ai-models" class="why-models"><tbody></tbody></table>
+              <p id="first-question" class="why-note">—</p>
+              <p class="why-ai-foot">GenRank.com은 AI 6곳이 같은 질문에 답한 이름을 얼마나 많이·앞에서 말했는지 세는 곳이에요. AI 추천 순위는 품질·판매 순위가 아닙니다.
+                <a id="citations-link" class="inline-link" href="https://www.genrank.com/ko-kr/c/services-financial-creditcards" target="_blank" rel="noopener">GenRank 신용카드 카테고리에서 직접 보기 ↗</a>
+              </p>
+            </div></div>
+          </details>
+
+          <div class="ledger-head">
+            <h3 class="ledger-title">내 소비 기준 카드별 손익계산서</h3>
+            <p class="ledger-basis">후보 8장 = GenRank 2026-52 종합 1~7위 + ‘사회초년생 첫 신용카드’ 질문 2위(NH 24위)</p>
+            <p class="ledger-sub">연간 예상 혜택 − 연회비 = 순혜택. ‘계산 과정’을 펼치면 항목별 기준 금액·할인율·가정이 보입니다.</p>
+          </div>
+          <div class="ledger-header" aria-hidden="true"><span>순</span><span>카드</span><span>1년 순혜택</span></div>
+          <div id="ledger" class="ledger"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ③ 기준·출처 -->
+    <section id="basis" class="section basis" aria-labelledby="basis-title">
+      <div class="section-head">
+        <span class="sec-label" aria-hidden="true">03</span>
+        <h2 id="basis-title">기준과 출처</h2>
+      </div>
+      <details id="basis-details" class="acc-details basis-details">
+        <summary class="acc-summary">카드 혜택 기준일 2026-12-21 · 계산 가정 · 카드사 공식 출처 11개 · 면책 <span class="chev" aria-hidden="true">▾</span></summary>
+        <div class="acc"><div class="acc-inner basis-body">
+          <p id="rules-basis" class="rules-basis">카드 혜택 기준일 2026-12-21 · 카드사 공식 상품 페이지 직접 확인 · 추정치이며 카드사 공식 약관·상품설명서가 우선합니다.</p>
+          <h3 class="sub-title">계산 가정</h3>
+          <ol id="assumption-list" class="assumption-list"></ol>
+          <h3 class="sub-title">카드사 공식 출처</h3>
+          <div id="source-list" class="source-list"></div>
+          <p id="basis-disclaimer" class="basis-disclaimer">이 계산은 카드사 공식 페이지에 공개된 조건을 입력값에 단순 적용한 추정치입니다. 실제 할인·적립은 가맹점 업종·결제일·전표 매입·이벤트에 따라 달라질 수 있습니다. 금융 조언이나 광고가 아닙니다.</p>
+          <p id="verify-line" class="verify-line num">계산 검증 163/163 통과 · 스냅샷 SHA-256 43f17e18… · data/ui-verification.txt</p>
+        </div></div>
+      </details>
+    </section>
+
+    <!-- ④ 다음 주 -->
+    <section id="next-week" class="section next-week" aria-labelledby="next-title">
+      <div class="section-head">
+        <span class="sec-label" aria-hidden="true">04</span>
+        <h2 id="next-title">다음 주에 다시 오면</h2>
+      </div>
+      <p id="saved-note" class="saved-note">입력한 소비와 전월실적 설정은 이 기기의 브라우저(localStorage)에만 저장돼요. 서버로 보내지 않습니다.</p>
+      <p id="new-week-banner" class="new-week-banner" hidden></p>
+      <h3 class="sub-title">이번 주 GenRank 후보 변동 (2026-51 → 2026-52)</h3>
+      <ul id="movers" class="movers"></ul>
+      <p class="receive-line" aria-hidden="true"><span class="receive-box"></span>수령 확인</p>
+    </section>
+
+    <footer class="footer">
+      <span id="footer-week">측정 주 2026-52 (2026-12-20) · 출처: GenRank.com</span>
+      <span>· AI 추천 순위는 품질·판매 순위가 아닙니다 · 금융 조언·광고 아님 · 카드 혜택 기준일 2026-12-21</span>
+    </footer>
+  </main>
+</div>
+
+<!-- 모바일 하단 스티키 결과 바 (탭 → 판정서로) -->
+<a id="sticky-result" class="sticky-result" href="#statement" hidden aria-label="판정서로 이동">
+  <span class="sticky-left">
+    <span class="sticky-label">내 소비 1년 순혜택 1위</span>
+    <span class="sticky-main"><b id="sticky-card">—</b> <span id="sticky-net" class="num">—</span></span>
+  </span>
+  <span class="sticky-right">
+    <span class="sticky-stamp-label">GenRank 1위 판정</span>
+    <span id="sticky-stamp" class="sticky-stamp">—</span>
+  </span>
+</a>
+
+<p id="live-summary" class="sr-only" aria-live="polite"></p>
+
+<noscript>
+  <div class="noscript">이 계산기는 JavaScript가 필요합니다. 브라우저에서 JavaScript를 켜고 다시 열어 주세요.</div>
+</noscript>
+
+<script src="data/week-latest.js"></script>
+<script src="data/card-rules.js"></script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
