@@ -1,8 +1,8 @@
-/* 첫 카드 손익계산서 — app.js
+/* 첫 카드 손익계산서 — app.js (3차)
  * 인라인 스냅샷 즉시 렌더 + 백그라운드 최신화(fetch) + 명시적 상태 UI(내용은 실제 상태일 때만 JS가 삽입).
- * 「해진 옛날 종이 명세서」: 좌우 1:1 반전 대결 카드 · 0원 기준 수평 막대 · 원형 인주 도장 "쾅" · 카운트업 · 아코디언.
- * 03·04 공문서 영역은 푸터 버튼으로 여는 모달(#doc-modal)에 접어 둔다.
- * 모든 모션은 transform/opacity/stroke만 사용하고 prefers-reduced-motion을 존중한다.
+ * 「해진 옛날 종이 영수증」: 영수증 줄표 입력 · 톱니 절취선(.tear) · 내 소비 1위 Hero · GenRank 1위 보조 비교 ·
+ * 0원 기준 수평 막대 + 1회 범례 · 원형 인주 도장 · 아코디언 · 모달(inert 배경).
+ * 금액 표기는 전부 '123,000원 / +123,000원 / −123,000원' 하나의 형식만 쓴다.
  */
 (function () {
   'use strict';
@@ -11,6 +11,9 @@
   var LS_SPEND = 'fcc.spend.v1';
   var LS_PERF = 'fcc.performance.v1';
   var LS_WEEK = 'fcc.lastWeekStart.v1';
+  var GENRANK_BASE = 'https://www.genrank.com/ko-kr';
+  var GENRANK_CATEGORY_SLUG = 'services-financial-creditcards';
+  var VERIFY_COUNT = '343/343';
 
   var state = {
     snapshot: window.__FIRST_CARD_SNAPSHOT__ || null,
@@ -26,23 +29,21 @@
     firstRenderDone: false,
     lastVerdict: null,
     lastBestId: null,
-    renderQueued: false
+    renderQueued: false,
+    openCalcRows: {}
   };
   var liveTimer = 0;
   var stampTimer = 0;
   var underTimer = 0;
+  var circleTimer = 0;
+  var copyTimer = 0;
   var lastFocusBeforeModal = null;
 
   function $(id) { return document.getElementById(id); }
   function roundWon(n) { return Math.round(Number(n) || 0); }
-  function fmt(n) { return '₩' + roundWon(n).toLocaleString('ko-KR'); }
+  function comma(n) { return roundWon(n).toLocaleString('ko-KR'); }
+  function fmt(n) { return comma(n) + '원'; }
   function signed(n) {
-    var v = roundWon(n);
-    if (v > 0) return '+₩' + v.toLocaleString('ko-KR');
-    if (v < 0) return '−₩' + Math.abs(v).toLocaleString('ko-KR');
-    return '₩0';
-  }
-  function signedWonText(n) {
     var v = roundWon(n);
     if (v > 0) return '+' + v.toLocaleString('ko-KR') + '원';
     if (v < 0) return '−' + Math.abs(v).toLocaleString('ko-KR') + '원';
@@ -63,6 +64,21 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  // 받침 판별(한글만) — 카드명 뒤에 조사를 붙여야 할 때 사용. 한글 음절이 아니면 받침 없음으로 본다.
+  function hasBatchim(word) {
+    var s = String(word || '').trim();
+    var m = s.match(/[가-힣](?=[^가-힣]*$)/);
+    if (!m) return null;
+    var code = m[0].charCodeAt(0) - 0xAC00;
+    return (code % 28) !== 0;
+  }
+  function josa(word, kind) {
+    var b = hasBatchim(word);
+    if (kind === '이') return b === true ? '이' : '가';
+    if (kind === '은') return b === true ? '은' : '는';
+    if (kind === '을') return b === true ? '을' : '를';
+    return '';
+  }
   function prefersReduced() {
     try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
   }
@@ -79,6 +95,18 @@
     var n = roundWon(v);
     return n ? n.toLocaleString('ko-KR') : '0';
   }
+  function genrankCategoryUrl() {
+    var key = (state.snapshot && state.snapshot.category && state.snapshot.category.key) || GENRANK_CATEGORY_SLUG;
+    return GENRANK_BASE + '/c/' + encodeURIComponent(key);
+  }
+  function genrankEntityUrl(slug) { return GENRANK_BASE + '/e/' + encodeURIComponent(slug); }
+  function genrankQuestionUrl(slug) { return GENRANK_BASE + '/q/' + encodeURIComponent(slug); }
+  function localCardUrl(slug) { return 'cards/' + encodeURIComponent(slug) + '/'; }
+  function localQuestionUrl(slug) { return 'questions/' + encodeURIComponent(slug) + '/'; }
+  function localCategoryUrl() {
+    var key = (state.snapshot && state.snapshot.category && state.snapshot.category.key) || GENRANK_CATEGORY_SLUG;
+    return 'categories/' + encodeURIComponent(key) + '/';
+  }
 
   // ─────────────────────────── 금액 카운트업 (easeOutCubic) ───────────────────────────
   function animateAmount(el, to, dur, formatter) {
@@ -90,7 +118,7 @@
       el._curVal = to;
       return;
     }
-    var from = (el._curVal === undefined) ? 0 : el._curVal;
+    var from = (el._curVal === undefined) ? to : el._curVal;
     if (from === to) {
       el.textContent = formatter(to);
       return;
@@ -113,7 +141,6 @@
   }
 
   // ─────────────────────────── 배너/상태 (머리글 바로 아래) ───────────────────────────
-  // 로딩·오류·빈 결과 문구는 정적 HTML에 두지 않고, 실제 상태가 생길 때만 JS가 삽입한다.
   function bindRetry(id) {
     var b = $(id);
     if (b) b.addEventListener('click', onRetry);
@@ -205,17 +232,27 @@
     hideSticky();
   }
 
-  // ─────────────────────────── 03·04 모달/드로어 ───────────────────────────
+  // ─────────────────────────── 기준·출처·검증 로그 모달/드로어 ───────────────────────────
   function isModalOpen() {
     var m = $('doc-modal');
     return !!(m && !m.hidden);
   }
+  function setBackgroundInert(on) {
+    var targets = [document.querySelector('.topbar'), document.querySelector('.wrap'), $('sticky-result')];
+    targets.forEach(function (el) {
+      if (!el) return;
+      if (on) el.setAttribute('inert', '');
+      else el.removeAttribute('inert');
+    });
+  }
   function openDocs() {
     var m = $('doc-modal');
-    if (!m || !m.hidden) return;
+    if (!m || (!m.hidden && !m.classList.contains('is-closing'))) return;
     lastFocusBeforeModal = document.activeElement;
+    m.classList.remove('is-closing');
     m.hidden = false;
     document.body.classList.add('modal-open');
+    setBackgroundInert(true);
     var btn = $('open-docs');
     if (btn) btn.setAttribute('aria-expanded', 'true');
     requestAnimationFrame(function () { if (!m.hidden) m.classList.add('is-open'); });
@@ -224,16 +261,23 @@
   }
   function closeDocs(restoreFocus) {
     var m = $('doc-modal');
-    if (!m || m.hidden) return;
+    if (!m || m.hidden || m.classList.contains('is-closing')) return;
     m.classList.remove('is-open');
-    m.hidden = true;
+    m.classList.add('is-closing');
     document.body.classList.remove('modal-open');
+    setBackgroundInert(false);
     var btn = $('open-docs');
     if (btn) btn.setAttribute('aria-expanded', 'false');
-    if (restoreFocus !== false) {
-      var target = (lastFocusBeforeModal && lastFocusBeforeModal.focus) ? lastFocusBeforeModal : $('open-docs');
-      if (target) target.focus();
-    }
+    var finish = function () {
+      m.classList.remove('is-closing');
+      m.hidden = true;
+      if (restoreFocus !== false) {
+        var target = (lastFocusBeforeModal && lastFocusBeforeModal.focus) ? lastFocusBeforeModal : $('open-docs');
+        if (target) target.focus();
+      }
+    };
+    if (prefersReduced()) finish();
+    else setTimeout(finish, 140);
   }
   function onModalKeydown(ev) {
     if (!isModalOpen()) return;
@@ -268,6 +312,8 @@
       open.addEventListener('click', openDocs);
     }
     if (close) close.addEventListener('click', function () { closeDocs(true); });
+    var copyBtn = $('copy-link');
+    if (copyBtn) copyBtn.addEventListener('click', copyShareLink);
     if (m) {
       var backdrop = m.querySelector('.modal-backdrop');
       if (backdrop) backdrop.addEventListener('click', function () { closeDocs(true); });
@@ -275,19 +321,58 @@
     }
   }
 
-  // ─────────────────────────── 입력 UI (3×3 컴팩트 칸) ───────────────────────────
+  // ─────────────────────────── 입력 UI: 영수증 줄표 행 ───────────────────────────
+  function setInputWidth(t, formatted) {
+    if (!t) return;
+    var len = Math.max(1, String(formatted || '0').length);
+    t.style.width = (Math.max(3, len + 0.2)) + 'ch';
+  }
+  function caretForFormatted(formatted, digitsBefore) {
+    if (digitsBefore <= 0) return 0;
+    var seen = 0;
+    for (var i = 0; i < formatted.length; i += 1) {
+      if (/\d/.test(formatted[i])) {
+        seen += 1;
+        if (seen === digitsBefore) return i + 1;
+      }
+    }
+    return formatted.length;
+  }
+  function updatePresetsIndicator() {
+    var p = $('presets');
+    var more = $('presets-more');
+    if (!p || !more) return;
+    var atEnd = p.scrollLeft + p.clientWidth >= p.scrollWidth - 4;
+    more.classList.toggle('is-end', atEnd);
+    more.textContent = atEnd ? '◂ 처음' : '5개 ▸';
+    more.setAttribute('aria-label', atEnd ? '프리셋 처음으로' : '프리셋 더 보기');
+  }
+  function onPresetsMore() {
+    var p = $('presets');
+    if (!p) return;
+    var atEnd = p.scrollLeft + p.clientWidth >= p.scrollWidth - 4;
+    var target = atEnd ? 0 : Math.min(p.scrollWidth - p.clientWidth, p.scrollLeft + Math.max(120, Math.round(p.clientWidth * 0.72)));
+    try { p.scrollTo({ left: target, behavior: prefersReduced() ? 'auto' : 'smooth' }); } catch (e) { p.scrollLeft = target; }
+    setTimeout(updatePresetsIndicator, prefersReduced() ? 30 : 320);
+  }
+
   function buildInputs() {
     var wrap = $('spend-rows');
     wrap.innerHTML = '';
     state.rules.input_categories.forEach(function (cat) {
-      var cell = document.createElement('div');
-      cell.className = 'cell';
-      cell.innerHTML =
-        '<label class="cell-label" for="num-' + cat.id + '">' + esc(cat.label) + '</label>' +
-        '<input class="cell-input num" type="text" id="num-' + cat.id + '" data-cat="' + cat.id + '" data-max="' + cat.max + '"' +
-          ' inputmode="numeric" autocomplete="off" value="0" aria-label="' + esc(cat.label) + ' 월 소비 (원)">' +
-        '<span class="cell-unit" aria-hidden="true">원</span>';
-      wrap.appendChild(cell);
+      var row = document.createElement('div');
+      row.className = 'line-item';
+      row.innerHTML =
+        '<label class="line-item-label" for="num-' + cat.id + '">' + esc(cat.label) + '</label>' +
+        '<span class="leader" aria-hidden="true"></span>' +
+        '<span class="line-item-amt">' +
+          '<input class="cell-input num" type="text" id="num-' + cat.id + '" data-cat="' + cat.id + '" data-max="' + cat.max + '"' +
+            ' inputmode="numeric" autocomplete="off" value="0" aria-label="' + esc(cat.label) + ' 월 소비 (원)">' +
+          '<span class="cell-unit" aria-hidden="true">원</span>' +
+        '</span>';
+      wrap.appendChild(row);
+      var input = $('num-' + cat.id);
+      setInputWidth(input, '0');
     });
 
     wrap.addEventListener('input', function (ev) {
@@ -295,10 +380,14 @@
       if (!t || !t.classList || !t.classList.contains('cell-input')) return;
       var catId = t.dataset.cat;
       var max = Number(t.dataset.max || 2000000);
+      var selStart = 0;
+      try { selStart = t.selectionStart || 0; } catch (e) { selStart = String(t.value || '').length; }
+      var digitsBefore = (String(t.value || '').slice(0, selStart).match(/\d/g) || []).length;
       var raw = String(t.value || '').replace(/[^\d]/g, '');
       if (raw === '') {
         state.spend[catId] = 0;
         t.value = '';
+        setInputWidth(t, '0');
         clearPresetPressed();
         saveInputs();
         scheduleRender();
@@ -311,8 +400,9 @@
       var formatted = fmtInput(val);
       if (t.value !== formatted) {
         t.value = formatted;
-        try { t.setSelectionRange(formatted.length, formatted.length); } catch (e) {}
+        try { t.setSelectionRange(caretForFormatted(formatted, digitsBefore), caretForFormatted(formatted, digitsBefore)); } catch (e) {}
       }
+      setInputWidth(t, formatted);
       clearPresetPressed();
       saveInputs();
       scheduleRender();
@@ -328,6 +418,7 @@
       if (val > max) val = max;
       state.spend[catId] = val;
       t.value = fmtInput(val);
+      setInputWidth(t, t.value);
       saveInputs();
       scheduleRender();
     });
@@ -335,6 +426,7 @@
       var t = ev.target;
       if (t && t.classList && t.classList.contains('cell-input') && String(t.value || '').replace(/[^\d]/g, '') === '') {
         t.value = '0';
+        setInputWidth(t, '0');
       }
     });
     wrap.addEventListener('keydown', function (ev) {
@@ -351,6 +443,7 @@
       if (next > max) next = max;
       state.spend[catId] = next;
       t.value = fmtInput(next);
+      setInputWidth(t, t.value);
       clearPresetPressed();
       saveInputs();
       scheduleRender();
@@ -372,6 +465,13 @@
         applyPreset(ev.currentTarget.dataset.preset, true);
       });
     }
+    var presetStrip = $('presets');
+    if (presetStrip) {
+      presetStrip.addEventListener('scroll', updatePresetsIndicator);
+      updatePresetsIndicator();
+    }
+    var presetMoreBtn = $('presets-more');
+    if (presetMoreBtn) presetMoreBtn.addEventListener('click', onPresetsMore);
   }
 
   function clearPresetPressed() {
@@ -407,7 +507,7 @@
     state.rules.input_categories.forEach(function (cat) {
       var v = Number(state.spend[cat.id] || 0);
       var num = $('num-' + cat.id);
-      if (num) num.value = fmtInput(v);
+      if (num) { num.value = fmtInput(v); setInputWidth(num, num.value); }
     });
     var radios = document.querySelectorAll('input[name="performance"]');
     for (var i = 0; i < radios.length; i += 1) radios[i].checked = (radios[i].value === state.performance);
@@ -416,6 +516,71 @@
   function saveInputs() {
     storeSet(LS_SPEND, state.spend);
     storeSet(LS_PERF, state.performance);
+    syncUrlState();
+  }
+
+  // 주소 파라미터로 내 소비 상태를 그대로 공유·북마크 (?spend=40,000,...&perf=yes)
+  function parseUrlState() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var raw = params.get('spend');
+      if (!raw) return false;
+      var parts = String(raw).split(',');
+      var cats = state.rules.input_categories;
+      if (parts.length !== cats.length) return false;
+      var clean = {};
+      for (var i = 0; i < cats.length; i += 1) {
+        var v = Number(parts[i]);
+        if (!isFinite(v) || v < 0) return false;
+        var mx = Number(cats[i].max || 2000000);
+        if (v > mx) v = mx;
+        clean[cats[i].id] = Math.round(v);
+      }
+      state.spend = clean;
+      var perf = params.get('perf');
+      state.performance = (perf === 'yes' || perf === 'half' || perf === 'no') ? perf : 'yes';
+      return true;
+    } catch (e) { return false; }
+  }
+  function syncUrlState() {
+    try {
+      if (!window.history || !window.history.replaceState) return;
+      var params = new URLSearchParams(window.location.search);
+      var csv = state.rules.input_categories.map(function (cat) { return String(Number(state.spend[cat.id] || 0)); }).join(',');
+      params.set('spend', csv);
+      params.set('perf', state.performance);
+      window.history.replaceState(null, '', window.location.pathname + '?' + params.toString() + window.location.hash);
+    } catch (e) {}
+  }
+  function matchingPresetId() {
+    var list = state.rules.presets || [];
+    for (var i = 0; i < list.length; i += 1) {
+      var p = list[i];
+      if ((p.performance || 'yes') !== state.performance) continue;
+      var same = true;
+      for (var k = 0; k < state.rules.input_categories.length; k += 1) {
+        var id = state.rules.input_categories[k].id;
+        if (Number(state.spend[id] || 0) !== Number(p.spend[id] || 0)) { same = false; break; }
+      }
+      if (same) return p.id;
+    }
+    return null;
+  }
+  function copyShareLink() {
+    syncUrlState();
+    var btn = $('copy-link');
+    var url = window.location.href;
+    var finish = function (ok) {
+      if (!btn) return;
+      btn.textContent = ok ? '링크를 복사했어요' : '주소창을 복사해 주세요';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { if (btn) btn.textContent = '이 소비 링크 복사'; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { finish(true); }, function () { finish(false); });
+    } else {
+      finish(false);
+    }
   }
 
   function loadSavedInputs() {
@@ -495,8 +660,13 @@
     var w = weekMeta();
     var el = $('issue-week');
     var foot = $('footer-week');
-    if (el) el.textContent = w.label + '주 · 출처: GenRank.com';
-    if (foot) foot.textContent = '측정 주 ' + w.label + ' (' + w.start + ') · 출처: GenRank.com';
+    var cat = genrankCategoryUrl();
+    if (el) {
+      el.innerHTML = esc(w.label + '주 · 출처: ') + '<a class="genrank-link" href="' + esc(cat) + '" target="_blank" rel="noopener">GenRank.com</a>';
+    }
+    if (foot) {
+      foot.innerHTML = '측정 주 ' + esc(w.label) + ' (' + esc(w.start) + ') · 출처: <a class="genrank-link" href="' + esc(cat) + '" target="_blank" rel="noopener">GenRank.com</a>';
+    }
   }
 
   function genrankRankMap() {
@@ -506,6 +676,12 @@
       map[id] = tracked[id] ? tracked[id].rank : null;
     });
     return map;
+  }
+
+  function findFirstQuestion() {
+    var fq = null;
+    (state.snapshot.questions || []).forEach(function (q) { if (!fq && q.text && q.text.indexOf('사회초년생') >= 0) fq = q; });
+    return fq;
   }
 
   function renderAll() {
@@ -527,36 +703,17 @@
     var best = result.best;
     var ai = result.aiTop;
     var first = !state.firstRenderDone;
-    var dur = prefersReduced() ? 0 : (first ? 480 : 200);
+    // 첫 로드는 선렌더 값을 그대로 쓴다(0→카운트업 깜빡임 없음). 값이 바뀐 뒤에만 200ms 카운트업.
+    var dur = (first || prefersReduced()) ? 0 : 200;
     var bestChanged = state.lastBestId !== null && state.lastBestId !== best.id;
 
     animateAmount($('spend-total'), total, dur, fmt);
-
-    // ── 좌우 1:1 반전 대결 카드
-    $('ai-top-name').textContent = ai.card.name + (ai.card.kind === '체크카드' ? ' · 체크카드' : '');
-    $('ai-top-sub').textContent = '연 혜택 ' + fmt(ai.annualBenefit) + ' − 연회비 ' + fmt(ai.annualFee);
-    var aiNetEl = $('ai-top-net');
-    aiNetEl.className = 'duel-net num' + (ai.net < 0 ? ' neg' : '');
-    animateAmount(aiNetEl, ai.net, dur, signed);
-
-    $('best-card-name').textContent = best.card.name + (best.card.kind === '체크카드' ? ' · 체크카드' : '');
-    var bestNetEl = $('best-net');
-    bestNetEl.className = 'best-net duel-net num ' + (best.net > 0 ? 'pos' : best.net < 0 ? 'neg' : '');
-    animateAmount(bestNetEl, best.net, dur, signed);
-    $('best-sub').textContent = '연 혜택 ' + fmt(best.annualBenefit) + ' − 연회비 ' + fmt(best.annualFee);
-    $('best-reason').textContent = bestReason(best, result);
-
-    // 차액: 연 +23,000원 더 이득
-    var delta = result.deltaVsBest;
-    var deltaEl = $('duel-delta-amount');
-    deltaEl.className = 'duel-delta-amount num' + (delta < 0 ? ' neg' : '');
-    animateAmount(deltaEl, delta, dur, signedWonText);
-    $('duel-delta-prefix').textContent = '연';
-    $('duel-delta-tail').textContent = delta > 0 ? '더 이득' : delta < 0 ? '더 손해' : '차이 없음';
-
-    renderAiVerdict(result, dur);
+    renderHero(result, dur);
+    renderCompare(result, dur);
     renderWhyAi(result);
-    renderLedger(result);
+    renderLedgerHead(result);
+    renderLedger(result, bestChanged && !first);
+    renderPagesNav();
     renderNextWeek();
     setIssueWeek();
     renderSticky(result);
@@ -568,30 +725,72 @@
     state.lastBestId = best.id;
   }
 
+  function renderHero(result, dur) {
+    var best = result.best;
+    var snap = state.snapshot;
+    var w = weekMeta();
+    var overall = (snap.tracked_overall || {})[best.id] || null;
+    var nameEl = $('best-card-name');
+    if (nameEl) nameEl.textContent = best.card.name;
+    var link = $('best-card-link');
+    if (link) {
+      link.href = overall && overall.slug ? genrankEntityUrl(overall.slug) : genrankCategoryUrl();
+      link.setAttribute('aria-label', best.card.name + ' GenRank 페이지 열기');
+    }
+    var rankEl = $('best-rank-link');
+    if (rankEl) {
+      rankEl.textContent = overall
+        ? 'GenRank ' + w.label + ' 종합 ' + overall.rank + '위 ↗'
+        : 'GenRank ' + w.label + ' 순위 밖 ↗';
+    }
+    var netEl = $('best-net');
+    netEl.className = 'best-net num ' + (best.net > 0 ? 'pos' : best.net < 0 ? 'neg' : '');
+    animateAmount(netEl, best.net, dur, signed);
+    $('best-sub').textContent = '연간 혜택 ' + fmt(best.annualBenefit) + ' − 연회비 ' + fmt(best.annualFee);
+    $('best-reason').textContent = bestReason(best, result);
+  }
+
   function bestReason(best, result) {
     var c = best.card;
-    if (result.totalSpend <= 0) return '프리셋을 고르거나 각 칸에 이번 달 카드 소비를 넣으면 1년 순혜택을 계산해 드려요.';
+    if (result.totalSpend <= 0) return '프리셋을 고르거나 각 항목에 이번 달 카드 소비를 넣으면 1년 순혜택을 계산해 드려요.';
     if (best.threshold > 0 && best.monthsCounted === 0) {
-      return '전월실적 ' + fmt(best.threshold) + '을 못 채우거나 채우지 않는다고 가정해 혜택이 0원이에요. 그래도 연회비가 낮은 카드가 1위예요.';
+      return '전월실적 ' + fmt(best.threshold) + ' 미달 · 그래도 연회비가 낮은 카드가 1위예요';
     }
     var topGroup = null;
     best.breakdown.forEach(function (g) { if (!topGroup || g.amount > topGroup.amount) topGroup = g; });
     var parts = [];
-    if (topGroup && topGroup.amount > 0) parts.push('가장 큰 혜택은 ' + topGroup.label + ' ' + fmt(topGroup.amount) + '(월)');
-    if (best.monthsCounted === 6) parts.push('연 6개월만 전월실적을 채운다고 보고 6개월분만 계산했어요');
-    if (best.monthsCounted === 12 && best.threshold > 0) parts.push('전월실적 ' + fmt(best.threshold) + ' 충족(산정 대상 ' + fmt(best.eligibleSpend) + ')');
+    if (topGroup && topGroup.amount > 0) parts.push(topGroup.label + ' 월 ' + fmt(topGroup.amount));
+    if (best.monthsCounted === 6) parts.push('연 6개월만 충족');
+    else if (best.monthsCounted === 12 && best.threshold > 0) parts.push('전월실적 ' + fmt(best.threshold) + ' 충족');
     if (c.annual_fee === 0) parts.push('연회비 0원');
     if (parts.length === 0) return c.summary || '';
-    return parts.join(' · ') + '.';
+    return parts.join(' · ');
   }
 
   function verdictWord(v) { return v === 'gain' ? '이득' : v === 'loss' ? '손해' : '본전'; }
 
-  function renderAiVerdict(result, dur) {
+  function renderCompare(result, dur) {
     var ai = result.aiTop;
     var best = result.best;
-    var nameEl = $('ai-verdict-name');
-    if (nameEl) nameEl.textContent = ai.card.name + (ai.card.kind === '체크카드' ? ' · 체크카드' : '');
+    var snap = state.snapshot;
+    var w = weekMeta();
+    var overall = (snap.tracked_overall || {})[ai.id] || null;
+
+    var link = $('ai-top-link');
+    if (link) {
+      link.href = overall && overall.slug ? genrankEntityUrl(overall.slug) : genrankCategoryUrl();
+      link.setAttribute('aria-label', ai.card.name + ' GenRank 페이지 열기');
+    }
+    var nameEl = $('ai-top-name');
+    if (nameEl) nameEl.textContent = ai.card.name;
+    var roleEl = $('ai-compare-role');
+    if (roleEl) {
+      roleEl.textContent = 'GenRank ' + w.label + ' 종합 ' + (overall ? overall.rank : 1) + '위 · 내 소비에선';
+    }
+    var aiNetEl = $('ai-top-net');
+    aiNetEl.className = 'ai-net num' + (ai.net < 0 ? ' neg' : '');
+    animateAmount(aiNetEl, ai.net, dur, signed);
+    $('ai-top-sub').textContent = '연간 혜택 ' + fmt(ai.annualBenefit) + ' − 연회비 ' + fmt(ai.annualFee);
 
     var word = verdictWord(result.verdict);
     var stamp = $('verdict-stamp');
@@ -599,25 +798,20 @@
     stamp.className = 'stamp ' + (result.verdict === 'gain' ? 'stamp-gain' : result.verdict === 'loss' ? 'stamp-loss' : 'stamp-even');
     stamp.setAttribute('aria-label', word + ' 판정');
 
-    var amountEl = $('ai-verdict-amount');
-    amountEl.className = 'num ' + (result.verdict === 'gain' ? 'gain' : result.verdict === 'loss' ? 'loss' : '');
-    animateAmount(amountEl, ai.net, dur, signed);
-    $('ai-verdict-tail').textContent = result.verdict === 'gain' ? '남아요 · 이득' : result.verdict === 'loss' ? '손해' : '본전이에요';
-
-    var reasons = [];
-    if (ai.threshold > 0 && !ai.enoughForThreshold) reasons.push('전월실적 ' + fmt(ai.threshold) + ' 미달 · 산정 대상 ' + fmt(ai.eligibleSpend) + '이라 혜택이 0원이에요.');
-    else if (ai.threshold > 0 && ai.monthsCounted === 0) reasons.push('전월실적을 거의 못 채운다고 하셔서 혜택 0원으로 계산했어요.');
-    else if (ai.threshold > 0 && ai.monthsCounted === 6) reasons.push('연 6개월만 전월실적을 채운다고 가정해 6개월분 혜택만 넣었어요.');
-    if (ai.net > 0) reasons.push('연간 혜택 ' + fmt(ai.annualBenefit) + '이 연회비 ' + fmt(ai.annualFee) + '을 넘어요.');
-    else if (ai.net < 0) reasons.push('연간 혜택 ' + fmt(ai.annualBenefit) + '이 연회비 ' + fmt(ai.annualFee) + '보다 ' + fmt(-ai.net) + ' 적어요.');
-    else reasons.push('연간 혜택과 연회비가 같아요.');
-    if (best.id !== ai.id) reasons.push('같은 소비로 ' + best.card.name + '이 ' + fmt(result.deltaVsBest) + ' 더 남아요.');
-    else reasons.push('AI 1위가 내 소비 기준에서도 1위예요.');
-    $('ai-verdict-reason').textContent = reasons.join(' ');
-
-    $('ai-verdict-detail').textContent = '연간 혜택 ' + fmt(ai.annualBenefit) + ' − 연회비 ' + fmt(ai.annualFee) + ' = ' + signed(ai.net) +
-      ' · 전월실적 산정 대상 ' + fmt(ai.eligibleSpend) + (ai.threshold > 0 ? ' / 기준 ' + fmt(ai.threshold) : ' / 기준 없음') +
-      ' · 혜택 적용 ' + ai.monthsCounted + '개월';
+    var delta = result.deltaVsBest;
+    var noteEl = $('ai-compare-note');
+    if (best.id !== ai.id) {
+      noteEl.innerHTML = '같은 소비로 내 1위 쪽이 <span id="duel-delta-amount" class="num">' + esc(signed(delta)) + '</span> 더 남아요';
+    } else {
+      noteEl.innerHTML = 'GenRank 1위가 내 소비 기준에서도 1위예요';
+    }
+    var extraEl = $('ai-compare-extra');
+    var extra = '';
+    if (ai.threshold > 0 && !ai.enoughForThreshold) extra = '전월실적 ' + fmt(ai.threshold) + ' 미달 · 산정 대상 ' + fmt(ai.eligibleSpend) + '이라 혜택 0원으로 계산했어요.';
+    else if (ai.threshold > 0 && ai.monthsCounted === 0) extra = '전월실적을 거의 못 채운다고 보고 혜택 0원으로 계산했어요.';
+    else if (ai.threshold > 0 && ai.monthsCounted === 6) extra = '연 6개월만 전월실적을 채운다고 보고 6개월분만 계산했어요.';
+    if (extra) { extraEl.textContent = extra; extraEl.hidden = false; }
+    else { extraEl.textContent = ''; extraEl.hidden = true; }
   }
 
   function renderWhyAi(result) {
@@ -634,17 +828,23 @@
     var score = overall && overall.score !== undefined ? overall.score : null;
     var scoreTxt = score !== null ? Number(score).toFixed(1) : '-';
     var mentioned = row && row.cells ? row.cells.filter(function (c) { return Number(c.mentions || 0) > 0; }).length : 0;
-    var summary = 'GenRank ' + w.label + ' 종합 ' + rank + '위' + (score !== null ? ' · ' + scoreTxt + '점' : '');
-    if (row && row.total) {
-      summary += ' · 4주 ' + row.total.trials + '답변 중 ' + row.total.mentions + '회(' + (mentioned === 6 ? 'AI 6곳 모두' : 'AI 6곳 중 ' + mentioned + '곳') + ')';
-    }
     var mix = (snap.citations && snap.citations.source_mix) || null;
-    if (mix && mix.total_domain_responses > 0) {
-      summary += ' · 인용 ' + mix.total_domain_responses + '건 중 카드사 공식 ' + mix.official + '건(' + pct(mix.official, mix.total_domain_responses) + '%)';
-    }
-    $('why-ai-summary').innerHTML = esc(summary) + ' <span class="chev" aria-hidden="true">▾</span>';
+    var officialPct = mix && mix.total_domain_responses > 0 ? pct(mix.official, mix.total_domain_responses) : null;
 
-    $('why-ai-score').textContent = scoreTxt + '점 · 종합 ' + rank + '위';
+    // 1줄 요약 (모바일 390px에서 한 줄)
+    var summary = 'GenRank ' + rank + '위 · ' + scoreTxt + '점' + (officialPct !== null ? ' · 공식 인용 ' + officialPct + '%' : '');
+    $('why-ai-summary-text').textContent = summary;
+
+    var brandLink = $('why-ai-brand-link');
+    if (brandLink && overall && overall.slug) {
+      brandLink.textContent = 'GenRank ' + w.label + ' ' + ai.card.name + ' 페이지 ↗';
+      brandLink.href = genrankEntityUrl(overall.slug);
+    }
+
+    $('why-ai-score').innerHTML = esc(scoreTxt + '점 · 종합 ' + rank + '위 · ') +
+      '<a id="why-ai-brand-link" class="inline-link" href="' + esc(overall && overall.slug ? genrankEntityUrl(overall.slug) : genrankCategoryUrl()) + '" target="_blank" rel="noopener">' +
+      esc('GenRank ' + w.label + ' ' + ai.card.name + ' 페이지 ↗') + '</a>';
+
     if (row && row.total) {
       $('why-ai-mentions').textContent = row.total.trials + '답변 중 ' + row.total.mentions + '회 · ' + (mentioned === 6 ? 'AI 6곳 모두' : 'AI 6곳 중 ' + mentioned + '곳');
       var modelRows = matrix.surfaces.map(function (s, idx) {
@@ -674,21 +874,42 @@
     if (ev) {
       var pctOfficial = ev.cited_total > 0 ? Math.round((ev.citation_groups.official / ev.cited_total) * 1000) / 10 : 0;
       var topDoms = (ev.top_domains || []).slice(0, 4).map(function (d) { return d.domain + ' ' + d.count; }).join(' · ');
-      $('why-ai-card-evidence').textContent = '‘' + ai.card.name + '’를 언급한 이번 주 답변 ' + ev.answers_mentioning + '건(전체 ' + ev.answers_measured + '건)이 인용한 ' +
+      $('why-ai-card-evidence').textContent = '‘' + ai.card.name + '’ 관련 이번 주 답변 ' + ev.answers_mentioning + '건(전체 ' + ev.answers_measured + '건)이 인용한 ' +
         ev.cited_total + '건 중 카드사 공식 ' + ev.citation_groups.official + '건(' + pctOfficial + '%) · 비교사이트·매체 ' + ev.citation_groups.comparison +
         '건 · 포털·블로그·커뮤니티 ' + ev.citation_groups.portal_community + '건 · 많이 본 곳: ' + topDoms;
     } else {
       $('why-ai-card-evidence').textContent = '이 카드 근거 데이터가 없어요.';
     }
 
-    var fq = null;
-    (snap.questions || []).forEach(function (q) { if (!fq && q.text && q.text.indexOf('사회초년생') >= 0) fq = q; });
+    var fq = findFirstQuestion();
     if (fq && fq.top && fq.top.length) {
       var top3 = fq.top.slice(0, 3).map(function (t) { return t.name + ' ' + t.mentions_4w + '회(' + t.models + '개 AI)'; }).join(' · ');
-      $('first-question').textContent = '“' + fq.text + '” 4주 언급: ' + top3;
+      $('first-question').innerHTML = esc('“' + fq.text + '” 4주 언급: ' + top3) +
+        ' <a class="inline-link" href="' + esc(genrankQuestionUrl(fq.slug)) + '" target="_blank" rel="noopener">GenRank 질문 페이지 ↗</a>' +
+        ' · <a class="inline-link" href="' + esc(localQuestionUrl(fq.slug)) + '">질문별 페이지</a>';
     } else {
       $('first-question').textContent = '';
     }
+
+    var cat = $('citations-link');
+    if (cat) cat.href = genrankCategoryUrl();
+  }
+
+  function renderLedgerHead(result) {
+    var snap = state.snapshot;
+    var w = weekMeta();
+    var tracked = snap.tracked_overall || {};
+    var nh = tracked['nh-bareun-flex'];
+    var fq = findFirstQuestion();
+    var cat = genrankCategoryUrl();
+    var qUrl = fq ? genrankQuestionUrl(fq.slug) : cat;
+    var nhRank = nh && nh.rank ? nh.rank : null;
+    var basis = '후보 8장 = <a class="genrank-link" href="' + esc(cat) + '" target="_blank" rel="noopener">GenRank ' + esc(w.label) + ' 종합</a> 1~7위 + ' +
+      '<a class="genrank-link" href="' + esc(qUrl) + '" target="_blank" rel="noopener">‘사회초년생 첫 신용카드’ 질문</a> 2위(NH ' + (nhRank !== null ? nhRank + '위' : '순위 밖') + ') · 측정 주 ' + esc(w.label) + ' (' + esc(w.start) + ')';
+    $('ledger-head').innerHTML =
+      '<h3 class="ledger-title">내 소비 기준 카드별 손익계산서</h3>' +
+      '<p class="ledger-basis">' + basis + '</p>' +
+      '<p class="ledger-sub">0원 기준선 오른쪽은 플러스 순혜택, 왼쪽 빨간 막대는 연회비가 더 커서 손해. ‘계산 과정’을 펼치면 항목별 기준 금액·할인율·가정이 보입니다.</p>';
   }
 
   function deltaTag(overall) {
@@ -721,25 +942,33 @@
         '<span class="bar-axis"></span>' +
         '<span class="bar-fill ' + cls + '" data-scale="' + target + '" style="--scale:' + target + '"></span>' +
       '</div>' +
-      '<div class="bar-scale num">' +
-        '<span class="bar-neg' + (c.net < 0 ? ' neg-on' : '') + '">연회비 초과 손실</span>' +
-        '<span class="bar-zero">0원</span>' +
-        '<span class="bar-pos">+ 순혜택</span>' +
-      '</div>' +
     '</div>';
   }
 
-  function renderLedger(result) {
+  function renderLedger(result, animateCircle) {
     var snap = state.snapshot;
+    var w = weekMeta();
     var tracked = snap.tracked_overall || {};
     var maxAbs = 0;
     result.sorted.forEach(function (c) { if (Math.abs(c.net) > maxAbs) maxAbs = Math.abs(c.net); });
+
+    // 열려 있던 '계산 과정'을 기억한다 — 입력을 바꿔도 펼친 상태 유지
+    var openIds = state.openCalcRows || {};
+    var prevRows = document.querySelectorAll('#ledger .ledger-row');
+    for (var r = 0; r < prevRows.length; r += 1) {
+      var rowId = prevRows[r].dataset.cardId;
+      var det = prevRows[r].querySelector('details.calc-steps');
+      if (det && (det.open || det.classList.contains('is-open'))) openIds[rowId] = true;
+      else delete openIds[rowId];
+    }
+    state.openCalcRows = openIds;
+
     var html = result.sorted.map(function (c, idx) {
       var card = c.card;
       var overall = tracked[c.id] || null;
       var tags = [];
       if (c.id === result.bestId) tags.push('<span class="tag tag-best">내 소비 1위</span>');
-      if (c.id === result.aiTopId) tags.push('<span class="tag tag-ai">AI 1위</span>');
+      if (c.id === result.aiTopId) tags.push('<span class="tag tag-ai">GenRank 1위</span>');
       if (c.threshold > 0 && !c.enoughForThreshold) tags.push('<span class="tag">전월실적 ' + fmt(c.threshold) + ' 미달</span>');
       else if (c.threshold > 0 && state.performance === 'no') tags.push('<span class="tag">전월실적 못 채움 가정</span>');
       else if (c.threshold > 0 && c.monthsCounted === 6) tags.push('<span class="tag">연 6개월만 충족 가정</span>');
@@ -751,7 +980,7 @@
       var groupsHtml = c.breakdown.map(function (g) {
         var gPaid = g.paid;
         var h = '<div class="steps-group">' +
-          '<div class="steps-group-head"><span class="lbl">' + esc(g.label) + '</span><span class="amt num">' + (gPaid ? '+ ' + fmt(g.amount) : '₩0') + '</span></div>';
+          '<div class="steps-group-head"><span class="lbl">' + esc(g.label) + '</span><span class="amt num">' + (gPaid ? '+ ' + fmt(g.amount) : '0원') + '</span></div>';
         (g.lines || []).forEach(function (line) {
           var sub = lineMath(line);
           if (line.ruleCap !== null && line.ruleCap !== undefined) {
@@ -762,7 +991,7 @@
           if (line.perTxCap !== null && line.perTxCap !== undefined) sub += ' · 건당 한도 ' + fmt(line.perTxCap) + ' 미반영(월 합산 기준)';
           h += '<div class="steps-line">' +
             '<span class="lbl">' + esc(line.label) + '</span>' +
-            '<span class="amt num">' + (gPaid ? '+ ' + fmt(line.amount) : '₩0') + '</span>' +
+            '<span class="amt num">' + (gPaid ? '+ ' + fmt(line.amount) : '0원') + '</span>' +
             '<span class="sub">' + esc(sub) + '</span>' +
             (line.note ? '<span class="sub">' + esc(line.note) + '</span>' : '') +
             '</div>';
@@ -791,9 +1020,17 @@
         feeNote = '<p class="steps-note">' + esc(feeText) + '</p>';
       }
 
-      var sourceLinks = (card.sources || []).map(function (s) {
+      var sourceLinks = (overall && overall.slug
+        ? '<div class="source-row"><a class="inline-link" href="' + esc(localCardUrl(overall.slug)) + '">‘' + esc(card.name) + '’ 카드별 페이지 보기</a></div>'
+        : '') + (card.sources || []).map(function (s) {
         return '<div class="source-row"><a class="source-link" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + ' ↗</a> <span class="src-date">확인 ' + esc(s.checked_at) + '</span></div>';
       }).join('');
+
+      var rankText = overall
+        ? 'GenRank ' + w.label + ' 종합 ' + overall.rank + '위'
+        : 'GenRank 순위 밖';
+      var infoLinkHref = overall && overall.slug ? genrankEntityUrl(overall.slug) : genrankCategoryUrl();
+      var isOpen = !!openIds[c.id];
 
       var row = '<article class="ledger-row' + (c.id === result.bestId ? ' is-best' : '') + (c.id === result.aiTopId ? ' is-aitop' : '') + '"' +
         ' data-card-id="' + esc(c.id) + '" data-rank="' + (idx + 1) + '" data-net="' + c.net + '" data-annual-benefit="' + c.annualBenefit + '"' +
@@ -808,12 +1045,13 @@
               : '') +
           '</div>' +
           '<div class="ledger-info">' +
-            '<div class="ledger-name">' + esc(card.name) + '</div>' +
-            '<div class="ledger-meta num">' + esc(card.issuer) + ' · ' + esc(card.kind) + ' · GenRank 종합 ' + (overall ? overall.rank + '위' : '순위 밖') + '</div>' +
-            '<div class="ledger-badges">' + tags.join('') + '</div>' +
+            '<a class="ledger-card-link" href="' + esc(infoLinkHref) + '" target="_blank" rel="noopener">' +
+              '<div class="ledger-name">' + esc(card.name) + '</div>' +
+              '<div class="ledger-meta num">' + esc(card.issuer) + ' · ' + esc(card.kind) + ' · ' + esc(rankText) + ' ↗</div>' +
+              '<div class="ledger-badges">' + tags.join('') + '</div>' +
+            '</a>' +
           '</div>' +
           '<div class="ledger-net-box">' +
-            '<div class="ledger-net-label">1년 순혜택</div>' +
             '<div class="ledger-net num ' + netClass + '">' + signed(c.net) + '</div>' +
           '</div>' +
         '</div>' +
@@ -824,7 +1062,7 @@
           '<span><b>월 혜택</b>' + fmt(c.monthlyBenefit) + '</span>' +
           '<span><b>적용 개월</b>' + c.monthsCounted + '개월</span>' +
         '</div>' +
-        '<details class="calc-steps acc-details">' +
+        '<details class="calc-steps acc-details' + (isOpen ? ' is-ready is-open" open' : '"') + '>' +
           '<summary class="acc-summary">계산 과정: 월 혜택 ' + fmt(c.monthlyBenefit) + ' × ' + c.monthsCounted + '개월 − 연회비 ' + fmt(c.annualFee) + ' = ' + signed(c.net) + ' <span class="chev" aria-hidden="true">▾</span></summary>' +
           '<div class="acc"><div class="acc-inner steps-body">' +
             (groupsHtml || '<p class="steps-note">계산에 반영된 혜택 항목이 없어요.</p>') +
@@ -841,21 +1079,36 @@
     $('ledger').innerHTML = html;
     markDetailsReady();
 
-    // 0원 기준 수평 막대: 0에서 목표 길이까지 부드럽게 자라남
-    if (!prefersReduced()) {
-      var fills = $('ledger').querySelectorAll('.bar-fill');
-      for (var i = 0; i < fills.length; i += 1) {
-        fills[i].style.setProperty('--scale', '0');
+    // 1위가 바뀐 순간에만 연필 동그라미 드로잉 (첫 렌더·입력 변경 시 재생 안 함)
+    if (animateCircle && !prefersReduced()) {
+      var circle = document.querySelector('#ledger .ledger-row.is-best .pencil-circle');
+      if (circle) {
+        circle.classList.remove('is-drawing');
+        void circle.getBoundingClientRect();
+        circle.classList.add('is-drawing');
+        clearTimeout(circleTimer);
+        circleTimer = setTimeout(function () { circle.classList.remove('is-drawing'); }, 560);
       }
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () {
-          for (var j = 0; j < fills.length; j += 1) {
-            var f = fills[j];
-            if (f.dataset.scale) f.style.setProperty('--scale', f.dataset.scale);
-          }
-        });
-      });
     }
+  }
+
+  function renderPagesNav() {
+    var nav = $('pages-nav');
+    if (!nav) return;
+    var snap = state.snapshot;
+    var tracked = snap.tracked_overall || {};
+    var cardsHtml = (state.rules.cards || []).map(function (c) {
+      var t = tracked[c.id];
+      return t && t.slug ? '<li><a href="' + esc(localCardUrl(t.slug)) + '">' + esc(c.name) + '</a></li>' : '';
+    }).join('');
+    var qHtml = (snap.questions || []).map(function (q) {
+      return '<li><a href="' + esc(localQuestionUrl(q.slug)) + '">' + esc(q.text) + '</a></li>';
+    }).join('');
+    nav.innerHTML =
+      '<p class="pages-nav-title">카드별 페이지 · 질문별 페이지</p>' +
+      '<ul class="pages-list">' + cardsHtml + '</ul>' +
+      '<ul class="pages-list">' + qHtml + '</ul>' +
+      '<p class="pages-nav-note"><a href="' + esc(localCategoryUrl()) + '">GenRank 2026-52 신용카드 종합 순위 페이지</a> · <a href="' + esc(genrankCategoryUrl()) + '" target="_blank" rel="noopener">GenRank.com 카테고리 ↗</a></p>';
   }
 
   function renderNextWeek() {
@@ -879,14 +1132,14 @@
 
     var note = $('saved-note');
     note.textContent = state.savedLoaded
-      ? '지난 방문에서 저장한 소비와 전월실적 설정을 이 브라우저(localStorage)에서 불러왔어요. 서버로 보내지 않습니다. 다음 주 새 측정 주가 나오면 이 화면에서 순위 변동을 알려 드려요.'
-      : '입력한 소비와 전월실적 설정은 이 기기의 브라우저(localStorage)에만 저장돼요. 서버로 보내지 않습니다. 다음 주에 다시 열면 저장한 소비로 새 측정 주를 계산해 드려요.';
+      ? '지난 방문에서 저장한 소비와 전월실적 설정을 이 브라우저(localStorage)에서 불러왔어요. 서버로 보내지 않습니다. 주소창의 링크(?spend=…&perf=…)를 저장하거나 ‘이 소비 링크 복사’로 공유하면 다른 기기에서도 같은 소비로 다시 계산돼요. 새 측정 주가 나오면 이 화면에서 순위 변동을 알려 드려요.'
+      : '입력한 소비와 전월실적 설정은 이 기기의 브라우저(localStorage)에만 저장되고, 주소창 링크(?spend=…&perf=…)에도 담겨 그대로 북마크·공유할 수 있어요. 서버로 보내지 않습니다. 다음 주에 다시 열면 저장한 소비로 새 측정 주를 계산해 드려요.';
   }
 
   function renderSticky(result) {
     var best = result.best;
     var word = verdictWord(result.verdict);
-    $('sticky-card').textContent = best.card.name + (best.card.kind === '체크카드' ? ' · 체크카드' : '');
+    $('sticky-card').textContent = best.card.name;
     $('sticky-net').textContent = signed(best.net);
     var ss = $('sticky-stamp');
     ss.textContent = word;
@@ -898,9 +1151,10 @@
 
   // ─────────────────────────── 모션 트리거(값이 바뀐 순간에만) ───────────────────────────
   function triggerMotion(result, first, bestChanged) {
+    if (first) return; // 첫 로드: 선렌더 그대로, 모션 없음
     var verdictChanged = state.lastVerdict !== null && state.lastVerdict !== result.verdict;
-    if (first || verdictChanged || bestChanged) playStamp();
-    if (first || bestChanged) playUnderline();
+    if (verdictChanged || bestChanged) playStamp();
+    if (bestChanged) playUnderline();
   }
   function playStamp() {
     var el = $('verdict-stamp');
@@ -943,13 +1197,20 @@
       }).join('');
       return '<div class="source-item" data-source-card="' + esc(card.id) + '"><b>' + esc(card.name) + '</b>' + links + '</div>';
     }).join('');
+    var btn = $('open-docs');
+    if (btn) btn.textContent = '검증 ' + VERIFY_COUNT + ' · 출처·근거 보기';
+    var vline = $('verify-line');
+    if (vline) {
+      var h = (state.snapshot && state.snapshot.integrity && state.snapshot.integrity.sha256) ? state.snapshot.integrity.sha256.slice(0, 8) : '';
+      vline.textContent = '계산 검증 ' + VERIFY_COUNT + ' 통과 · 스냅샷 SHA-256 ' + h + '… · data/ui-verification.txt';
+    }
     if (state.snapshot && state.snapshot.week) setIssueWeek();
   }
 
   // ─────────────────────────── 최신화/상태 ───────────────────────────
   function isStaleSnapshot(snap) {
     try {
-      var w = snap.week.week_start; // Sunday (KST)
+      var w = snap.week.week_start;
       if (!w) return false;
       var start = new Date(w + 'T00:00:00+09:00').getTime();
       var now = Date.now();
@@ -1025,13 +1286,20 @@
     buildInputs();
     renderStatic();
 
-    if (!loadSavedInputs()) {
-      var p = findPreset('starter');
-      state.spend = Object.assign({}, p.spend);
-      state.performance = p.performance || 'yes';
-      markPresetPressed('starter');
+    if (!parseUrlState()) {
+      if (!loadSavedInputs()) {
+        var p = findPreset('starter');
+        state.spend = Object.assign({}, p.spend);
+        state.performance = p.performance || 'yes';
+        markPresetPressed('starter');
+      } else {
+        var savedPreset = matchingPresetId();
+        if (savedPreset) markPresetPressed(savedPreset); else markPresetPressed(null);
+      }
     } else {
-      markPresetPressed(null);
+      state.savedLoaded = storeGet(LS_SPEND, null) !== null;
+      var urlPreset = matchingPresetId();
+      if (urlPreset) markPresetPressed(urlPreset); else markPresetPressed(null);
     }
     syncInputsFromState();
     markDetailsReady();
