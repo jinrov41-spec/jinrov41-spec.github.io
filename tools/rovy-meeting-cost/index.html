@@ -93,6 +93,11 @@ h1{font-size:clamp(1.95rem,8vw,3.35rem);font-weight:900;letter-spacing:-.065em;l
 .live{margin-top:7px;padding:8px 10px;border-radius:10px;background:#F8EDD3;border:1px solid #E8D3A2;font-size:.78rem;font-weight:740;line-height:1.5;color:var(--ink);font-variant-numeric:tabular-nums}
 .live:empty{display:none}
 .live b{color:var(--mustard-deep);font-weight:850}
+.quick-total{margin-top:12px;padding:11px 14px 12px;border-radius:16px;background:#FFFBF0;border:1.5px solid var(--mustard)}
+.quick-total .qt-label{display:block;font-size:.76rem;font-weight:800;color:var(--mustard-deep)}
+.quick-total .qt-val{display:block;margin-top:1px;font-size:2.05rem;font-weight:900;letter-spacing:-.055em;color:var(--terracotta);line-height:1.12;font-variant-numeric:tabular-nums}
+.quick-total .qt-val.zero{color:var(--mustard-deep)}
+.quick-total .qt-sub{display:block;margin-top:2px;font-size:.74rem;font-weight:740;color:var(--muted);font-variant-numeric:tabular-nums}
 .calc{width:100%;min-height:54px;margin-top:14px;border:0;border-radius:14px;background:var(--ink);color:#FFF9EE;font-weight:850;font-size:1.02rem;letter-spacing:-.03em;display:flex;align-items:center;justify-content:space-between;padding:0 18px;transition:transform .1s}
 .calc:active{transform:scale(.98)}
 .result-area{min-width:0}
@@ -188,6 +193,12 @@ details.formula[open] summary::before{content:"−"}
         <label class="dur-entry" for="minutes"><span class="slabel">직접 입력</span><input id="minutes" type="text" inputmode="numeric" maxlength="4" value="60" aria-label="회의 시간(분)"><span class="unit">분</span></label>
       </fieldset>
 
+      <div class="quick-total" id="quickTotalBox" aria-live="polite">
+        <span class="qt-label">지금 이 회의가 태우는 돈</span>
+        <b class="qt-val" id="quickTotal">280,000원</b>
+        <span class="qt-sub" id="quickSub">참석 6명 · 1시간 · 1초당 78원</span>
+      </div>
+
       <div class="burn" id="burnBox" aria-label="실시간 1초당 태우는 돈 카운터">
         <div class="burn-head">
           <p class="burn-label">이 회의, 1초에 태우는 돈</p>
@@ -200,7 +211,7 @@ details.formula[open] summary::before{content:"−"}
         </div>
       </div>
 
-      <p class="live" id="quickLive" aria-live="polite"></p>
+      <p class="live" id="quickLive" aria-live="polite" hidden></p>
       <button type="button" class="calc" id="calcBtn"><span>회의 비용 결과 보기</span><span aria-hidden="true">↓</span></button>
     </section>
 
@@ -590,6 +601,11 @@ details.formula[open] summary::before{content:"−"}
       (res.attendees > 0 ? (' · 평균 시급 <b>' + won(res.avgRate) + '</b>') : '');
     $('burnRate').textContent = comma(res.perSecR);
     $('perMinRate').textContent = '1분당 ' + comma(res.perMinR) + '원';
+    $('quickTotal').textContent = won(res.total);
+    $('quickTotal').classList.toggle('zero', res.total <= 0);
+    $('quickSub').textContent = res.empty
+      ? '참석자와 회의 시간을 한 명 이상 넣어라냥'
+      : ('참석 ' + res.attendees + '명 · ' + res.durLabel + ' · 1초당 ' + comma(res.perSecR) + '원');
     $('quickLive').innerHTML = res.empty
       ? '참석자와 회의 시간을 한 명 이상 넣어라냥.'
       : ('참석 <b>' + res.attendees + '명</b> · <b>' + res.durLabel + '</b> → 총 <b>' + won(res.total) + '</b> · 1초당 <b>' + comma(res.perSecR) + '원</b>');
