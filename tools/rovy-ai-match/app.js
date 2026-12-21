@@ -604,11 +604,6 @@
     $('resultKicker').textContent = shared ? '공유받은 AI 취향 궁합 결과' : '나의 AI 취향 궁합 결과';
     $('resultTitle').innerHTML = titleHtml(res);
     $('resultRate').textContent = rateLine(res);
-    $('resultRoast').textContent = '로비 한마디 — ' + baseRoast(res);
-    const pattern = patternLine(res);
-    const patternEl = $('resultPattern');
-    patternEl.textContent = pattern;
-    patternEl.hidden = !pattern;
 
     renderRankBars(res);
     renderPerQuestion(res, answers);
