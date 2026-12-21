@@ -13,7 +13,7 @@
   var LS_WEEK = 'fcc.lastWeekStart.v1';
   var GENRANK_BASE = 'https://www.genrank.com/ko-kr';
   var GENRANK_CATEGORY_SLUG = 'services-financial-creditcards';
-  var VERIFY_COUNT = '343/343';
+  var VERIFY_COUNT = '344/344';
 
   var state = {
     snapshot: window.__FIRST_CARD_SNAPSHOT__ || null,

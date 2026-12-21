@@ -417,7 +417,7 @@ def main(argv=None) -> int:
         rep.add("₩" not in raw_html and "₩" not in app_js, "금액 표기 '원' 하나로 통일(HTML·app.js에 ₩ 0)")
         rep.add("반전 판정" not in raw_html and "시각화" not in raw_html and "AI 1위 vs" not in raw_html, "‘반전 판정’·‘시각화’·‘AI 1위 vs’ 문구 0")
         rep.add("내 소비 판정서" in plain and 'id="statement-title">내 소비 판정서<' in raw_html, "섹션 제목 '내 소비 판정서'")
-        rep.add("첫 월급 받고 첫 신용카드를 만들기 직전" in plain and "전날 밤 내 소비로 직접 따져보는" in plain and "30~40분" in plain and "1분" in plain and "또래가 많이 쓴다" in plain and "광고 대신" in plain, "첫 화면에 사용자·순간·개선점 + 또래 추천·광고 대신 약관 계산 맥락(첫 월급·전날 밤·30~40분→1분)")
+        rep.add("첫 월급 받고 첫 신용카드 만들기 직전" in plain and "전날 밤 내 소비로 직접 따져보는" in plain and "30~40분" in plain and "1분" in plain and "또래가 많이 쓴다" in plain and "광고 대신" in plain, "첫 화면에 사용자·순간·개선점 + 또래 추천·광고 대신 약관 계산 맥락(첫 월급·전날 밤·30~40분→1분)")
         rep.add('class="verdict-notes"' not in raw_html and "ai-verdict-reason" not in raw_html and "ai-verdict-detail" not in raw_html, "대결 카드 아래 4문단 .verdict-notes 제거")
         rep.add("modal-kicker" not in raw_html, "모달 modal-kicker('03 · 04') 제거")
         modal_start = raw_html.find('id="doc-modal"')
@@ -1095,6 +1095,22 @@ def main(argv=None) -> int:
             page_m.wait_for_timeout(250)
             rep.add(len(err_m) == 0, "모바일 콘솔/페이지 오류 없음", "; ".join(err_m[:3]))
             ctx_m.close()
+
+            # 고밀도(실기기 DPR 2) 390px에서도 첫 화면이 잘리지 않는지
+            ctx_hd = browser.new_context(viewport=MOBILE, device_scale_factor=2, locale="ko-KR")
+            page_hd = ctx_hd.new_page()
+            page_hd.goto(base_url, wait_until="domcontentloaded")
+            page_hd.wait_for_selector("#result-main:not([hidden])", timeout=8000)
+            page_hd.wait_for_timeout(700)
+            hd = page_hd.evaluate("""() => {
+              const e = document.getElementById('user-line');
+              const range = document.createRange(); range.selectNodeContents(e);
+              const lines = [...range.getClientRects()].filter(x => x.width > 1 && x.height > 1).length;
+              return { lines, ulH: Math.round(e.getBoundingClientRect().height), hero: Math.round(document.getElementById('hero-card').getBoundingClientRect().bottom), stamp: Math.round(document.getElementById('verdict-stamp').getBoundingClientRect().bottom), sticky: Math.round(document.getElementById('sticky-result').getBoundingClientRect().top), sw: document.documentElement.scrollWidth, iw: innerWidth };
+            }""")
+            rep.add(hd["lines"] == 2 and hd["hero"] <= hd["sticky"] and hd["stamp"] <= hd["sticky"] and hd["sw"] <= hd["iw"] + 1,
+                    "고밀도 화면(DPR 2 · 390px)에서도 첫 화면 문장 2줄 유지 · Hero·도장이 스티키 바에 가리지 않음", str(hd))
+            ctx_hd.close()
 
             # ── 10. 데스크톱 1280×800
             rep.section("10. 데스크톱 1280×800 — 2단 문서·첫 화면 Hero·접근성 실측")
