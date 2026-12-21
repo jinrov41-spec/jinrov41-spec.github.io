@@ -1,7 +1,8 @@
 /* 첫 카드 손익계산서 — app.js
- * 인라인 스냅샷 즉시 렌더 + 백그라운드 최신화(fetch) + 명시적 상태 UI.
- * 「해진 옛날 종이 명세서」: 카운트업(easeOutCubic) · 인주 도장 "착!" · 연필 밑줄 드로잉 · 아코디언 펼침.
- * 모든 모션은 transform/opacity/stroke-dashoffset만 사용하고 prefers-reduced-motion을 존중한다.
+ * 인라인 스냅샷 즉시 렌더 + 백그라운드 최신화(fetch) + 명시적 상태 UI(내용은 실제 상태일 때만 JS가 삽입).
+ * 「해진 옛날 종이 명세서」: 좌우 1:1 반전 대결 카드 · 0원 기준 수평 막대 · 원형 인주 도장 "쾅" · 카운트업 · 아코디언.
+ * 03·04 공문서 영역은 푸터 버튼으로 여는 모달(#doc-modal)에 접어 둔다.
+ * 모든 모션은 transform/opacity/stroke만 사용하고 prefers-reduced-motion을 존중한다.
  */
 (function () {
   'use strict';
@@ -30,6 +31,7 @@
   var liveTimer = 0;
   var stampTimer = 0;
   var underTimer = 0;
+  var lastFocusBeforeModal = null;
 
   function $(id) { return document.getElementById(id); }
   function roundWon(n) { return Math.round(Number(n) || 0); }
@@ -39,6 +41,12 @@
     if (v > 0) return '+₩' + v.toLocaleString('ko-KR');
     if (v < 0) return '−₩' + Math.abs(v).toLocaleString('ko-KR');
     return '₩0';
+  }
+  function signedWonText(n) {
+    var v = roundWon(n);
+    if (v > 0) return '+' + v.toLocaleString('ko-KR') + '원';
+    if (v < 0) return '−' + Math.abs(v).toLocaleString('ko-KR') + '원';
+    return '0원';
   }
   function pct(part, total) { return total > 0 ? Math.round((part / total) * 1000) / 10 : 0; }
   function pctText(rate) {
@@ -105,25 +113,39 @@
   }
 
   // ─────────────────────────── 배너/상태 (머리글 바로 아래) ───────────────────────────
+  // 로딩·오류·빈 결과 문구는 정적 HTML에 두지 않고, 실제 상태가 생길 때만 JS가 삽입한다.
+  function bindRetry(id) {
+    var b = $(id);
+    if (b) b.addEventListener('click', onRetry);
+  }
   function setBanner(kind, text, showRetry) {
     var labels = { error: '오류 ·', stale: '지난 주 기준 ·', loading: '안내 ·', ok: '안내 ·' };
     var banner = $('state-banner');
-    banner.hidden = false;
+    if (!banner) return;
     banner.className = 'state-banner kind-' + kind;
-    $('state-banner-kind').textContent = labels[kind] || '안내 ·';
-    $('state-banner-text').textContent = text;
-    $('state-retry').hidden = !showRetry;
+    banner.innerHTML =
+      '<span class="state-banner-body">' +
+        '<strong id="state-banner-kind" class="state-kind">' + esc(labels[kind] || '안내 ·') + '</strong>' +
+        '<span id="state-banner-text" class="state-banner-text">' + esc(text) + '</span>' +
+      '</span>' +
+      (showRetry ? '<button id="state-retry" class="btn state-retry" type="button">다시 불러오기</button>' : '');
+    banner.hidden = false;
+    bindRetry('state-retry');
   }
   function hideBanner() {
     var banner = $('state-banner');
+    if (!banner) return;
     banner.hidden = true;
     banner.className = 'state-banner';
-    $('state-banner-text').textContent = '';
+    banner.innerHTML = '';
   }
   function hideStateCards() {
-    $('slow-skeleton').hidden = true;
-    $('empty-state').hidden = true;
-    $('fatal-state').hidden = true;
+    ['slow-skeleton', 'empty-state', 'fatal-state'].forEach(function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.hidden = true;
+      el.innerHTML = '';
+    });
   }
   function hideSticky() {
     var s = $('sticky-result');
@@ -131,23 +153,32 @@
   }
   function showSkeleton() {
     hideStateCards();
-    $('slow-skeleton').hidden = false;
+    var sk = $('slow-skeleton');
+    sk.innerHTML =
+      '<div class="skel skel-lg" aria-hidden="true"></div>' +
+      '<div class="skel skel-md" aria-hidden="true"></div>' +
+      '<div class="skel skel-sm" aria-hidden="true"></div>' +
+      '<p class="slow-text">최신 측정 주를 불러오는 중…</p>';
+    sk.hidden = false;
     $('statement').hidden = true;
-    $('basis').hidden = true;
-    $('next-week').hidden = true;
     hideSticky();
     updateSpendTotalStatic();
     setBanner('loading', '최신 측정 주를 불러오는 중…', false);
   }
   function hideSkeleton() {
-    $('slow-skeleton').hidden = true;
+    var sk = $('slow-skeleton');
+    if (sk) { sk.hidden = true; sk.innerHTML = ''; }
   }
   function showEmpty() {
     hideStateCards();
-    $('empty-state').hidden = false;
+    var el = $('empty-state');
+    el.innerHTML =
+      '<h3>이번 주 GenRank 신용카드 후보 데이터가 비어 있어요</h3>' +
+      '<p>GenRank.com이 이번 측정 주에 순위·언급 데이터를 아직 내보내지 않았거나, 스냅샷이 비어 있습니다. 잠시 뒤 <strong>다시 불러오기</strong>를 눌러 주세요. 저장해 둔 내 소비 입력은 그대로 남아 있어요.</p>' +
+      '<button id="empty-retry" class="btn" type="button">다시 불러오기</button>';
+    el.hidden = false;
+    bindRetry('empty-retry');
     $('statement').hidden = true;
-    $('basis').hidden = true;
-    $('next-week').hidden = true;
     hideSticky();
     hideBanner();
     updateSpendTotalStatic();
@@ -162,14 +193,86 @@
   function showFatal() {
     state.fatalMode = true;
     hideStateCards();
-    $('fatal-state').hidden = false;
+    var el = $('fatal-state');
+    el.innerHTML =
+      '<h3>계산에 필요한 데이터를 불러오지 못했어요</h3>' +
+      '<p id="fatal-detail">GenRank 스냅샷과 카드 혜택 규칙을 읽지 못했습니다. 네트워크 상태를 확인한 뒤 다시 불러와 주세요.</p>' +
+      '<button id="fatal-retry" class="btn" type="button">다시 불러오기</button>';
+    el.hidden = false;
+    bindRetry('fatal-retry');
     $('statement').hidden = true;
     $('input-panel').hidden = true;
-    $('basis').hidden = true;
-    $('next-week').hidden = true;
     hideSticky();
-    var detail = $('fatal-detail');
-    detail.textContent = 'GenRank 스냅샷과 카드 혜택 규칙을 읽지 못했습니다. 네트워크 상태를 확인한 뒤 다시 불러와 주세요.';
+  }
+
+  // ─────────────────────────── 03·04 모달/드로어 ───────────────────────────
+  function isModalOpen() {
+    var m = $('doc-modal');
+    return !!(m && !m.hidden);
+  }
+  function openDocs() {
+    var m = $('doc-modal');
+    if (!m || !m.hidden) return;
+    lastFocusBeforeModal = document.activeElement;
+    m.hidden = false;
+    document.body.classList.add('modal-open');
+    var btn = $('open-docs');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(function () { if (!m.hidden) m.classList.add('is-open'); });
+    var close = $('modal-close');
+    if (close) close.focus();
+  }
+  function closeDocs(restoreFocus) {
+    var m = $('doc-modal');
+    if (!m || m.hidden) return;
+    m.classList.remove('is-open');
+    m.hidden = true;
+    document.body.classList.remove('modal-open');
+    var btn = $('open-docs');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    if (restoreFocus !== false) {
+      var target = (lastFocusBeforeModal && lastFocusBeforeModal.focus) ? lastFocusBeforeModal : $('open-docs');
+      if (target) target.focus();
+    }
+  }
+  function onModalKeydown(ev) {
+    if (!isModalOpen()) return;
+    var m = $('doc-modal');
+    if (ev.key === 'Escape') {
+      ev.preventDefault();
+      closeDocs(true);
+      return;
+    }
+    if (ev.key !== 'Tab') return;
+    var nodes = m.querySelectorAll('a[href], button:not([disabled]), summary, input, select, textarea, [tabindex]:not([tabindex="-1"])');
+    var list = Array.prototype.filter.call(nodes, function (el) {
+      return el.getClientRects().length > 0 && !el.hidden;
+    });
+    if (!list.length) return;
+    var first = list[0];
+    var last = list[list.length - 1];
+    if (ev.shiftKey && document.activeElement === first) {
+      ev.preventDefault();
+      last.focus();
+    } else if (!ev.shiftKey && document.activeElement === last) {
+      ev.preventDefault();
+      first.focus();
+    }
+  }
+  function bindModal() {
+    var open = $('open-docs');
+    var m = $('doc-modal');
+    var close = $('modal-close');
+    if (open) {
+      open.setAttribute('aria-expanded', 'false');
+      open.addEventListener('click', openDocs);
+    }
+    if (close) close.addEventListener('click', function () { closeDocs(true); });
+    if (m) {
+      var backdrop = m.querySelector('.modal-backdrop');
+      if (backdrop) backdrop.addEventListener('click', function () { closeDocs(true); });
+      m.addEventListener('keydown', onModalKeydown);
+    }
   }
 
   // ─────────────────────────── 입력 UI (3×3 컴팩트 칸) ───────────────────────────
@@ -269,9 +372,6 @@
         applyPreset(ev.currentTarget.dataset.preset, true);
       });
     }
-    $('state-retry').addEventListener('click', onRetry);
-    $('empty-retry').addEventListener('click', onRetry);
-    $('fatal-retry').addEventListener('click', onRetry);
   }
 
   function clearPresetPressed() {
@@ -393,16 +493,10 @@
   }
   function setIssueWeek() {
     var w = weekMeta();
-    var text = '측정 주 ' + w.label + ' (' + w.start + ') · 출처: GenRank.com';
     var el = $('issue-week');
-    var compact = $('issue-week-compact');
     var foot = $('footer-week');
-    if (el) el.textContent = text;
-    if (compact) compact.textContent = w.label + ' · 출처: GenRank.com';
-    if (foot) foot.textContent = text;
-    var basisDate = (state.rules && state.rules.meta && state.rules.meta.basis_date) || '2026-12-21';
-    var meta = $('doc-meta');
-    if (meta) meta.textContent = w.label + ' · ' + w.start + ' 측정 · 출처: GenRank.com · 기준일\u00A0' + basisDate;
+    if (el) el.textContent = w.label + '주 · 출처: GenRank.com';
+    if (foot) foot.textContent = '측정 주 ' + w.label + ' (' + w.start + ') · 출처: GenRank.com';
   }
 
   function genrankRankMap() {
@@ -424,8 +518,6 @@
     $('input-panel').hidden = false;
     $('statement').hidden = false;
     $('result-main').hidden = false;
-    $('basis').hidden = false;
-    $('next-week').hidden = false;
 
     var Calc = window.FirstCardCalc;
     var result = Calc.computeAll(state.rules, state.spend, state.performance, { genrankRankById: genrankRankMap() });
@@ -433,22 +525,38 @@
 
     var total = result.totalSpend;
     var best = result.best;
+    var ai = result.aiTop;
     var first = !state.firstRenderDone;
     var dur = prefersReduced() ? 0 : (first ? 480 : 200);
     var bestChanged = state.lastBestId !== null && state.lastBestId !== best.id;
 
     animateAmount($('spend-total'), total, dur, fmt);
 
+    // ── 좌우 1:1 반전 대결 카드
+    $('ai-top-name').textContent = ai.card.name + (ai.card.kind === '체크카드' ? ' · 체크카드' : '');
+    $('ai-top-sub').textContent = '연 혜택 ' + fmt(ai.annualBenefit) + ' − 연회비 ' + fmt(ai.annualFee);
+    var aiNetEl = $('ai-top-net');
+    aiNetEl.className = 'duel-net num' + (ai.net < 0 ? ' neg' : '');
+    animateAmount(aiNetEl, ai.net, dur, signed);
+
     $('best-card-name').textContent = best.card.name + (best.card.kind === '체크카드' ? ' · 체크카드' : '');
     var bestNetEl = $('best-net');
-    bestNetEl.className = 'best-net num ' + (best.net > 0 ? 'pos' : best.net < 0 ? 'neg' : '');
+    bestNetEl.className = 'best-net duel-net num ' + (best.net > 0 ? 'pos' : best.net < 0 ? 'neg' : '');
     animateAmount(bestNetEl, best.net, dur, signed);
-    $('best-sub').textContent = '연간 혜택 ' + fmt(best.annualBenefit) + ' − 연회비 ' + fmt(best.annualFee) + ' · 월 평균 ' + signed(best.monthlyNetAverage);
+    $('best-sub').textContent = '연 혜택 ' + fmt(best.annualBenefit) + ' − 연회비 ' + fmt(best.annualFee);
     $('best-reason').textContent = bestReason(best, result);
+
+    // 차액: 연 +23,000원 더 이득
+    var delta = result.deltaVsBest;
+    var deltaEl = $('duel-delta-amount');
+    deltaEl.className = 'duel-delta-amount num' + (delta < 0 ? ' neg' : '');
+    animateAmount(deltaEl, delta, dur, signedWonText);
+    $('duel-delta-prefix').textContent = '연';
+    $('duel-delta-tail').textContent = delta > 0 ? '더 이득' : delta < 0 ? '더 손해' : '차이 없음';
 
     renderAiVerdict(result, dur);
     renderWhyAi(result);
-    renderLedger(result, first || bestChanged);
+    renderLedger(result);
     renderNextWeek();
     setIssueWeek();
     renderSticky(result);
@@ -482,7 +590,8 @@
   function renderAiVerdict(result, dur) {
     var ai = result.aiTop;
     var best = result.best;
-    $('ai-top-name').textContent = ai.card.name + (ai.card.kind === '체크카드' ? ' · 체크카드' : '');
+    var nameEl = $('ai-verdict-name');
+    if (nameEl) nameEl.textContent = ai.card.name + (ai.card.kind === '체크카드' ? ' · 체크카드' : '');
 
     var word = verdictWord(result.verdict);
     var stamp = $('verdict-stamp');
@@ -493,22 +602,17 @@
     var amountEl = $('ai-verdict-amount');
     amountEl.className = 'num ' + (result.verdict === 'gain' ? 'gain' : result.verdict === 'loss' ? 'loss' : '');
     animateAmount(amountEl, ai.net, dur, signed);
-    $('ai-verdict-tail').textContent = result.verdict === 'gain' ? '남아요 — 이득' : result.verdict === 'loss' ? '— 손해' : '— 본전이에요';
-
-    if (best.id === ai.id) {
-      $('ai-verdict-compare').textContent = 'AI 1위가 내 소비 기준에서도 1위예요.';
-    } else {
-      $('ai-verdict-compare').textContent = '내 소비 기준 1위는 ' + best.card.name + ' (' + signed(best.net) + ') · 차이 ' + fmt(result.deltaVsBest);
-    }
+    $('ai-verdict-tail').textContent = result.verdict === 'gain' ? '남아요 · 이득' : result.verdict === 'loss' ? '손해' : '본전이에요';
 
     var reasons = [];
-    if (ai.threshold > 0 && !ai.enoughForThreshold) reasons.push('전월실적 ' + fmt(ai.threshold) + ' 미달 — 산정 대상 ' + fmt(ai.eligibleSpend) + '이라 혜택이 0원이에요.');
+    if (ai.threshold > 0 && !ai.enoughForThreshold) reasons.push('전월실적 ' + fmt(ai.threshold) + ' 미달 · 산정 대상 ' + fmt(ai.eligibleSpend) + '이라 혜택이 0원이에요.');
     else if (ai.threshold > 0 && ai.monthsCounted === 0) reasons.push('전월실적을 거의 못 채운다고 하셔서 혜택 0원으로 계산했어요.');
     else if (ai.threshold > 0 && ai.monthsCounted === 6) reasons.push('연 6개월만 전월실적을 채운다고 가정해 6개월분 혜택만 넣었어요.');
     if (ai.net > 0) reasons.push('연간 혜택 ' + fmt(ai.annualBenefit) + '이 연회비 ' + fmt(ai.annualFee) + '을 넘어요.');
     else if (ai.net < 0) reasons.push('연간 혜택 ' + fmt(ai.annualBenefit) + '이 연회비 ' + fmt(ai.annualFee) + '보다 ' + fmt(-ai.net) + ' 적어요.');
     else reasons.push('연간 혜택과 연회비가 같아요.');
     if (best.id !== ai.id) reasons.push('같은 소비로 ' + best.card.name + '이 ' + fmt(result.deltaVsBest) + ' 더 남아요.');
+    else reasons.push('AI 1위가 내 소비 기준에서도 1위예요.');
     $('ai-verdict-reason').textContent = reasons.join(' ');
 
     $('ai-verdict-detail').textContent = '연간 혜택 ' + fmt(ai.annualBenefit) + ' − 연회비 ' + fmt(ai.annualFee) + ' = ' + signed(ai.net) +
@@ -558,7 +662,7 @@
       var official = mix.official || 0;
       var comparison = mix.comparison || 0;
       var portal = mix.portal_community || 0;
-      $('source-mix-text').textContent = '카드사 공식 ' + official + '건(' + pct(official, total) + '%) · 비교사이트·매체 ' + comparison + '건(' + pct(comparison, total) + '%) · 포털·블로그·커뮤니티 ' + portal + '건(' + pct(portal, total) + '%) — 이번 주 신용카드 답변 인용 ' + total + '건';
+      $('source-mix-text').textContent = '카드사 공식 ' + official + '건(' + pct(official, total) + '%) · 비교사이트·매체 ' + comparison + '건(' + pct(comparison, total) + '%) · 포털·블로그·커뮤니티 ' + portal + '건(' + pct(portal, total) + '%) · 이번 주 신용카드 답변 인용 ' + total + '건';
       var doms = (snap.citations.domains || []).slice(0, 6).map(function (d) { return d.domain + ' ' + d.responses; });
       $('source-mix-top').textContent = '많이 본 곳: ' + doms.join(' · ');
     } else {
@@ -572,7 +676,7 @@
       var topDoms = (ev.top_domains || []).slice(0, 4).map(function (d) { return d.domain + ' ' + d.count; }).join(' · ');
       $('why-ai-card-evidence').textContent = '‘' + ai.card.name + '’를 언급한 이번 주 답변 ' + ev.answers_mentioning + '건(전체 ' + ev.answers_measured + '건)이 인용한 ' +
         ev.cited_total + '건 중 카드사 공식 ' + ev.citation_groups.official + '건(' + pctOfficial + '%) · 비교사이트·매체 ' + ev.citation_groups.comparison +
-        '건 · 포털·블로그·커뮤니티 ' + ev.citation_groups.portal_community + '건 — 많이 본 곳: ' + topDoms;
+        '건 · 포털·블로그·커뮤니티 ' + ev.citation_groups.portal_community + '건 · 많이 본 곳: ' + topDoms;
     } else {
       $('why-ai-card-evidence').textContent = '이 카드 근거 데이터가 없어요.';
     }
@@ -608,9 +712,28 @@
     return s;
   }
 
-  function renderLedger(result, drawCircle) {
+  function barHtml(c, maxAbs) {
+    var scale = maxAbs > 0 ? Math.min(1, Math.abs(c.net) / maxAbs) : 0;
+    var cls = c.net > 0 ? 'pos' : c.net < 0 ? 'neg' : 'zero';
+    var target = scale.toFixed(4);
+    return '<div class="ledger-bar" aria-hidden="true">' +
+      '<div class="bar-track">' +
+        '<span class="bar-axis"></span>' +
+        '<span class="bar-fill ' + cls + '" data-scale="' + target + '" style="--scale:' + target + '"></span>' +
+      '</div>' +
+      '<div class="bar-scale num">' +
+        '<span class="bar-neg' + (c.net < 0 ? ' neg-on' : '') + '">연회비 초과 손실</span>' +
+        '<span class="bar-zero">0원</span>' +
+        '<span class="bar-pos">+ 순혜택</span>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderLedger(result) {
     var snap = state.snapshot;
     var tracked = snap.tracked_overall || {};
+    var maxAbs = 0;
+    result.sorted.forEach(function (c) { if (Math.abs(c.net) > maxAbs) maxAbs = Math.abs(c.net); });
     var html = result.sorted.map(function (c, idx) {
       var card = c.card;
       var overall = tracked[c.id] || null;
@@ -654,8 +777,8 @@
       }).join('');
 
       var perfLine = c.threshold > 0
-        ? '<div class="steps-cap"><b>전월실적</b> ' + (c.enoughForThreshold ? (c.performanceMet ? '충족' : '미적용') : '미달') + ' — 기준 ' + fmt(c.threshold) + ' · 산정 대상 ' + fmt(c.eligibleSpend) + (c.excludedSpend > 0 ? ' (제외 ' + fmt(c.excludedSpend) + ')' : '') + ' · 혜택 적용 ' + c.monthsCounted + '개월. ' + esc(card.performance.note || '') + '</div>'
-        : '<div class="steps-cap"><b>전월실적</b> 조건 없음 — ' + esc(card.performance.note || '') + '</div>';
+        ? '<div class="steps-cap"><b>전월실적</b> ' + (c.enoughForThreshold ? (c.performanceMet ? '충족' : '미적용') : '미달') + ' · 기준 ' + fmt(c.threshold) + ' · 산정 대상 ' + fmt(c.eligibleSpend) + (c.excludedSpend > 0 ? ' (제외 ' + fmt(c.excludedSpend) + ')' : '') + ' · 혜택 적용 ' + c.monthsCounted + '개월. ' + esc(card.performance.note || '') + '</div>'
+        : '<div class="steps-cap"><b>전월실적</b> 조건 없음 · ' + esc(card.performance.note || '') + '</div>';
 
       var feeNote = '';
       if (card.annual_fee_note || (card.annual_fee_options && card.annual_fee_options.length)) {
@@ -663,7 +786,8 @@
         if (card.annual_fee_options && card.annual_fee_options.length > 1) {
           feeText += ' 선택지: ' + card.annual_fee_options.map(function (o) { return o.label + ' ' + fmt(o.amount); }).join(' / ');
         }
-        if (card.annual_fee_basis) feeText += ' — ' + card.annual_fee_basis;
+        if (card.annual_fee_basis) feeText += ' · ' + card.annual_fee_basis;
+        feeText = feeText.replace(/\s*—\s*/g, ' · ');
         feeNote = '<p class="steps-note">' + esc(feeText) + '</p>';
       }
 
@@ -678,7 +802,7 @@
           '<div class="ledger-rank">' +
             '<span class="rank-num num">' + (idx + 1) + '</span>' +
             (idx === 0
-              ? '<svg class="pencil-circle' + (drawCircle ? ' is-drawing' : '') + '" viewBox="0 0 40 40" aria-hidden="true" focusable="false">' +
+              ? '<svg class="pencil-circle" viewBox="0 0 40 40" aria-hidden="true" focusable="false">' +
                   '<path pathLength="1" d="M20 5.5 C31 4.6 36.6 12.4 35.4 21 C34.2 30.6 27 35.4 17.8 34.6 C8.6 33.8 4.4 27.2 5.4 18.2 C6.4 9.4 14.4 4.8 22 5.6 C26 6 29 7.4 31.2 9.4"></path>' +
                 '</svg>'
               : '') +
@@ -693,6 +817,7 @@
             '<div class="ledger-net num ' + netClass + '">' + signed(c.net) + '</div>' +
           '</div>' +
         '</div>' +
+        barHtml(c, maxAbs) +
         '<div class="ledger-parts num">' +
           '<span><b>연간 혜택</b>' + fmt(c.annualBenefit) + '</span>' +
           '<span><b>연회비</b>' + fmt(c.annualFee) + '</span>' +
@@ -700,7 +825,7 @@
           '<span><b>적용 개월</b>' + c.monthsCounted + '개월</span>' +
         '</div>' +
         '<details class="calc-steps acc-details">' +
-          '<summary class="acc-summary">계산 과정 — 월 혜택 ' + fmt(c.monthlyBenefit) + ' × ' + c.monthsCounted + '개월 − 연회비 ' + fmt(c.annualFee) + ' = ' + signed(c.net) + ' <span class="chev" aria-hidden="true">▾</span></summary>' +
+          '<summary class="acc-summary">계산 과정: 월 혜택 ' + fmt(c.monthlyBenefit) + ' × ' + c.monthsCounted + '개월 − 연회비 ' + fmt(c.annualFee) + ' = ' + signed(c.net) + ' <span class="chev" aria-hidden="true">▾</span></summary>' +
           '<div class="acc"><div class="acc-inner steps-body">' +
             (groupsHtml || '<p class="steps-note">계산에 반영된 혜택 항목이 없어요.</p>') +
             perfLine +
@@ -710,11 +835,27 @@
           '</div></div>' +
         '</details>' +
       '</article>';
-      if (idx === 4) row = '<div class="crease" aria-hidden="true"></div>' + row;
+      if (idx === 4) row = '<div class="fold fold-mid" aria-hidden="true"></div>' + row;
       return row;
     }).join('');
     $('ledger').innerHTML = html;
     markDetailsReady();
+
+    // 0원 기준 수평 막대: 0에서 목표 길이까지 부드럽게 자라남
+    if (!prefersReduced()) {
+      var fills = $('ledger').querySelectorAll('.bar-fill');
+      for (var i = 0; i < fills.length; i += 1) {
+        fills[i].style.setProperty('--scale', '0');
+      }
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          for (var j = 0; j < fills.length; j += 1) {
+            var f = fills[j];
+            if (f.dataset.scale) f.style.setProperty('--scale', f.dataset.scale);
+          }
+        });
+      });
+    }
   }
 
   function renderNextWeek() {
@@ -732,6 +873,7 @@
       banner.textContent = '새 측정 주 ' + w.label + ' (' + w.start + ')가 나왔어요! 지난 방문(' + lastWeek + ') 이후 순위 변동 ' + movers.length + '건 · 저장해 둔 내 소비로 다시 계산했어요.';
     } else {
       banner.hidden = true;
+      banner.textContent = '';
     }
     if (w.start) storeSet(LS_WEEK, w.start);
 
@@ -838,7 +980,7 @@
           setBanner('ok', '새 측정 주 ' + snap.week.week_label + ' (' + snap.week.week_start + ') 반영했어요.', false);
         } else if (isStaleSnapshot(snap)) {
           state.mock = 'stale';
-          setBanner('stale', '(' + snap.week.week_label + ' · ' + snap.week.week_start + ') 기준으로 표시 중 — 새 측정 주가 아직 올라오지 않았어요.', true);
+          setBanner('stale', '(' + snap.week.week_label + ' · ' + snap.week.week_start + ') 기준으로 표시 중 · 새 측정 주가 아직 올라오지 않았어요.', true);
         }
         renderAll();
       })
@@ -874,6 +1016,7 @@
     var params = new URLSearchParams(window.location.search);
     state.mock = params.get('mock');
     document.addEventListener('click', onDocumentClick);
+    bindModal();
 
     if (!state.rules) {
       showFatal();
@@ -926,7 +1069,7 @@
     }
     if (state.mock === 'stale') {
       var w2 = weekMeta();
-      setBanner('stale', '(' + w2.prev + ') 기준으로 표시 중 — 최신 측정 주를 불러오지 못했어요.', true);
+      setBanner('stale', '(' + w2.prev + ') 기준으로 표시 중 · 최신 측정 주를 불러오지 못했어요.', true);
       renderAll();
       return;
     }
