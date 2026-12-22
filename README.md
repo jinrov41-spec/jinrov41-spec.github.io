@@ -47,6 +47,12 @@
 - **영어판 PDF 「Before You Ship: 7 Checks for an AI-Written Product Page」** ($7) — https://jinrov.gumroad.com/l/vkyevz
 - **맞춤 의뢰: 엑셀 품목코드 매칭** — https://www.latpeed.com/products/Z8pOP
 
+## 외주·의뢰 (크몽)
+
+- **거래처 엑셀 품목코드 매칭·오류 행 정리** (₩29,000) — https://kmong.com/gig/947111
+- **엑셀 자동화·설치 없는 업무 웹툴 제작** (₩39,000 · ₩99,000 · ₩199,000) — https://kmong.com/gig/957061
+- **AI 나레이션 쇼츠·릴스 숏폼 제작** (₩39,000 · ₩79,000 · ₩199,000) — https://kmong.com/gig/960752
+
 ## 무료 도구·기록
 
 - **AI 실습노트** — 직접 써 본 질문과 답을 원본에서 확인하는 방법: https://jinrov41-spec.github.io/ai-notes/
