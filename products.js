@@ -159,9 +159,65 @@ export const PRODUCTS = [
     }
   },
   {
+    id: 'rovy-budget-sub-kit',
+    group: 'lobby',
+    num: '04',
+    version: 'v1.0.0',
+    name: { en: 'Rovy’s 2027 Budget & Subscription Leak-Check Kit', ko: '2027 로비 가계부·구독 점검 키트' },
+    makerNote: {
+      en: 'Every January I lose track of where the money went and which subscriptions are quietly leaking. So Rovy built a budget and subscription check kit that does the math for you.',
+      ko: '1월만 되면 돈이 어디로 샜는지, 구독료가 얼마나 새는지 감이 안 와서 로비가 직접 계산해 주는 가계부·구독 점검 키트를 만들었습니다.'
+    },
+    description: {
+      en: 'Enter the yellow cells and the 5-sheet Excel works it out for you: a dashboard with 8 KPIs and 4 charts, a 500-row monthly ledger, a 30-row subscription leak sheet, and a 4-bucket account split with a 12-month savings projection — saving rate, fixed-cost ratio, and how much cancelling a subscription saves in a year. Plus a single-file offline HTML calculator and a 12-item monthly checklist that reacts as you check. All in one ZIP.',
+      ko: '노란 칸만 넣으면 저축률·고정비 비율·"해지하면 1년에 ○○원 절약!"이 자동 계산되는 엑셀 5시트(대시보드 KPI 8개·차트 4개, 500줄 월별 거래장부, 구독료 누수 점검표 30줄, 통장 쪼개기 4버킷·12개월 저축 프로젝션)와 로비가 반응하는 오프라인 HTML 계산기·월간 고정비 체크리스트 12개를 한 ZIP에 담았습니다.'
+    },
+    tags: [
+      { en: '5-sheet auto Excel · 4 charts', ko: '자동 계산 엑셀 5시트 · 차트 4개' },
+      { en: '30-row subscription leak sheet', ko: '구독료 누수 점검표 30줄' },
+      { en: 'Offline HTML calculator · 12-item checklist', ko: '오프라인 HTML 계산기 · 체크리스트 12개' }
+    ],
+    liveUrl: 'https://jinrov.gumroad.com/l/rovy-budget-sub-kit',
+    liveLabel: { en: 'View on Gumroad', ko: 'Gumroad 상품 페이지' },
+    preview: {
+      src: './assets/preview-rovy-budget-sub-kit.webp',
+      width: 640,
+      height: 400,
+      alt: {
+        en: 'Rovy’s 2027 Budget & Subscription Leak-Check Kit cover: the auto-calculating 5-sheet Excel dashboard beside the offline HTML subscription calculator.',
+        ko: '2027 로비 가계부·구독 점검 키트 소개 이미지. 자동 계산 엑셀 대시보드와 오프라인 HTML 구독료 계산기가 보입니다.'
+      }
+    },
+    summaryPrice: {
+      usd: { amount: '$4', from: false },
+      krw: { amount: '₩4,900', from: false }
+    },
+    checkout: {
+      usd: [
+        {
+          label: 'Gumroad ($4)',
+          url: 'https://jinrov.gumroad.com/l/rovy-budget-sub-kit',
+          primary: true
+        }
+      ],
+      krw: [
+        {
+          label: '크티 ₩4,900',
+          url: 'https://ctee.kr/item/store/135461',
+          primary: true
+        },
+        {
+          label: '래피드 ₩4,900',
+          url: 'https://www.latpeed.com/products/4ZorE',
+          primary: false
+        }
+      ]
+    }
+  },
+  {
     id: 'rulemint',
     group: 'archive',
-    num: '04',
+    num: '05',
     version: 'v1.0.1',
     name: { en: 'RuleMint', ko: 'RuleMint' },
     makerNote: {
@@ -223,7 +279,7 @@ export const PRODUCTS = [
   {
     id: 'orderdesk',
     group: 'archive',
-    num: '05',
+    num: '06',
     version: 'v0.1.1-rc10',
     name: { en: 'OrderDesk (발주데스크)', ko: '발주데스크 (OrderDesk)' },
     makerNote: {
@@ -275,7 +331,7 @@ export const PRODUCTS = [
   {
     id: 'launch-os',
     group: 'archive',
-    num: '06',
+    num: '07',
     version: 'v1.0.0',
     name: { en: 'Launch OS', ko: 'Launch OS' },
     makerNote: {

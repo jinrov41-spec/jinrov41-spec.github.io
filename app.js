@@ -27,9 +27,18 @@ const I18N = {
     playMeetingKind: '회의 비용 계산기',
     playMeetingName: '로비의 회의 비용 계산기',
     playMeetingDesc: '참석자 수와 직급별 시급(신입·대리·과장·팀장·임원 또는 직접 입력), 회의 시간(30분·1시간·2시간)만 넣으면 총 회의 비용과 1초당 태우는 돈, 커피·치킨·월세 환산, 로비의 팩폭 등급과 회의 줄이는 팁 3가지, 결과 카드 PNG 저장까지.',
+    playCardKind: '카드 혜택 계산기',
+    playCardName: '첫 카드 손익계산서',
+    playCardDesc: '첫 월급 받고 첫 신용카드를 만들기 직전, 전날 밤 내 소비로 직접 따져보는 카드 계산. GenRank 신용카드 8장에 내 월 소비를 넣으면 카드사 공식 약관 기준 1년 순혜택(혜택−연회비)과 내 소비 1위 카드를 계산합니다. (측정 주 2026-52 · 출처: GenRank.com)',
     playGo: '해보기 →',
     heroCta: '로비 놀이터부터 해보기', notesTitle: '어디가 불편했냐면',
-    toolsTitle: '만든 것 · 로비 스토어', toolsBody: '로비 시리즈 3종. 미리보기를 눌러 먼저 구경해 보세요.',
+    logsTitle: '개발일지 · 제작기',
+    logsBody: '직접 만들면서 부딪힌 것들, 삽질과 수정 과정을 그대로 남긴 글.',
+    logVelogTitle: '귀찮아서 연말정산·구독료 계산기 직접 만들었는데, 360px 폰에서 ‘추가’ 버튼이 가출함',
+    logVelogMeta: 'Velog · 한국어 · 360px 버그와 수정 코드, 수식 1,281개 검증 기록',
+    logDevtoTitle: 'I got tired of forgetting launch checks, so I built a zero-network HTML + Python tool (and broke my own linter count)',
+    logDevtoMeta: 'Dev.to · English · Launch OS 제작기 (zero-network HTML + Python)',
+    toolsTitle: '만든 것 · 로비 스토어', toolsBody: '로비 시리즈 4종. 미리보기를 눌러 먼저 구경해 보세요.',
     archiveTitle: '그 외 작업물 · Archive', archiveBody: 'RuleMint · 발주데스크 · Launch OS — 실무·개발 도구 모음',
     contactTitle: '또 하기 싫은 일이 있나요?',
     contactBody: '뭐가 제일 번거로운지 한마디 남겨주세요. 도구를 쓰다 막힌 것도 여기로 받습니다.',
@@ -94,6 +103,14 @@ const I18N = {
       desc: '12/31 전에 끝내는 2026년 귀속 연말정산 실전 키트입니다. 노란 칸 9개만 넣으면 한도·잔여·예상 추가 환급액이 자동 계산되는 엑셀 3시트, 체크할 때마다 로비가 반응하는 오프라인 HTML 체크리스트 22항목, 1월 간소화 누락 증빙 12개 체크표까지 ZIP 하나에 담았습니다.',
       tags: ['자동계산 엑셀 3시트', '오프라인 HTML 체크리스트 22항목', '1월 증빙서류 12개 체크표'],
       trial: 'Gumroad 상품 페이지'
+    },
+    'rovy-budget-sub-kit': {
+      kind: '가계부·구독 점검 키트 · 엑셀 5시트 + 오프라인 HTML',
+      title: '2027 로비 가계부·구독 점검 키트',
+      caption: '저축률·고정비 비율·연간 구독료 누수 자동 계산 · 차트 4개',
+      desc: '노란 칸만 넣으면 저축률·고정비 비율과 "해지하면 1년에 ○○원 절약!"이 자동 계산되는 엑셀 5시트(대시보드 KPI 8개·차트 4개, 500줄 월별 거래장부, 구독료 누수 점검표 30줄, 통장 쪼개기 4버킷·12개월 저축 프로젝션)와 로비가 반응하는 오프라인 HTML 계산기·월간 고정비 체크리스트 12개를 한 ZIP에 담았습니다.',
+      tags: ['자동 계산 엑셀 5시트 · 차트 4개', '구독료 누수 점검표 30줄', '오프라인 HTML 계산기 · 체크리스트 12개'],
+      trial: 'Gumroad 상품 페이지'
     }
   },
   en: {
@@ -122,9 +139,18 @@ const I18N = {
     playMeetingKind: 'Meeting cost calculator',
     playMeetingName: 'Rovy’s Meeting Cost Calculator',
     playMeetingDesc: 'Enter attendees, hourly rates and meeting length to see what the meeting is burning: total cost, cost per second, coffee / chicken / rent conversions, Rovy’s roast grade, 3 tips to shorten meetings, and a PNG result card. (Tool is in Korean)',
+    playCardKind: 'Credit card benefit calculator',
+    playCardName: 'First Card P&L Calculator',
+    playCardDesc: 'The night before your first credit card: put in your monthly spending and see the year’s net benefit (benefits − annual fee) for 8 cards from GenRank week 2026-52 under each card’s official terms, and which card wins on your spending. (Tool is in Korean · Source: GenRank.com)',
     playGo: 'Try it →',
     heroCta: 'Start in Rovy’s playground', notesTitle: 'What got in the way',
-    toolsTitle: 'Things I made · Rovy Store', toolsBody: 'Three Rovy releases. Open a preview to take a closer look.',
+    logsTitle: 'Maker logs · Build notes',
+    logsBody: 'Honest notes on what I built, what broke, and how I fixed it.',
+    logVelogTitle: 'I built my own year-end tax & subscription calculators — then the Add button ran away on a 360px phone',
+    logVelogMeta: 'Velog · Korean · the 360px bug, the fix code, and the 1,281-formula check',
+    logDevtoTitle: 'I got tired of forgetting launch checks, so I built a zero-network HTML + Python tool (and broke my own linter count)',
+    logDevtoMeta: 'Dev.to · English · How I built Launch OS (zero-network HTML + Python)',
+    toolsTitle: 'Things I made · Rovy Store', toolsBody: 'Four Rovy releases. Open a preview to take a closer look.',
     archiveTitle: 'More work · Archive', archiveBody: 'RuleMint · OrderDesk · Launch OS — practical and developer tools',
     contactTitle: 'What do you hate doing twice?',
     contactBody: 'Tell me which bit is a pain. If one of the tools gives you trouble, let me know here too.',
@@ -189,6 +215,14 @@ const I18N = {
       desc: 'A 2026 year-end tax kit to finish before December 31. A 3-sheet Excel auto-calculator (enter 9 yellow cells for limits, remaining room, and expected extra refund), a 22-item offline HTML checklist where Rovy reacts to every check, and a 12-item sheet of documents the January simplified service often misses — all in one ZIP.',
       tags: ['3-sheet auto-calculator Excel', '22-item offline HTML checklist', '12 January proof documents'],
       trial: 'View on Gumroad'
+    },
+    'rovy-budget-sub-kit': {
+      kind: 'Budget & subscription kit · 5-sheet Excel + offline HTML',
+      title: 'Rovy’s 2027 Budget & Subscription Leak-Check Kit',
+      caption: 'Saving rate · fixed-cost ratio · yearly subscription leak, auto-calculated',
+      desc: 'Enter the yellow cells and the 5-sheet Excel works it out for you: a dashboard with 8 KPIs and 4 charts, a 500-row monthly ledger, a 30-row subscription leak sheet, and a 4-bucket account split with a 12-month savings projection — saving rate, fixed-cost ratio, and how much cancelling a subscription saves in a year. Plus a single-file offline HTML calculator and a 12-item monthly checklist that reacts as you check. All in one ZIP.',
+      tags: ['5-sheet auto Excel · 4 charts', '30-row subscription leak sheet', 'Offline HTML calculator · 12-item checklist'],
+      trial: 'View on Gumroad'
     }
   }
 };
@@ -200,6 +234,8 @@ const CHECKOUT_TEXT = {
     '스탠다드 1PC ₩99,000 (크티)': 'Standard 1PC ₩99,000 (CTEE)',
     '크티 ₩3,900': 'CTEE ₩3,900',
     '크티 ₩2,900': 'CTEE ₩2,900',
+    '크티 ₩4,900': 'CTEE ₩4,900',
+    '래피드 ₩4,900': 'Latpeed ₩4,900',
   },
   ko: {
     'Team 15 Seats ($129)': 'Team 15석 ($129)',
