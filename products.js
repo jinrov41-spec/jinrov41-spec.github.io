@@ -275,9 +275,84 @@ export const PRODUCTS = [
     }
   },
   {
+    id: 'rovy-2027-life-bundle',
+    group: 'lobby',
+    num: '06',
+    version: 'v1.0.0',
+    name: { en: 'Rovy’s 2027 Life Kit Bundle (3 Kits)', ko: '2027 로비 생활 키트 3종 번들' },
+    makerNote: {
+      en: 'Year-end tax, a fresh budget, and wedding gift ledgers come back every January. So I packed all three kits into one ZIP at 28% off.',
+      ko: '연말정산·가계부·축의금 장부, 1월마다 돌아오는 세 가지를 한 번에 끝내도록 세 키트를 한 ZIP에 묶었습니다. 정가 13,700원에서 28% 할인.'
+    },
+    description: {
+      en: 'Three offline kits in one ZIP: the Year-End Tax D-10 kit (3-sheet Excel + 22-item HTML checklist), the 2027 Budget & Subscription Leak-Check kit (5-sheet Excel with 4 charts + offline HTML calculator), and the Wedding & Funeral Gift Ledger kit (5-sheet Excel with 2,940 formulas + offline HTML ledger). ₩9,900 · $8 (regular ₩13,700, 28% off).',
+      ko: '연말정산 D-10 키트(엑셀 3시트 + HTML 체크리스트 22), 가계부·구독 점검 키트(엑셀 5시트·차트 4개 + HTML 계산기), 축의금·경조사 장부 키트(엑셀 5시트·수식 2,940개 + HTML 장부)를 한 ZIP에 담았습니다. 9,900원 · $8 (정가 13,700원 · 28% 할인).'
+    },
+    note: {
+      en: 'Not auto-synced — for each kit, pick either Excel or HTML, whichever you prefer.',
+      ko: '자동 연동 아님 · 각 키트별 엑셀/HTML 중 편한 쪽 택1'
+    },
+    tags: [
+      { en: '3 kits · Excel 3 + offline HTML 3', ko: '3종 번들 · 엑셀 3 + 오프라인 HTML 3' },
+      { en: '28% off · ₩9,900 / $8', ko: '28% 할인 · 9,900원 / $8' },
+      { en: 'One ZIP · no install, no login', ko: '설치·로그인 없는 한 ZIP' }
+    ],
+    liveUrl: 'https://ctee.kr/item/store/136988',
+    liveLabel: { en: 'View on CTEE', ko: '크티 상품 페이지' },
+    preview: {
+      src: './assets/preview-rovy-life-bundle.webp',
+      width: 640,
+      height: 400,
+      alt: {
+        en: 'Rovy’s 2027 Life Kit Bundle cover: three kits for ₩9,900 in one ZIP, with the year-end tax, budget and gift ledger screens.',
+        ko: '2027 로비 생활 키트 3종 번들 소개 이미지. 연말정산·가계부·축의금 장부 세 키트를 9,900원 한 ZIP에 담은 표지입니다.'
+      }
+    },
+    summaryPrice: {
+      usd: { amount: '$8', from: false },
+      krw: { amount: '₩9,900', from: false }
+    },
+    checkout: {
+      usd: [
+        {
+          label: 'Gumroad ($8)',
+          url: 'https://jinrov.gumroad.com/l/rovy-2027-life-bundle',
+          primary: true
+        },
+        {
+          label: '크티 ₩9,900',
+          url: 'https://ctee.kr/item/store/136988',
+          primary: false
+        },
+        {
+          label: '래피드 ₩9,900',
+          url: 'https://www.latpeed.com/products/UkRKe',
+          primary: false
+        }
+      ],
+      krw: [
+        {
+          label: '크티 ₩9,900',
+          url: 'https://ctee.kr/item/store/136988',
+          primary: true
+        },
+        {
+          label: '래피드 ₩9,900',
+          url: 'https://www.latpeed.com/products/UkRKe',
+          primary: false
+        },
+        {
+          label: 'Gumroad $8',
+          url: 'https://jinrov.gumroad.com/l/rovy-2027-life-bundle',
+          primary: false
+        }
+      ]
+    }
+  },
+  {
     id: 'rulemint',
     group: 'archive',
-    num: '06',
+    num: '07',
     version: 'v1.0.1',
     name: { en: 'RuleMint', ko: 'RuleMint' },
     makerNote: {
@@ -339,7 +414,7 @@ export const PRODUCTS = [
   {
     id: 'orderdesk',
     group: 'archive',
-    num: '07',
+    num: '08',
     version: 'v0.1.1-rc10',
     name: { en: 'OrderDesk (발주데스크)', ko: '발주데스크 (OrderDesk)' },
     makerNote: {
@@ -391,7 +466,7 @@ export const PRODUCTS = [
   {
     id: 'launch-os',
     group: 'archive',
-    num: '08',
+    num: '09',
     version: 'v1.0.0',
     name: { en: 'Launch OS', ko: 'Launch OS' },
     makerNote: {
