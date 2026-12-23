@@ -215,9 +215,69 @@ export const PRODUCTS = [
     }
   },
   {
+    id: 'rovy-event-ledger-kit',
+    group: 'lobby',
+    num: '05',
+    version: 'v1.0.0',
+    name: { en: 'Rovy’s 2027 Wedding & Funeral Gift Ledger Kit', ko: '2027 로비 축의금·경조사 장부 키트' },
+    makerNote: {
+      en: 'Every time a wedding or a funeral came around, I had to dig through chat logs to remember how much I had given and received. So Rovy built a ledger that answers it from a single name.',
+      ko: '축의금·조의금은 누구한테 얼마 받았는지, 얼마 보냈는지 매번 뒤져야 해서 로비가 이름 하나로 3초에 확인하는 장부를 만들었습니다.'
+    },
+    description: {
+      en: 'One ZIP: a 5-sheet auto-calculating Excel (summary dashboard, 300 sent rows, 200 received rows, a name-by-name lookup sheet, and a guide; 2,940 formulas and 3 charts) plus a single-file offline HTML ledger with instant name search, CSV export/import, and a suggested-amount reference — type a name to see what you received, what you gave, the difference, and how much would be a good amount to give back. All sample names are fictional.',
+      ko: '이름 하나로 축의금을 3초에 확인하는 자동계산 엑셀 5시트(요약 대시보드·보낸 내역 300줄·받은 내역 200줄·이름별 주고받기 조회·사용 가이드, 수식 2,940개·차트 3개)와 오프라인 HTML 장부(이름 즉시 검색·CSV 내보내기/불러오기·받은 것 대비 보낼 적정선 참고)를 한 ZIP에 담았습니다. 이름을 넣으면 받은 금액·보낸 금액·차이와 보낼 적정선까지 바로 나옵니다.'
+    },
+    note: {
+      en: 'Excel and HTML do not auto-sync — pick whichever you prefer (CSV transfer).',
+      ko: '엑셀·HTML 자동 연동 아님 · 편한 쪽 택1'
+    },
+    tags: [
+      { en: '5-sheet auto Excel · 2,940 formulas', ko: '자동 계산 엑셀 5시트 · 수식 2,940개' },
+      { en: 'Name lookup · suggested amount', ko: '이름별 주고받기 조회 · 적정선 참고' },
+      { en: 'Offline HTML ledger · CSV backup', ko: '오프라인 HTML 장부 · CSV 백업' }
+    ],
+    liveUrl: 'https://jinrov.gumroad.com/l/rovy-event-ledger-kit',
+    liveLabel: { en: 'View on Gumroad', ko: 'Gumroad 상품 페이지' },
+    preview: {
+      src: './assets/preview-rovy-event-ledger-kit.webp',
+      width: 640,
+      height: 400,
+      alt: {
+        en: 'Rovy’s 2027 Wedding & Funeral Gift Ledger Kit cover: the auto-calculating Excel dashboard beside the offline HTML ledger lookup screen.',
+        ko: '2027 로비 축의금·경조사 장부 키트 소개 이미지. 자동 계산 엑셀 대시보드와 오프라인 HTML 장부 조회 화면이 보입니다.'
+      }
+    },
+    summaryPrice: {
+      usd: { amount: '$4', from: false },
+      krw: { amount: '₩4,900', from: false }
+    },
+    checkout: {
+      usd: [
+        {
+          label: 'Gumroad ($4)',
+          url: 'https://jinrov.gumroad.com/l/rovy-event-ledger-kit',
+          primary: true
+        }
+      ],
+      krw: [
+        {
+          label: '크티 ₩4,900',
+          url: 'https://ctee.kr/item/store/136163',
+          primary: true
+        },
+        {
+          label: '래피드 ₩4,900',
+          url: 'https://www.latpeed.com/products/X_v3J',
+          primary: false
+        }
+      ]
+    }
+  },
+  {
     id: 'rulemint',
     group: 'archive',
-    num: '05',
+    num: '06',
     version: 'v1.0.1',
     name: { en: 'RuleMint', ko: 'RuleMint' },
     makerNote: {
@@ -279,7 +339,7 @@ export const PRODUCTS = [
   {
     id: 'orderdesk',
     group: 'archive',
-    num: '06',
+    num: '07',
     version: 'v0.1.1-rc10',
     name: { en: 'OrderDesk (발주데스크)', ko: '발주데스크 (OrderDesk)' },
     makerNote: {
@@ -331,7 +391,7 @@ export const PRODUCTS = [
   {
     id: 'launch-os',
     group: 'archive',
-    num: '07',
+    num: '08',
     version: 'v1.0.0',
     name: { en: 'Launch OS', ko: 'Launch OS' },
     makerNote: {

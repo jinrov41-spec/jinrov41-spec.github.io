@@ -85,6 +85,8 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .product-description { max-width:46ch; word-break:keep-all; overflow-wrap:anywhere; }
 .product-tags { display:flex; flex-wrap:wrap; gap:3px 14px; margin-block-start:7px; color:var(--muted); font-size:.8rem; }
 .product-tags li + li::before { content:"·"; margin-inline-end:7px; }
+.product-note { margin-block-start:7px; font-size:.78rem; color:var(--muted); }
+.product-note::before { content:"※ "; }
 .product-actions { display:flex; flex-wrap:wrap; align-items:center; gap:0 15px; }
 .quiet-link { display:inline-flex; align-items:center; gap:5px; min-height:44px; font-size:.84rem; }
 .trial-link { color:var(--accent); font-weight:780; }

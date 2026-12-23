@@ -38,7 +38,7 @@ const I18N = {
     logVelogMeta: 'Velog · 한국어 · 360px 버그와 수정 코드, 수식 1,281개 검증 기록',
     logDevtoTitle: 'I got tired of forgetting launch checks, so I built a zero-network HTML + Python tool (and broke my own linter count)',
     logDevtoMeta: 'Dev.to · English · Launch OS 제작기 (zero-network HTML + Python)',
-    toolsTitle: '만든 것 · 로비 스토어', toolsBody: '로비 시리즈 4종. 미리보기를 눌러 먼저 구경해 보세요.',
+    toolsTitle: '만든 것 · 로비 스토어', toolsBody: '로비 시리즈 5종. 미리보기를 눌러 먼저 구경해 보세요.',
     archiveTitle: '그 외 작업물 · Archive', archiveBody: 'RuleMint · 발주데스크 · Launch OS — 실무·개발 도구 모음',
     contactTitle: '또 하기 싫은 일이 있나요?',
     contactBody: '뭐가 제일 번거로운지 한마디 남겨주세요. 도구를 쓰다 막힌 것도 여기로 받습니다.',
@@ -111,6 +111,15 @@ const I18N = {
       desc: '노란 칸만 넣으면 저축률·고정비 비율과 "해지하면 1년에 ○○원 절약!"이 자동 계산되는 엑셀 5시트(대시보드 KPI 8개·차트 4개, 500줄 월별 거래장부, 구독료 누수 점검표 30줄, 통장 쪼개기 4버킷·12개월 저축 프로젝션)와 로비가 반응하는 오프라인 HTML 계산기·월간 고정비 체크리스트 12개를 한 ZIP에 담았습니다.',
       tags: ['자동 계산 엑셀 5시트 · 차트 4개', '구독료 누수 점검표 30줄', '오프라인 HTML 계산기 · 체크리스트 12개'],
       trial: 'Gumroad 상품 페이지'
+    },
+    'rovy-event-ledger-kit': {
+      kind: '축의금·경조사 장부 키트 · 엑셀 5시트 + 오프라인 HTML',
+      title: '2027 로비 축의금·경조사 장부 키트',
+      caption: '이름 하나로 축의금 3초 확인 · 보낼 적정선 자동 참고',
+      desc: '이름 하나로 축의금을 3초에 확인하는 자동계산 엑셀 5시트(요약 대시보드·보낸 내역 300줄·받은 내역 200줄·이름별 주고받기 조회·사용 가이드, 수식 2,940개·차트 3개)와 오프라인 HTML 장부(이름 즉시 검색·CSV 내보내기/불러오기·받은 것 대비 보낼 적정선 참고)를 한 ZIP에 담았습니다. 이름을 넣으면 받은 금액·보낸 금액·차이와 보낼 적정선까지 바로 나옵니다.',
+      note: '엑셀·HTML 자동 연동 아님 · 편한 쪽 택1',
+      tags: ['자동 계산 엑셀 5시트 · 수식 2,940개', '이름별 주고받기 조회 · 적정선 참고', '오프라인 HTML 장부 · CSV 백업'],
+      trial: 'Gumroad 상품 페이지'
     }
   },
   en: {
@@ -150,7 +159,7 @@ const I18N = {
     logVelogMeta: 'Velog · Korean · the 360px bug, the fix code, and the 1,281-formula check',
     logDevtoTitle: 'I got tired of forgetting launch checks, so I built a zero-network HTML + Python tool (and broke my own linter count)',
     logDevtoMeta: 'Dev.to · English · How I built Launch OS (zero-network HTML + Python)',
-    toolsTitle: 'Things I made · Rovy Store', toolsBody: 'Four Rovy releases. Open a preview to take a closer look.',
+    toolsTitle: 'Things I made · Rovy Store', toolsBody: 'Five Rovy releases. Open a preview to take a closer look.',
     archiveTitle: 'More work · Archive', archiveBody: 'RuleMint · OrderDesk · Launch OS — practical and developer tools',
     contactTitle: 'What do you hate doing twice?',
     contactBody: 'Tell me which bit is a pain. If one of the tools gives you trouble, let me know here too.',
@@ -222,6 +231,15 @@ const I18N = {
       caption: 'Saving rate · fixed-cost ratio · yearly subscription leak, auto-calculated',
       desc: 'Enter the yellow cells and the 5-sheet Excel works it out for you: a dashboard with 8 KPIs and 4 charts, a 500-row monthly ledger, a 30-row subscription leak sheet, and a 4-bucket account split with a 12-month savings projection — saving rate, fixed-cost ratio, and how much cancelling a subscription saves in a year. Plus a single-file offline HTML calculator and a 12-item monthly checklist that reacts as you check. All in one ZIP.',
       tags: ['5-sheet auto Excel · 4 charts', '30-row subscription leak sheet', 'Offline HTML calculator · 12-item checklist'],
+      trial: 'View on Gumroad'
+    },
+    'rovy-event-ledger-kit': {
+      kind: 'Wedding & funeral ledger kit · 5-sheet Excel + offline HTML',
+      title: 'Rovy’s 2027 Wedding & Funeral Gift Ledger Kit',
+      caption: 'Look up a name in 3 seconds · suggested amount to give',
+      desc: 'One ZIP: a 5-sheet auto-calculating Excel (summary dashboard, 300 sent rows, 200 received rows, a name-by-name lookup sheet, and a guide; 2,940 formulas and 3 charts) plus a single-file offline HTML ledger with instant name search, CSV export/import, and a suggested-amount reference — type a name to see what you received, what you gave, the difference, and how much would be a good amount to give back.',
+      note: 'Excel and HTML do not auto-sync — pick whichever you prefer (CSV transfer).',
+      tags: ['5-sheet auto Excel · 2,940 formulas', 'Name lookup · suggested amount', 'Offline HTML ledger · CSV backup'],
       trial: 'View on Gumroad'
     }
   }
@@ -343,6 +361,7 @@ function renderProducts() {
     }
     const body = el('div', 'product-body');
     body.append(el('p', 'product-description', copy.desc), tags);
+    if (copy.note) body.append(el('p', 'product-note', copy.note));
     card.append(intro, body);
 
     const action = el('div', 'product-actions');

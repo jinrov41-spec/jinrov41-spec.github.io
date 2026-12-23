@@ -2,7 +2,7 @@
 
 귀찮아서, 못 믿겠어서, 직접 만든 도구와 기록을 모은 공식 허브입니다.
 
-허브는 **로비(Rovy) 중심**으로 구성됩니다. 상단에는 `🐾 로비의 무료 놀이터`와 `로비 스토어(01~04)`가 바로 이어지고, 실무·개발 도구(RuleMint·발주데스크·Launch OS)는 하단의 `그 외 작업물 · Archive`(기본 펼침, 접기 가능)에 모여 있습니다.
+허브는 **로비(Rovy) 중심**으로 구성됩니다. 상단에는 `🐾 로비의 무료 놀이터`와 `로비 스토어(01~05)`가 바로 이어지고, 실무·개발 도구(RuleMint·발주데스크·Launch OS)는 하단의 `그 외 작업물 · Archive`(기본 펼침, 접기 가능)에 모여 있습니다.
 
 - 공개 페이지: https://jinrov41-spec.github.io/
 - 이메일: jinrov72@gmail.com
@@ -18,7 +18,7 @@
 - **첫 카드 손익계산서** — 첫 월급 받고 첫 신용카드를 만들기 직전, 전날 밤 내 소비로 직접 따져보는 카드 손익 계산. GenRank 신용카드 8장에 내 월 소비를 넣으면 카드사 공식 약관 기준 1년 순혜택(혜택−연회비)과 내 소비 1위 카드를 계산(발급 링크·수수료 없음·브라우저 안에서만 계산): https://jinrov41-spec.github.io/tools/first-card-calc/
   - 일곱 도구 모두 설치·가입·외부 전송 없이 브라우저에서만 동작하며, 하단에서 YouTube @jinrov72 (https://www.youtube.com/@jinrov72)와 AI 자격증 상담소 (https://jinrov41-spec.github.io/ai-cert-counselor/)로 연결됩니다.
 
-## 만든 것 · 로비 스토어 (01~04)
+## 만든 것 · 로비 스토어 (01~05)
 
 - **01 · 2027 로비의 새해 루틴·습관 트래커** (v1.0.0, 크티 ₩3,900 / Gumroad $3) — 설치·가입 없는 단일 HTML 파일로 여는 2027년 루틴·습관 트래커입니다. 오늘의 체크리스트와 연속 달성, 2027년 365일 잔디 히트맵, 달성률에 따라 바뀌는 로비 표정 5종, 주간·월간 인증샷 PNG 카드, JSON·CSV 백업을 담았습니다.
   - 크티(₩3,900): https://ctee.kr/item/store/131476 · Gumroad($3): https://jinrov.gumroad.com/l/rovy-2027-routine
@@ -28,19 +28,21 @@
   - 크티(₩3,900): https://ctee.kr/item/store/132351 · Gumroad($3): https://jinrov.gumroad.com/l/rovy-yearend-kit
 - **04 · 2027 로비 가계부·구독 점검 키트** (v1.0.0, 크티·래피드 ₩4,900 / Gumroad $4) — 노란 칸만 넣으면 저축률·고정비 비율·"해지하면 1년에 ○○원 절약!"이 자동 계산되는 엑셀 5시트(대시보드 KPI 8개·차트 4개, 500줄 월별 거래장부, 구독료 누수 점검표 30줄, 통장 쪼개기 4버킷·12개월 저축 프로젝션)와 로비가 반응하는 오프라인 HTML 계산기·월간 고정비 체크리스트 12개를 한 ZIP에 담았습니다.
   - 크티(₩4,900): https://ctee.kr/item/store/135461 · 래피드(₩4,900): https://www.latpeed.com/products/4ZorE · Gumroad($4): https://jinrov.gumroad.com/l/rovy-budget-sub-kit
+- **05 · 2027 로비 축의금·경조사 장부 키트** (v1.0.0, 크티·래피드 ₩4,900 / Gumroad $4) — 이름 하나로 축의금을 3초에 확인하는 자동계산 엑셀 5시트(요약 대시보드·보낸 내역 300줄·받은 내역 200줄·이름별 주고받기 조회·사용 가이드, 수식 2,940개·차트 3개)와 오프라인 HTML 장부(이름 즉시 검색·CSV 내보내기/불러오기·받은 것 대비 보낼 적정선 참고)를 한 ZIP에 담았습니다. ※ 엑셀·HTML 자동 연동 아님 · 편한 쪽 택1.
+  - 크티(₩4,900): https://ctee.kr/item/store/136163 · 래피드(₩4,900): https://www.latpeed.com/products/X_v3J · Gumroad($4): https://jinrov.gumroad.com/l/rovy-event-ledger-kit
 
-## 그 외 작업물 · Archive (05~07, 하단 · 기본 펼침)
+## 그 외 작업물 · Archive (06~08, 하단 · 기본 펼침)
 
-- **05 · RuleMint** (v1.0.1) — CLAUDE.md, AGENTS.md, .cursor/rules, SKILL.md, mcp.json을 브라우저 안에서만 검사하는 AI 에이전트 보안·토큰 점검 도구입니다. 단일 YAML로 6개 AI 도구 규칙을 컴파일합니다.
+- **06 · RuleMint** (v1.0.1) — CLAUDE.md, AGENTS.md, .cursor/rules, SKILL.md, mcp.json을 브라우저 안에서만 검사하는 AI 에이전트 보안·토큰 점검 도구입니다. 단일 YAML로 6개 AI 도구 규칙을 컴파일합니다.
   - 무료 워크벤치: https://rulemint.vercel.app/
   - GitHub Pages 미러: https://jinrov41-spec.github.io/rulemint/
   - 저장소: https://github.com/jinrov41-spec/rulemint
   - 구매: Pro $39 1회 결제 (크티 ₩49,000 https://ctee.kr/item/store/125200) · Team $129 (크티 ₩149,000 https://ctee.kr/item/store/125204)
-- **06 · 발주데스크 (OrderDesk)** (v0.1.1-rc.10) — 거래처 발주서 엑셀을 검수하고 거래명세서 PDF·정리 엑셀을 PC 오프라인에서 발행하는 Windows 11 도구입니다.
+- **07 · 발주데스크 (OrderDesk)** (v0.1.1-rc.10) — 거래처 발주서 엑셀을 검수하고 거래명세서 PDF·정리 엑셀을 PC 오프라인에서 발행하는 Windows 11 도구입니다.
   - 무료 브라우저 체험: https://jinrov41-spec.github.io/Revenue72/#sandbox
   - 저장소·안내 페이지: https://github.com/jinrov41-spec/Revenue72
   - 구매: 스탠다드 1PC ₩99,000 (크티 https://ctee.kr/item/store/125127)
-- **07 · Launch OS** (v1.0.0, $29) — 디지털 상품을 올리기 전 20분 점검용 오프라인 툴킷입니다. Gumroad 수수료·한국 정산 계산기, 가격 사다리, 24개 체크리스트, 7일 플랜, 위험 문구 검사기, Python CLI, Claude Code 스킬을 담았습니다.
+- **08 · Launch OS** (v1.0.0, $29) — 디지털 상품을 올리기 전 20분 점검용 오프라인 툴킷입니다. Gumroad 수수료·한국 정산 계산기, 가격 사다리, 24개 체크리스트, 7일 플랜, 위험 문구 검사기, Python CLI, Claude Code 스킬을 담았습니다.
   - https://jinrov.gumroad.com/l/launch-os
 
 ## 다운로드 자료
@@ -80,15 +82,16 @@
 
 ## English
 
-**Jinrov Workshop** is the public hub for local-first tools built by a Korean indie maker. The hub leads with **Rovy**: the free `🐾 Rovy’s Free Playground`, then the `Rovy Store (01–04)`; practical and developer tools (RuleMint, OrderDesk, Launch OS) sit in a compact, expanded-by-default `More work · Archive` section below.
+**Jinrov Workshop** is the public hub for local-first tools built by a Korean indie maker. The hub leads with **Rovy**: the free `🐾 Rovy’s Free Playground`, then the `Rovy Store (01–05)`; practical and developer tools (RuleMint, OrderDesk, Launch OS) sit in a compact, expanded-by-default `More work · Archive` section below.
 
 - **Rovy’s 2027 New Year Routine & Habit Tracker** (01, v1.0.0, ₩3,900 / $3) — Single offline HTML file for 2027 routines and habits: daily checklist and streaks, 365-day grass heatmap, 5 reactive Rovy poses, weekly/monthly PNG proof cards, and JSON/CSV backups. https://jinrov.gumroad.com/l/rovy-2027-routine ($3) · https://ctee.kr/item/store/131476 (₩3,900)
 - **Rovy Pixel Wallpaper & Sticker Pack** (02, v1.0.0, ₩2,900 / $2) — 18 PNGs in one ZIP: 6 high-resolution wallpapers (3 mobile 9:16, 3 desktop 16:9) and 12 transparent PNG stickers with white die-cut borders. https://jinrov.gumroad.com/l/rovy-wallpaper-sticker-pack ($2) · https://ctee.kr/item/store/131625 (₩2,900)
 - **Rovy’s Year-End Tax D-10 Kit (2026 tax year)** (03, v1.0.0, ₩3,900 / $3) — One ZIP: a 3-sheet Excel auto-calculator (9 yellow cells for limits, remaining room, and expected extra refund), a 22-item offline HTML checklist where Rovy reacts to every check, and a 12-item January proof-document sheet. https://jinrov.gumroad.com/l/rovy-yearend-kit ($3) · https://ctee.kr/item/store/132351 (₩3,900)
 - **Rovy’s 2027 Budget & Subscription Leak-Check Kit** (04, v1.0.0, ₩4,900 / $4) — A 5-sheet auto-calculating Excel (dashboard 8 KPIs + 4 charts, 500-row monthly ledger, 30-row subscription leak sheet, 4-bucket split with a 12-month savings projection) plus a single-file offline HTML calculator and 12-item monthly checklist. https://jinrov.gumroad.com/l/rovy-budget-sub-kit ($4) · https://ctee.kr/item/store/135461 (₩4,900) · https://www.latpeed.com/products/4ZorE (₩4,900)
-- **RuleMint** (05, v1.0.1) — AI agent security auditor, token profiler, and 6-tool rule compiler. Free browser workbench: https://rulemint.vercel.app/ · Pro $39 one-time, Team $129.
-- **OrderDesk (발주데스크)** (06, v0.1.1-rc.10) — Offline Windows app that audits supplier Excel orders and publishes transaction statement PDFs and summary workbooks. Free browser trial: https://jinrov41-spec.github.io/Revenue72/#sandbox · Standard 1 PC plan ₩99,000.
-- **Launch OS** (07, v1.0.0, $29) — Offline pre-launch toolkit for digital products: fee and payout calculator, price ladder, 24-item checklist, 7-day plan, claims linter, Python CLI, and Claude Code skills. https://jinrov.gumroad.com/l/launch-os
+- **Rovy’s 2027 Wedding & Funeral Gift Ledger Kit** (05, v1.0.0, ₩4,900 / $4) — 5-sheet auto-calculating Excel (dashboard, 300 sent rows, 200 received rows, name-by-name lookup, guide; 2,940 formulas, 3 charts) plus an offline HTML ledger with instant name search, CSV export/import and a suggested-amount reference. Excel and HTML do not auto-sync — pick whichever you prefer. https://jinrov.gumroad.com/l/rovy-event-ledger-kit ($4) · https://ctee.kr/item/store/136163 (₩4,900) · https://www.latpeed.com/products/X_v3J (₩4,900)
+- **RuleMint** (06, v1.0.1) — AI agent security auditor, token profiler, and 6-tool rule compiler. Free browser workbench: https://rulemint.vercel.app/ · Pro $39 one-time, Team $129.
+- **OrderDesk (발주데스크)** (07, v0.1.1-rc.10) — Offline Windows app that audits supplier Excel orders and publishes transaction statement PDFs and summary workbooks. Free browser trial: https://jinrov41-spec.github.io/Revenue72/#sandbox · Standard 1 PC plan ₩99,000.
+- **Launch OS** (08, v1.0.0, $29) — Offline pre-launch toolkit for digital products: fee and payout calculator, price ladder, 24-item checklist, 7-day plan, claims linter, Python CLI, and Claude Code skills. https://jinrov.gumroad.com/l/launch-os
 - Free playground (tools in Korean, link to YouTube @jinrov72): Real Hourly Wage Roast Calculator (https://jinrov41-spec.github.io/tools/real-hourly/), Rovy’s Daily Roast Fortune (https://jinrov41-spec.github.io/tools/rovy-fortune/), Rovy’s Year-End Tax Refund D-10 Calculator (https://jinrov41-spec.github.io/tools/rovy-yearend/), Rovy’s Subscription Leak Detector (https://jinrov41-spec.github.io/tools/rovy-subleak/), Rovy’s AI Taste Match (https://jinrov41-spec.github.io/tools/rovy-ai-match/), Rovy’s Meeting Cost Calculator (https://jinrov41-spec.github.io/tools/rovy-meeting-cost/), First Card P&L Calculator (https://jinrov41-spec.github.io/tools/first-card-calc/).
 - Maker logs: Velog (Korean, https://velog.io/@jinrov72/%EA%B7%80%EC%B0%AE%EC%95%84%EC%84%9C-%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0%EA%B5%AC%EB%8F%85%EB%A3%8C-%EA%B3%84%EC%82%B0%EA%B8%B0-%EC%A7%81%EC%A0%91-%EB%A7%8C%EB%93%A4%EC%97%88%EB%8A%94%EB%8D%B0-360px-%ED%8F%B0%EC%97%90%EC%84%9C-%EC%B6%94%EA%B0%80-%EB%B2%84%ED%8A%BC%EC%9D%B4-%EA%B0%80%EC%B6%9C%ED%95%A8) · Dev.to (English, https://dev.to/jinrov72/i-got-tired-of-forgetting-launch-checks-so-i-built-a-zero-network-html-python-tool-and-broke-my-hib).
 - Free tools & notes: AI Practice Notes (https://jinrov41-spec.github.io/ai-notes/), Jelly Price Calculator (https://jinrov41-spec.github.io/tools/jelly-calculator/).
