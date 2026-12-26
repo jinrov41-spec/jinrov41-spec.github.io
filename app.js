@@ -15,9 +15,9 @@ const I18N = {
     playFortuneKind: '오늘의 운세',
     playFortuneName: '로비의 오늘의 팩폭 운세',
     playFortuneDesc: '닉네임·생일·오늘 기분만 찍으면 오늘의 한 줄 팩폭, 재물운·직장/학업운·인간관계운, 피해야 할 유형, 행운템, 부자 될 확률까지.',
-    playYearendKind: '연말정산 D-10 계산기',
-    playYearendName: '로비의 연말정산 D-10 더 돌려받기 계산기',
-    playYearendDesc: '총급여·연금저축·IRP·카드·월세·고향사랑기부금만 넣으면 남은 10일 더 돌려받을 돈과 오늘 할 일 3가지, 로비 세무사 팩폭 등급 카드 저장까지.',
+    playYearendKind: '연말정산 마감 전 계산기',
+    playYearendName: '로비의 연말정산 마감 전 더 돌려받기 계산기',
+    playYearendDesc: '총급여·연금저축·IRP·카드·월세·고향사랑기부금만 넣으면 12월 31일까지 더 돌려받을 돈과 오늘 할 일 3가지, 로비 세무사 팩폭 등급 카드 저장까지.',
     playSubleakKind: '구독료 누수 탐지기',
     playSubleakName: '로비의 구독료 누수 탐지기',
     playSubleakDesc: '넷플릭스·유튜브 프리미엄·멜론·ChatGPT·쿠팡 와우 같은 구독을 고르고 사용 빈도만 1탭으로 찍으면 월 구독료, 1년에 새는 돈, 치킨·해외항공권 환산, 탐정 로비의 팩폭 등급과 오늘 해지할 TOP 3, 결과 카드 PNG 저장까지.',
@@ -155,9 +155,9 @@ const I18N = {
     playFortuneKind: 'Fortune of the day',
     playFortuneName: 'Rovy’s Daily Roast Fortune',
     playFortuneDesc: 'Pick a nickname, birthday and today’s mood for a one-line roast, wealth / work / social scores, a type to avoid, a lucky item, and your odds of getting rich.',
-    playYearendKind: 'Year-end tax refund D-10 calculator',
-    playYearendName: 'Rovy’s Year-End Tax Refund D-10 Calculator',
-    playYearendDesc: 'Enter gross salary, pension savings · IRP, card spending, monthly rent and hometown donation to see how much more you can get back in the last 10 days, 3 things to do today, and Rovy’s tax-roast grade with a PNG result card.',
+    playYearendKind: 'Year-end tax refund calculator',
+    playYearendName: 'Rovy’s Year-End Tax Refund Calculator',
+    playYearendDesc: 'Enter gross salary, pension savings · IRP, card spending, monthly rent and hometown donation to see how much more you can get back before December 31, 3 things to do today, and Rovy’s tax-roast grade with a PNG result card.',
     playSubleakKind: 'Subscription leak detector',
     playSubleakName: 'Rovy’s Subscription Leak Detector',
     playSubleakDesc: 'Pick subscriptions like Netflix, YouTube Premium, Melon, ChatGPT or Coupang Wow and tap how often you use each. See your monthly total, the money leaking each year, chicken and flight-ticket conversions, detective Rovy’s roast grade, today’s top 3 to cancel, and a PNG result card.',
@@ -319,6 +319,18 @@ function el(tag, className = '', text) {
   return node;
 }
 
+function addUtm(url, source, medium, campaign) {
+  try {
+    const u = new URL(url);
+    u.searchParams.set('utm_source', source);
+    u.searchParams.set('utm_medium', medium);
+    u.searchParams.set('utm_campaign', campaign);
+    return u.toString();
+  } catch (_) {
+    return url;
+  }
+}
+
 function shopKey(url) {
   try {
     const host = new URL(url).hostname.replace(/^www\./, '');
@@ -421,33 +433,46 @@ function renderProducts() {
     card.append(intro, body);
 
     const action = el('div', 'product-actions');
-    action.append(externalLink(product.liveUrl, 'quiet-link trial-link', copy.trial, '↗', groupSlug + '/' + product.id + '/view'));
+    // Store kits: the first button is the primary checkout for the current language/currency
+    // (ko + KRW -> CTEE in won, not Gumroad in USD). Archive keeps its free-trial button.
+    const checkoutList = product.checkout[state.currency] || [];
+    const paid = archive ? null : (checkoutList.find(item => item.primary) || checkoutList[0]);
+    const mainHref = paid
+      ? addUtm(paid.url, 'hub_store', 'card_main', product.id)
+      : addUtm(product.liveUrl, 'hub_store', archive ? 'archive_card' : 'card_view', product.id);
+    const mainLabel = paid
+      ? (state.lang === 'ko' ? '바로 받기 · ' : 'Buy · ') + (CHECKOUT_TEXT[state.lang][paid.label] || paid.label)
+      : copy.trial;
+    action.append(externalLink(mainHref, 'quiet-link trial-link', mainLabel, '↗', groupSlug + '/' + product.id + '/view'));
     if (product.repoUrl) action.append(externalLink(product.repoUrl, 'quiet-link', product.id === 'orderdesk' ? dict.project : dict.code, '↗', 'archive/' + product.id + '/code'));
     body.append(action);
 
-    const options = el('details', 'purchase');
-    options.dataset.product = product.id;
-    options.open = openProducts.has(product.id);
-    const summary = el('summary', 'purchase-summary');
-    const summaryLabel = el('span', 'purchase-label');
-    summaryLabel.append(el('span', '', dict.purchase + ' · '));
-    const summaryPrice = product.summaryPrice[state.currency];
-    summaryLabel.append(el('span', 'purchase-price', summaryPrice.from ? dict.priceFrom.replace('{price}', summaryPrice.amount) : summaryPrice.amount));
-    summary.append(summaryLabel);
-    const plus = el('span', 'summary-icon');
-    plus.setAttribute('aria-hidden', 'true');
-    summary.append(plus);
-    options.append(summary);
-    if (product.id === 'orderdesk' && state.currency === 'usd') options.append(el('p', 'currency-note', dict.krwNotice));
-    if (product.id === 'launch-os' && state.currency === 'krw') options.append(el('p', 'currency-note', dict.usdNotice));
-    const list = el('ul', 'purchase-list');
-    for (const item of product.checkout[state.currency]) {
-      const li = el('li');
-      li.append(externalLink(item.url, 'purchase-link', CHECKOUT_TEXT[state.lang][item.label] || item.label, '↗', groupSlug + '/' + product.id + '/' + shopKey(item.url)));
-      list.append(li);
+    const optionItems = checkoutList.filter(item => item !== paid);
+    if (optionItems.length) {
+      const options = el('details', 'purchase');
+      options.dataset.product = product.id;
+      options.open = openProducts.has(product.id);
+      const summary = el('summary', 'purchase-summary');
+      const summaryLabel = el('span', 'purchase-label');
+      summaryLabel.append(el('span', '', dict.purchase + ' · '));
+      const summaryPrice = product.summaryPrice[state.currency];
+      summaryLabel.append(el('span', 'purchase-price', summaryPrice.from ? dict.priceFrom.replace('{price}', summaryPrice.amount) : summaryPrice.amount));
+      summary.append(summaryLabel);
+      const plus = el('span', 'summary-icon');
+      plus.setAttribute('aria-hidden', 'true');
+      summary.append(plus);
+      options.append(summary);
+      if (product.id === 'orderdesk' && state.currency === 'usd') options.append(el('p', 'currency-note', dict.krwNotice));
+      if (product.id === 'launch-os' && state.currency === 'krw') options.append(el('p', 'currency-note', dict.usdNotice));
+      const list = el('ul', 'purchase-list');
+      for (const item of optionItems) {
+        const li = el('li');
+        li.append(externalLink(addUtm(item.url, 'hub_store', 'purchase_option', product.id), 'purchase-link', CHECKOUT_TEXT[state.lang][item.label] || item.label, '↗', groupSlug + '/' + product.id + '/' + shopKey(item.url)));
+        list.append(li);
+      }
+      options.append(list);
+      body.append(options);
     }
-    options.append(list);
-    body.append(options);
     if (archive) nextArchive.append(card);
     else next.append(card);
   }

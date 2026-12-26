@@ -238,7 +238,7 @@ details.formula[open] summary::before{content:"−"}
       </div>
       <div class="upsell" id="kitUpsell">
         <span class="upsell-tag">유료 키트</span>
-        <a class="upsell-btn" id="kitUpsellLink" href="https://www.latpeed.com/products/4ZorE?utm_source=hub_tool&amp;utm_medium=result_upsell&amp;utm_campaign=budget-sub-kit" target="_blank" rel="noopener noreferrer" data-goatcounter-click="result-upsell/budget-sub-kit">
+        <a class="upsell-btn" id="kitUpsellLink" href="https://ctee.kr/item/store/135461?utm_source=hub_tool&amp;utm_medium=result_upsell&amp;utm_campaign=budget-sub-kit" target="_blank" rel="noopener noreferrer" data-goatcounter-click="result-upsell/budget-sub-kit">
           <span class="upsell-txt"><span class="upsell-long">2027 가계부·구독 점검 키트로 챙기기</span><span class="upsell-short">2027 가계부 키트로 챙기기</span> <span class="upsell-arrow" aria-hidden="true">→</span></span>
           <span class="upsell-price">4,900원</span>
         </a>
@@ -1034,6 +1034,23 @@ details.formula[open] summary::before{content:"−"}
   renderChips();
   renderList();
   update();
+})();
+</script>
+
+<!-- 들어온 utm_* (블로그·유튜브 등)를 업셀 링크로 그대로 넘김 (gc-tool.js는 utm_*만 전송) -->
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var src = q.get('utm_source');
+  if (!src) return;
+  document.querySelectorAll('a#kitUpsellLink, a[data-keep-utm]').forEach(function (a) {
+    var u = new URL(a.href);
+    u.searchParams.set('utm_source', src);
+    u.searchParams.set('utm_medium', q.get('utm_medium') || u.searchParams.get('utm_medium') || 'result_upsell');
+    var c = q.get('utm_campaign') || u.searchParams.get('utm_campaign');
+    if (c) u.searchParams.set('utm_campaign', c);
+    a.href = u.toString();
+  });
 })();
 </script>
 </body>
