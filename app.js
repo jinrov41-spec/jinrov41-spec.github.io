@@ -319,11 +319,26 @@ function el(tag, className = '', text) {
   return node;
 }
 
-function externalLink(href, className, text, arrow = '↗') {
+function shopKey(url) {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    if (host.includes('gumroad')) return 'gumroad';
+    if (host.includes('ctee')) return 'ctee';
+    if (host.includes('latpeed')) return 'latpeed';
+    if (host.includes('polar')) return 'polar';
+    if (host.includes('kmong')) return 'kmong';
+    return host.split('.')[0] || 'link';
+  } catch (_) {
+    return 'link';
+  }
+}
+
+function externalLink(href, className, text, arrow = '↗', clickSlug = '') {
   const a = el('a', className);
   a.href = href;
   a.target = '_blank';
   a.rel = 'noopener noreferrer';
+  if (clickSlug) a.dataset.goatcounterClick = clickSlug;
   a.append(el('span', '', text));
   if (arrow) {
     const glyph = el('span', 'arrow', arrow);
@@ -367,6 +382,7 @@ function renderProducts() {
     const copy = dict[product.id];
     if (!copy) continue;
     const archive = product.group === 'archive';
+    const groupSlug = archive ? 'archive' : 'store';
     const card = el('article', archive ? 'product product--archive' : 'product');
     card.setAttribute('aria-labelledby', 'product-' + product.id);
 
@@ -405,8 +421,8 @@ function renderProducts() {
     card.append(intro, body);
 
     const action = el('div', 'product-actions');
-    action.append(externalLink(product.liveUrl, 'quiet-link trial-link', copy.trial));
-    if (product.repoUrl) action.append(externalLink(product.repoUrl, 'quiet-link', product.id === 'orderdesk' ? dict.project : dict.code));
+    action.append(externalLink(product.liveUrl, 'quiet-link trial-link', copy.trial, '↗', groupSlug + '/' + product.id + '/view'));
+    if (product.repoUrl) action.append(externalLink(product.repoUrl, 'quiet-link', product.id === 'orderdesk' ? dict.project : dict.code, '↗', 'archive/' + product.id + '/code'));
     body.append(action);
 
     const options = el('details', 'purchase');
@@ -427,7 +443,7 @@ function renderProducts() {
     const list = el('ul', 'purchase-list');
     for (const item of product.checkout[state.currency]) {
       const li = el('li');
-      li.append(externalLink(item.url, 'purchase-link', CHECKOUT_TEXT[state.lang][item.label] || item.label));
+      li.append(externalLink(item.url, 'purchase-link', CHECKOUT_TEXT[state.lang][item.label] || item.label, '↗', groupSlug + '/' + product.id + '/' + shopKey(item.url)));
       list.append(li);
     }
     options.append(list);
@@ -437,6 +453,10 @@ function renderProducts() {
   }
   grid.replaceChildren(next);
   archiveGrid.replaceChildren(nextArchive);
+  // Re-bind data-goatcounter-click on links rendered after count.js first ran.
+  if (window.goatcounter && typeof window.goatcounter.bind_events === 'function') {
+    window.goatcounter.bind_events();
+  }
 }
 
 function update() {
