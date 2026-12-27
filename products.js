@@ -112,7 +112,7 @@ export const PRODUCTS = [
     group: 'lobby',
     num: '03',
     version: 'v1.0.0',
-    name: { en: 'Rovy’s Year-End Tax D-10 Kit (2026)', ko: '로비의 연말정산 D-10 실전 체크리스트 & 자동계산 엑셀' },
+    name: { en: 'Rovy’s Year-End Tax Kit (2026)', ko: '로비의 연말정산 실전 체크리스트 & 자동계산 엑셀 (2026년 귀속)' },
     makerNote: {
       en: 'Year-end tax refunds are decided by what you do before December 31. So Rovy made a kit that shows the exact won amount still on the table.',
       ko: '연말정산은 12월 31일 전에 뭘 하느냐로 금액이 갈려서, 얼마가 달라지는지 숫자로 보여주는 키트를 만들었습니다.'
@@ -133,8 +133,8 @@ export const PRODUCTS = [
       width: 640,
       height: 400,
       alt: {
-        en: 'Rovy’s Year-End Tax D-10 Kit cover showing the auto-calculator Excel sheet beside the offline HTML checklist.',
-        ko: '로비의 연말정산 D-10 실전 키트 소개 이미지. 자동계산 엑셀 시트와 오프라인 HTML 체크리스트가 보입니다.'
+        en: 'Rovy’s Year-End Tax Kit cover showing the auto-calculator Excel sheet beside the offline HTML checklist.',
+        ko: '로비의 연말정산 실전 키트 소개 이미지. 자동계산 엑셀 시트와 오프라인 HTML 체크리스트가 보입니다.'
       }
     },
     summaryPrice: {
@@ -285,8 +285,8 @@ export const PRODUCTS = [
       ko: '연말정산·가계부·축의금 장부, 1월마다 돌아오는 세 가지를 한 번에 끝내도록 세 키트를 한 ZIP에 묶었습니다. 정가 13,700원에서 28% 할인.'
     },
     description: {
-      en: 'Three offline kits in one ZIP: the Year-End Tax D-10 kit (3-sheet Excel + 22-item HTML checklist), the 2027 Budget & Subscription Leak-Check kit (5-sheet Excel with 4 charts + offline HTML calculator), and the Wedding & Funeral Gift Ledger kit (5-sheet Excel with 2,940 formulas + offline HTML ledger). ₩9,900 · $8 (regular ₩13,700, 28% off).',
-      ko: '연말정산 D-10 키트(엑셀 3시트 + HTML 체크리스트 22), 가계부·구독 점검 키트(엑셀 5시트·차트 4개 + HTML 계산기), 축의금·경조사 장부 키트(엑셀 5시트·수식 2,940개 + HTML 장부)를 한 ZIP에 담았습니다. 9,900원 · $8 (정가 13,700원 · 28% 할인).'
+      en: 'Three offline kits in one ZIP: the Year-End Tax kit (3-sheet Excel + 22-item HTML checklist), the 2027 Budget & Subscription Leak-Check kit (5-sheet Excel with 4 charts + offline HTML calculator), and the Wedding & Funeral Gift Ledger kit (5-sheet Excel with 2,940 formulas + offline HTML ledger). ₩9,900 · $8 (regular ₩13,700, 28% off).',
+      ko: '연말정산 실전 키트(엑셀 3시트 + HTML 체크리스트 22), 가계부·구독 점검 키트(엑셀 5시트·차트 4개 + HTML 계산기), 축의금·경조사 장부 키트(엑셀 5시트·수식 2,940개 + HTML 장부)를 한 ZIP에 담았습니다. 9,900원 · $8 (정가 13,700원 · 28% 할인).'
     },
     note: {
       en: 'Not auto-synced — for each kit, pick either Excel or HTML, whichever you prefer.',

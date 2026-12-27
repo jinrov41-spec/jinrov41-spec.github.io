@@ -108,7 +108,7 @@ const I18N = {
     },
     'rovy-yearend-kit': {
       kind: '연말정산 실전 키트 · 엑셀 3시트 + 오프라인 HTML',
-      title: '로비의 연말정산 D-10 실전 체크리스트 & 자동계산 엑셀',
+      title: '로비의 연말정산 실전 체크리스트 & 자동계산 엑셀 (2026년 귀속)',
       caption: '12/31 전 체크 · 1월 증빙서류 · 예상 추가 환급액 자동 계산',
       desc: '12/31 전에 끝내는 2026년 귀속 연말정산 실전 키트입니다. 노란 칸 9개만 넣으면 한도·잔여·예상 추가 환급액이 자동 계산되는 엑셀 3시트, 체크할 때마다 로비가 반응하는 오프라인 HTML 체크리스트 22항목, 1월 간소화 누락 증빙 12개 체크표까지 ZIP 하나에 담았습니다.',
       tags: ['자동계산 엑셀 3시트', '오프라인 HTML 체크리스트 22항목', '1월 증빙서류 12개 체크표'],
@@ -135,7 +135,7 @@ const I18N = {
       kind: '생활 키트 3종 번들 · 정가 13,700원 → 9,900원 (28% 할인)',
       title: '2027 로비 생활 키트 3종 번들',
       caption: '연말정산 + 가계부·구독 + 축의금·경조사 장부 · 엑셀 3 + 오프라인 HTML 3 한 ZIP',
-      desc: '연말정산 D-10 키트(자동계산 엑셀 3시트 + 오프라인 HTML 체크리스트 22항목), 2027 가계부·구독 점검 키트(엑셀 5시트·차트 4개 + HTML 계산기), 축의금·경조사 장부 키트(엑셀 5시트·수식 2,940개 + HTML 장부)를 한 ZIP에 담았습니다. 9,900원 · $8 (정가 13,700원 · 28% 할인). 각 키트별로 엑셀과 HTML은 자동 연동되지 않으니 편한 쪽 하나를 택해 쓰면 됩니다.',
+      desc: '연말정산 실전 키트(자동계산 엑셀 3시트 + 오프라인 HTML 체크리스트 22항목), 2027 가계부·구독 점검 키트(엑셀 5시트·차트 4개 + HTML 계산기), 축의금·경조사 장부 키트(엑셀 5시트·수식 2,940개 + HTML 장부)를 한 ZIP에 담았습니다. 9,900원 · $8 (정가 13,700원 · 28% 할인). 각 키트별로 엑셀과 HTML은 자동 연동되지 않으니 편한 쪽 하나를 택해 쓰면 됩니다.',
       note: '자동 연동 아님 · 각 키트별 엑셀/HTML 중 편한 쪽 택1',
       tags: ['3종 번들 · 엑셀 3 + 오프라인 HTML 3', '28% 할인 · 9,900원 / $8', '설치·로그인 없는 한 ZIP'],
       trial: '크티 상품 페이지'
@@ -248,7 +248,7 @@ const I18N = {
     },
     'rovy-yearend-kit': {
       kind: 'Year-end tax kit · 3-sheet Excel + offline HTML',
-      title: 'Rovy’s Year-End Tax D-10 Practical Checklist & Auto-Calculator Excel',
+      title: 'Rovy’s Year-End Tax Practical Checklist & Auto-Calculator Excel (2026)',
       caption: 'Checklist before Dec 31 · January proof docs · auto refund estimate',
       desc: 'A 2026 year-end tax kit to finish before December 31. A 3-sheet Excel auto-calculator (enter 9 yellow cells for limits, remaining room, and expected extra refund), a 22-item offline HTML checklist where Rovy reacts to every check, and a 12-item sheet of documents the January simplified service often misses — all in one ZIP.',
       tags: ['3-sheet auto-calculator Excel', '22-item offline HTML checklist', '12 January proof documents'],
@@ -275,7 +275,7 @@ const I18N = {
       kind: '3-kit life bundle · ₩13,700 → ₩9,900 (28% off)',
       title: 'Rovy’s 2027 Life Kit Bundle (3 Kits)',
       caption: 'Year-end tax + budget & subscription + wedding gift ledger · 3 Excel + 3 offline HTML in one ZIP',
-      desc: 'One ZIP with three offline kits: the Year-End Tax D-10 kit (3-sheet auto Excel + 22-item offline HTML checklist), the 2027 Budget & Subscription Leak-Check kit (5-sheet Excel with 4 charts + HTML calculator), and the Wedding & Funeral Gift Ledger kit (5-sheet Excel with 2,940 formulas + HTML ledger). ₩9,900 · $8 (regular ₩13,700, 28% off). Within each kit, Excel and HTML do not auto-sync — pick whichever you prefer.',
+      desc: 'One ZIP with three offline kits: the Year-End Tax kit (3-sheet auto Excel + 22-item offline HTML checklist), the 2027 Budget & Subscription Leak-Check kit (5-sheet Excel with 4 charts + HTML calculator), and the Wedding & Funeral Gift Ledger kit (5-sheet Excel with 2,940 formulas + HTML ledger). ₩9,900 · $8 (regular ₩13,700, 28% off). Within each kit, Excel and HTML do not auto-sync — pick whichever you prefer.',
       note: 'Not auto-synced — for each kit, pick either Excel or HTML, whichever you prefer.',
       tags: ['3 kits · 3 Excel + 3 offline HTML', '28% off · ₩9,900 / $8', 'One ZIP · no install, no login'],
       trial: 'View on CTEE'
