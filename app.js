@@ -57,12 +57,6 @@ const I18N = {
     kmongExcelMatch: '거래처 엑셀 품목코드 매칭·오류 행 정리',
     kmongExcelWebtool: '엑셀 자동화·설치 없는 업무 웹툴 제작',
     kmongShortform: 'AI 나레이션 쇼츠·릴스 숏폼 제작',
-    kmongTemplates: '디지털 템플릿 (크몽)',
-    kmongTplYearend: '연말정산 마감 전 키트 · ₩5,000~',
-    kmongTplRoutine: '2027 새해 루틴·습관 트래커 · ₩5,000~',
-    kmongTplBudget: '2027 가계부·구독 관리 키트 · ₩5,000',
-    kmongTplLedger: '2027 축의금·경조사 장부 키트 · ₩5,000',
-    kmongTplLaunchOs: 'Launch OS 한글판 · ₩49,000',
     scaleLog: "계근표 일계표·매입매출원장 자동정리 엑셀", skuService: "엑셀 품목코드 매칭 의뢰",
     ebook: "AI가 쓴 상세페이지, 출시 전 검수 7가지",
     ebookLatpeed: 'Latpeed에서 전자책 구매', ebookGumroad: 'Gumroad에서 전자책 구매',
@@ -71,7 +65,7 @@ const I18N = {
     chat: '카톡으로 이야기하기', footer: '귀찮아서 시작한 것들',
     purchase: '구매 옵션', code: 'GitHub', project: '프로젝트 페이지', krwNotice: '이 상품의 결제는 원화(KRW)입니다.',
     previewOpen: '미리보기 크게 보기', previewClose: '닫기', priceFrom: '{price}~',
-    usdNotice: '이 상품은 달러(USD) 기준이며, Gumroad 결제 화면에 표시되는 통화로 결제됩니다.',
+    usdNotice: 'Gumroad 옵션은 달러(USD) 결제, 크몽 한글판은 원화(₩49,000) 결제입니다.',
     'launch-os': {
       kind: '출시 툴킷 · 오프라인 + Claude Code',
       title: 'Launch OS',
@@ -203,12 +197,6 @@ const I18N = {
     kmongExcelMatch: 'Excel SKU-code matching & error-row cleanup',
     kmongExcelWebtool: 'Excel automation & no-install web tools',
     kmongShortform: 'AI-narrated Shorts · Reels production',
-    kmongTemplates: 'Digital templates (Kmong)',
-    kmongTplYearend: 'Year-End Tax Deadline Kit · from ₩5,000',
-    kmongTplRoutine: '2027 New Year Routine & Habit Tracker · from ₩5,000',
-    kmongTplBudget: '2027 Budget & Subscription Kit · ₩5,000',
-    kmongTplLedger: '2027 Wedding & Funeral Gift Ledger · ₩5,000',
-    kmongTplLaunchOs: 'Launch OS (Korean) · ₩49,000',
     scaleLog: "Weighbridge daily log and ledger spreadsheet", skuService: "Excel SKU-matching service",
     ebook: "AI-written product pages: 7 checks before launch",
     ebookLatpeed: 'Buy the e-book on Latpeed', ebookGumroad: 'Buy the e-book on Gumroad',
@@ -217,7 +205,7 @@ const I18N = {
     chat: 'Talk on Kakao', footer: 'Things that started with an annoyance',
     purchase: 'Purchase options', code: 'GitHub', project: 'Project page', krwNotice: 'Checkout for this product is in KRW.',
     previewOpen: 'enlarge preview', previewClose: 'Close', priceFrom: 'from {price}',
-    usdNotice: 'This product is priced in USD. Gumroad shows the equivalent in your currency at checkout.',
+    usdNotice: 'The Gumroad option is charged in USD; the Kmong Korean edition is ₩49,000 in KRW.',
     'launch-os': {
       kind: 'Launch toolkit · Offline + Claude Code',
       title: 'Launch OS',
@@ -306,6 +294,9 @@ const CHECKOUT_TEXT = {
     '래피드 ₩4,900': 'Latpeed ₩4,900',
     '크티 ₩9,900': 'CTEE ₩9,900',
     '래피드 ₩9,900': 'Latpeed ₩9,900',
+    '크몽 ₩5,000~': 'Kmong ₩5,000~',
+    '크몽 ₩5,000': 'Kmong ₩5,000',
+    '크몽 한글판 ₩49,000': 'Kmong Korean edition ₩49,000',
   },
   ko: {
     'Team 15 Seats ($129)': 'Team 15석 ($129)',
@@ -450,7 +441,7 @@ function renderProducts() {
     const checkoutList = product.checkout[state.currency] || [];
     const paid = archive ? null : (checkoutList.find(item => item.primary) || checkoutList[0]);
     const mainHref = paid
-      ? addUtm(paid.url, 'hub_store', 'card_main', product.id)
+      ? (paid.keepUrl ? paid.url : addUtm(paid.url, 'hub_store', 'card_main', product.id))
       : addUtm(product.liveUrl, 'hub_store', archive ? 'archive_card' : 'card_view', product.id);
     const mainLabel = paid
       ? (state.lang === 'ko' ? '바로 받기 · ' : 'Buy · ') + (CHECKOUT_TEXT[state.lang][paid.label] || paid.label)
@@ -475,11 +466,15 @@ function renderProducts() {
       summary.append(plus);
       options.append(summary);
       if (product.id === 'orderdesk' && state.currency === 'usd') options.append(el('p', 'currency-note', dict.krwNotice));
-      if (product.id === 'launch-os' && state.currency === 'krw') options.append(el('p', 'currency-note', dict.usdNotice));
+      if (product.id === 'launch-os') options.append(el('p', 'currency-note', dict.usdNotice));
       const list = el('ul', 'purchase-list');
       for (const item of optionItems) {
         const li = el('li');
-        li.append(externalLink(addUtm(item.url, 'hub_store', 'purchase_option', product.id), 'purchase-link', CHECKOUT_TEXT[state.lang][item.label] || item.label, '↗', groupSlug + '/' + product.id + '/' + shopKey(item.url)));
+        // keepUrl items (Kmong self-marketing links) must be used raw: the 307 redirect drops any query.
+        const href = item.keepUrl ? item.url : addUtm(item.url, 'hub_store', 'purchase_option', product.id);
+        const slug = item.click || (groupSlug + '/' + product.id + '/' + shopKey(item.url));
+        li.append(externalLink(href, 'purchase-link', CHECKOUT_TEXT[state.lang][item.label] || item.label, '↗', slug));
+        if (item.note) li.append(el('p', 'purchase-option-note', item.note[state.lang] || item.note.ko));
         list.append(li);
       }
       options.append(list);

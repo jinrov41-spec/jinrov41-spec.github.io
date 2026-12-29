@@ -4,6 +4,61 @@
  * the rest (group: 'archive') render in the compact Archive section below.
  */
 
+/**
+ * Kmong self-marketing options (verified 2026-12-29, docs/kmong-self-marketing-links.md).
+ * keepUrl: Kmong's 307 redirect drops any query except selfMarketingCode, so the raw
+ * link must stay untouched (no UTM). click: explicit GoatCounter slug (store/kmong/...).
+ */
+const KMONG_OPTIONS = {
+  yearend: {
+    label: '크몽 ₩5,000~',
+    url: 'https://kmong.com/self-marketing/974052/LQkKxd9NZx',
+    primary: false,
+    keepUrl: true,
+    click: 'store/kmong/yearend-kit',
+    note: {
+      ko: '크몽 옵션 3단계 · STANDARD ₩5,000 / DELUXE ₩7,000 / PREMIUM ₩10,000',
+      en: 'Kmong tiers · Standard ₩5,000 / Deluxe ₩7,000 / Premium ₩10,000'
+    }
+  },
+  routine: {
+    label: '크몽 ₩5,000~',
+    url: 'https://kmong.com/self-marketing/974089/JD1RxqJcVl',
+    primary: false,
+    keepUrl: true,
+    click: 'store/kmong/routine-tracker',
+    note: {
+      ko: '크몽 옵션 3단계 · STANDARD ₩5,000 / DELUXE ₩7,000 / PREMIUM ₩10,000',
+      en: 'Kmong tiers · Standard ₩5,000 / Deluxe ₩7,000 / Premium ₩10,000'
+    }
+  },
+  budget: {
+    label: '크몽 ₩5,000',
+    url: 'https://kmong.com/self-marketing/975735/m5BrL2InSx',
+    primary: false,
+    keepUrl: true,
+    click: 'store/kmong/budget-kit'
+  },
+  ledger: {
+    label: '크몽 ₩5,000',
+    url: 'https://kmong.com/self-marketing/978760/rhDclC6jy3',
+    primary: false,
+    keepUrl: true,
+    click: 'store/kmong/event-ledger'
+  },
+  launchOs: {
+    label: '크몽 한글판 ₩49,000',
+    url: 'https://kmong.com/self-marketing/975342/G1MhDNQjOu',
+    primary: false,
+    keepUrl: true,
+    click: 'store/kmong/launch-os-ko',
+    note: {
+      ko: '한국어판 · 글로벌 $29 Gumroad판과 별개 상품',
+      en: 'Korean edition · separate listing from the $29 Gumroad edition'
+    }
+  }
+};
+
 export const PRODUCTS = [
   {
     id: 'rovy-2027-routine',
@@ -45,14 +100,16 @@ export const PRODUCTS = [
           label: 'Gumroad ($3)',
           url: 'https://jinrov.gumroad.com/l/rovy-2027-routine',
           primary: true
-        }
+        },
+        KMONG_OPTIONS.routine
       ],
       krw: [
         {
           label: '크티 ₩3,900',
           url: 'https://ctee.kr/item/store/131476',
           primary: true
-        }
+        },
+        KMONG_OPTIONS.routine
       ]
     }
   },
@@ -147,14 +204,16 @@ export const PRODUCTS = [
           label: 'Gumroad ($3)',
           url: 'https://jinrov.gumroad.com/l/rovy-yearend-kit',
           primary: true
-        }
+        },
+        KMONG_OPTIONS.yearend
       ],
       krw: [
         {
           label: '크티 ₩3,900',
           url: 'https://ctee.kr/item/store/132351',
           primary: true
-        }
+        },
+        KMONG_OPTIONS.yearend
       ]
     }
   },
@@ -198,7 +257,8 @@ export const PRODUCTS = [
           label: 'Gumroad ($4)',
           url: 'https://jinrov.gumroad.com/l/rovy-budget-sub-kit',
           primary: true
-        }
+        },
+        KMONG_OPTIONS.budget
       ],
       krw: [
         {
@@ -210,7 +270,8 @@ export const PRODUCTS = [
           label: '래피드 ₩4,900',
           url: 'https://www.latpeed.com/products/4ZorE',
           primary: false
-        }
+        },
+        KMONG_OPTIONS.budget
       ]
     }
   },
@@ -258,7 +319,8 @@ export const PRODUCTS = [
           label: 'Gumroad ($4)',
           url: 'https://jinrov.gumroad.com/l/rovy-event-ledger-kit',
           primary: true
-        }
+        },
+        KMONG_OPTIONS.ledger
       ],
       krw: [
         {
@@ -270,7 +332,8 @@ export const PRODUCTS = [
           label: '래피드 ₩4,900',
           url: 'https://www.latpeed.com/products/X_v3J',
           primary: false
-        }
+        },
+        KMONG_OPTIONS.ledger
       ]
     }
   },
@@ -503,14 +566,16 @@ export const PRODUCTS = [
           label: 'Launch OS $29 (Gumroad)',
           url: 'https://jinrov.gumroad.com/l/launch-os',
           primary: true
-        }
+        },
+        KMONG_OPTIONS.launchOs
       ],
       krw: [
         {
           label: 'Launch OS $29 (Gumroad)',
           url: 'https://jinrov.gumroad.com/l/launch-os',
           primary: true
-        }
+        },
+        KMONG_OPTIONS.launchOs
       ]
     }
   }
