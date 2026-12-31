@@ -20,17 +20,17 @@
     'ChatGPT': '#10A37F',
     '네이버 AI 브리핑': '#00C471',
     'Claude': '#E0794F',
-    'Gemini': '#5B8DEF',
+    'Gemini': '#B3402A',
     '구글 AI 개요': '#F2B705',
-    '네이버 AI탭': '#00A6C0'
+    '네이버 AI탭': '#7E5406'
   };
   const MODEL_COLORS = {
     'openai/gpt-6-luna': '#10A37F',
     'serpapi/naver-ai-overview': '#00C471',
     'anthropic/claude-haiku-5.5': '#E0794F',
-    'google/gemini-3.5-flash-lite': '#5B8DEF',
+    'google/gemini-3.5-flash-lite': '#B3402A',
     'serpapi/google-ai-overview': '#F2B705',
-    'serpapi/naver-ai-mode': '#00A6C0'
+    'serpapi/naver-ai-mode': '#7E5406'
   };
   const PALETTE = ['#7E5406', '#B3402A', '#E5A93B', '#6A6254', '#7A6A4F', '#C77C2E'];
   const TYPE_LABELS = {
@@ -45,12 +45,12 @@
     other: '기타 사이트'
   };
   const PERSONA = {
-    'openai/gpt-6-luna': '제일 먼저 떠오르는 무난한 1픽을 집는 안전빵 대장. 고민 길어지면 일단 ChatGPT부터 연다냥.',
-    'serpapi/naver-ai-overview': '동네 후기와 블로그까지 훑어서 고르는 실속파. 검색창에 네이버부터 치는 타입이다냥.',
-    'anthropic/claude-haiku-5.5': '이유와 근거를 꼬박꼬박 따져보는 신중파. 누가 좋다고 해도 한 번 더 확인한다냥.',
-    'google/gemini-3.5-flash-lite': '영상이랑 커뮤니티 반응을 귀신같이 캐는 트렌드 탐험가. 숏폼으로 세상 돌아가는 걸 안다냥.',
-    'serpapi/google-ai-overview': '검색 결과 맨 위에서 답을 찾는 깔끔한 정리파. 출처부터 눈으로 확인한다냥.',
-    'serpapi/naver-ai-mode': '네이버 안에서 다 끝내는 동네 실속파. 플레이스 평점부터 보고 움직인다냥.'
+    'openai/gpt-6-luna': '제일 먼저 떠오르는 무난한 1픽을 집는 안전빵 대장. 고민 길어지면 일단 ChatGPT부터 열어요.',
+    'serpapi/naver-ai-overview': '동네 후기와 블로그까지 훑어서 고르는 실속파. 검색창에 네이버부터 치는 타입이에요.',
+    'anthropic/claude-haiku-5.5': '이유와 근거를 꼬박꼬박 따져보는 신중파. 누가 좋다고 해도 한 번 더 확인해요.',
+    'google/gemini-3.5-flash-lite': '영상이랑 커뮤니티 반응을 귀신같이 캐는 트렌드 탐험가. 숏폼으로 세상 돌아가는 걸 알아요.',
+    'serpapi/google-ai-overview': '검색 결과 맨 위에서 답을 찾는 깔끔한 정리파. 출처부터 눈으로 확인해요.',
+    'serpapi/naver-ai-mode': '네이버 안에서 다 끝내는 동네 실속파. 플레이스 평점부터 보고 움직여요.'
   };
 
   const VIEW_IDS = { loading: 'loadingView', error: 'errorView', home: 'view-home', quiz: 'view-quiz', result: 'view-result' };
@@ -298,13 +298,13 @@
   }
 
   function baseRoast(res) {
-    if (!res.top || res.top.rate == null) return '이번 주엔 로비도 할 말을 잃었다냥. 다음 주에 다시 보자냥.';
-    if (res.topRate === 0) return '6곳이 하나같이 딴 길을 갔다냥. 네 취향은 아직 AI가 못 따라왔다는 뜻이다냥!';
-    const base = PERSONA[res.top.model.id] || '취향이 또렷한 탐험가다냥.';
+    if (!res.top || res.top.rate == null) return '이번 주엔 로비도 할 말을 잃었어요. 다음 주에 다시 봐요.';
+    if (res.topRate === 0) return '6곳이 하나같이 딴 길을 갔어요. 이 취향은 아직 AI가 못 따라왔다는 뜻이에요!';
+    const base = PERSONA[res.top.model.id] || '취향이 또렷한 탐험가예요.';
     let prefix = '';
-    if (res.topRate >= 75) prefix = '취향이 아주 또렷하다냥! ';
-    else if (res.topRate < 50) prefix = '아무 AI도 못 맞힐 뻔한 독특한 취향이다냥! ';
-    if (res.tiedTop.length > 1) prefix += `${res.tiedTop.length}곳이 공동 1위다냥. `;
+    if (res.topRate >= 75) prefix = '취향이 아주 또렷해요! ';
+    else if (res.topRate < 50) prefix = '아무 AI도 못 맞힐 뻔한 독특한 취향이에요! ';
+    if (res.tiedTop.length > 1) prefix += `${res.tiedTop.length}곳이 공동 1위예요. `;
     return prefix + base;
   }
 
@@ -319,12 +319,12 @@
     });
     if (!picked.length) return '';
     const rank1Only = picked.length >= 4 && picked.every(({ opt }) => opt.rank === 1);
-    if (rank1Only) return '1~4위 중 1위만 골랐다냥. 검색 맨 위만 누르는 타입이다냥.';
-    if (res.topRate <= 25) return 'AI 6곳이 다 틀렸다냥. 오히려 상위 1% 독고다이 취향이다냥.';
+    if (rank1Only) return '1~4위 중 1위만 골랐어요. 검색 맨 위만 누르는 타입이에요.';
+    if (res.topRate <= 25) return 'AI 6곳이 다 틀렸어요. 오히려 상위 1% 독고다이 취향이에요.';
     const stream = picked.find(({ q }) => q.categoryKey === 'software-entertainment-videostreaming');
-    if (stream && /TVING|티빙/i.test(stream.opt.name)) return '넷플릭스 대신 TVING 고른 순간 취향 증명 끝났다냥.';
+    if (stream && /TVING|티빙/i.test(stream.opt.name)) return '넷플릭스 대신 TVING 고른 순간 취향 증명 끝났어요.';
     const bank = picked.find(({ q }) => q.categoryKey === 'services-financial-banks');
-    if (bank && /신한|국민|KB/i.test(bank.opt.name)) return '카카오뱅크·토스뱅크 대신 시중은행을 고른 안정파다냥.';
+    if (bank && /신한|국민|KB/i.test(bank.opt.name)) return '카카오뱅크·토스뱅크 대신 시중은행을 고른 안정파예요.';
     return '';
   }
 
@@ -451,7 +451,7 @@
     const opts = (q.options || []).slice(0, 4);
 
     $('qCount').textContent = `Q${i + 1} / ${Q}`;
-    $('qCat').textContent = `${q.emoji || '🐾'} ${q.categoryName}`;
+    $('qCat').textContent = `${q.emoji || '•'} ${q.categoryName}`;
     $('qProgress').setAttribute('aria-valuemax', String(Q));
     $('qProgress').setAttribute('aria-valuenow', String(i + 1));
     $('qProgressFill').style.width = `${((i + 1) / Q) * 100}%`;
@@ -562,7 +562,7 @@
       const storedDiff = !!(stored && stored.answers && !arraysEqual(normalizeAnswers(stored.answers), answers));
       $('sharedText').textContent = storedDiff
         ? `공유받은 결과다. 내 지난 답안과 나란히 비교해 봤다. (이번 주 ${data.weekLabel} 데이터 기준)`
-        : `누군가의 AI 취향 결과다. 너도 30초 해보고 비교해 보라냥. (이번 주 ${data.weekLabel} 데이터 기준)`;
+        : `누군가의 AI 취향 결과예요. 당신도 30초만 해보고 비교해 보세요. (이번 주 ${data.weekLabel} 데이터 기준)`;
       if (storedDiff) {
         const ownAnswers = normalizeAnswers(stored.answers);
         const ownRes = computeResult(ownAnswers, data);
@@ -789,10 +789,10 @@
     }
     const info = worstTieInfo(res);
     let line;
-    if (res.topRate === 0) line = '6곳이 하나같이 내 선택과 어긋났다냥. 그래도 굳이 꼽자면 여기다.';
-    else if (info.allTied || (res.top && w.rate === res.top.rate)) line = '1등이랑 꼴찌가 똑같은 점수다냥. 6곳이 비슷하게 맞혔다.';
-    else if (info.ties.length > 1) line = `최저 일치 AI가 ${info.ties.length}곳이나 된다냥. 여기들은 한 번 더 의심하고 보자.`;
-    else line = `${w.model.short} 추천은 한 번 더 의심하고 보라냥.`;
+    if (res.topRate === 0) line = '6곳이 하나같이 내 선택과 어긋났어요. 그래도 굳이 꼽자면 여기예요.';
+    else if (info.allTied || (res.top && w.rate === res.top.rate)) line = '1등이랑 꼴찌가 똑같은 점수예요. 6곳이 비슷하게 맞혔어요.';
+    else if (info.ties.length > 1) line = `최저 일치 AI가 ${info.ties.length}곳이나 돼요. 여기들은 한 번 더 의심해 보세요.`;
+    else line = `${w.model.short} 추천은 한 번 더 의심해 보세요.`;
     const nameText = info.allTied
       ? `${info.rankable}곳 모두 동률`
       : (info.ties.length > 1 ? `${w.model.short} 외 ${info.ties.length - 1}곳` : w.model.short);
@@ -835,7 +835,7 @@
       const item = document.createElement('div');
       item.className = 'ask-item';
       item.innerHTML = `
-        <span class="ask-cat">${esc(q.emoji || '🐾')} ${esc(q.categoryName)}</span>
+        <span class="ask-cat">${esc(q.emoji || '•')} ${esc(q.categoryName)}</span>
         <p class="ask-q">${esc(qn.text)}</p>
         <a class="ask-text" href="https://www.genrank.com/ko-kr/q/${encodeURIComponent(qn.slug)}" target="_blank" rel="noopener noreferrer">GenRank 질문 원본 보기 <span aria-hidden="true">↗</span></a>`;
       el.appendChild(item);

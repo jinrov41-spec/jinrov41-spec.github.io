@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://jinrov.goatcounter.com/count; base-uri 'self'">
 <title>로비의 오늘의 팩폭 운세 · 로비의 무료 놀이터</title>
-<meta name="description" content="닉네임과 생년월일(또는 띠·별자리), 오늘 기분만 찍으면 로비가 오늘의 한 줄 팩폭과 재물운·직장/학업운·인간관계운, 피해야 할 유형, 행운템, 부자 될 확률을 짚어준다냥. 결과 카드 PNG 저장까지. 입력값은 서버로 전송되지 않습니다.">
-<meta property="og:title" content="로비의 오늘의 팩폭 운세 🐾">
-<meta property="og:description" content="오늘 기분만 찍으면 로비가 오늘을 팩폭으로 짚어준다냥. 결과 카드로 저장해서 친구한테 보여줘라냥.">
+<meta name="description" content="닉네임과 생년월일(또는 띠·별자리), 오늘 기분만 찍으면 로비가 오늘의 한 줄 팩폭과 재물운·직장/학업운·인간관계운, 피해야 할 유형, 행운템, 부자 될 확률을 짚어 줘요. 결과 카드 PNG 저장까지. 입력값은 서버로 전송되지 않습니다.">
+<meta property="og:title" content="로비의 오늘의 팩폭 운세">
+<meta property="og:description" content="오늘 기분만 찍으면 로비가 오늘을 팩폭으로 짚어 줘요. 결과 카드로 저장해서 친구한테 보여 주세요.">
 <meta property="og:image" content="https://jinrov41-spec.github.io/tools/rovy-fortune/og.png">
 <meta property="og:url" content="https://jinrov41-spec.github.io/tools/rovy-fortune/">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 <style>
 :root{
   --bg:#F6F1E7; --paper:#FFFDF7; --ink:#1C1B18; --muted:#6A6254; --line:#DCD2BF; --line-strong:#B9AC93;
-  --mustard:#E5A93B; --mustard-deep:#8F6008; --terracotta:#B3402A; --focus:#1E5AA8; --wash:#EFE7D6;
+  --mustard:#E5A93B; --mustard-deep:#8F6008; --terracotta:#B3402A; --focus:#8F6008; --wash:#EFE7D6;
   --sans:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
@@ -129,9 +129,9 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}
 
   <section class="hero">
     <div>
-      <p class="kicker">🐾 로비의 무료 놀이터</p>
+      <p class="kicker"><svg class="ico-paw" aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" style="flex:none;vertical-align:-.12em"><ellipse cx="5.6" cy="9.8" rx="2.3" ry="3" transform="rotate(-22 5.6 9.8)"/><ellipse cx="10.1" cy="5.7" rx="2.3" ry="3.1"/><ellipse cx="14.9" cy="5.7" rx="2.3" ry="3.1"/><ellipse cx="19.4" cy="9.8" rx="2.3" ry="3" transform="rotate(22 19.4 9.8)"/><path d="M12.5 10.6c-3.2 0-5.9 2.4-5.9 5.3 0 2 1.6 3.4 3.6 3.4 1 0 1.5-.4 2.3-.4s1.3.4 2.3.4c2 0 3.6-1.4 3.6-3.4 0-2.9-2.7-5.3-5.9-5.3z"/></svg> 로비의 무료 놀이터</p>
       <h1>로비의 오늘의<br>팩폭 운세</h1>
-      <p class="lede">닉네임이랑 생일, 오늘 기분만 찍으면 로비가 오늘 하루를 팩폭으로 짚어준다냥. 같은 날 같은 입력이면 결과도 똑같다냥.</p>
+      <p class="lede">닉네임이랑 생일, 오늘 기분만 찍으면 로비가 오늘 하루를 팩폭으로 짚어 줘요. 같은 날 같은 입력이면 결과도 똑같아요.</p>
     </div>
     <figure class="hero-art"><img src="../rovy.webp" alt="안경 쓴 검은 고양이 로비" width="136" height="136"></figure>
   </section>
@@ -147,7 +147,7 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}
           <span class="flabel">닉네임 <em>(선택)</em></span>
           <span class="entry"><input id="nick" name="nick" type="text" maxlength="12" placeholder="예: 로비" aria-describedby="nickHint"></span>
         </label>
-        <p class="hint" id="nickHint">부르는 이름이나 애칭. 안 적어도 점쳐준다냥.</p>
+        <p class="hint" id="nickHint">부르는 이름이나 애칭. 안 적어도 점쳐 줘요.</p>
 
         <fieldset>
           <legend class="flabel">생년월일 · 띠 · 별자리 <em>(선택)</em></legend>
@@ -165,7 +165,7 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}
           <div class="bpanel" id="panel-star" hidden>
             <span class="entry"><select id="star" name="star" aria-label="별자리"></select></span>
           </div>
-          <p class="hint" id="birthHint">비워두면 오늘 날짜와 기분만으로 점친다냥. 생일은 오늘 운세를 뽑는 데만 쓰고 저장하거나 보내지 않는다냥.</p>
+          <p class="hint" id="birthHint">비워두면 오늘 날짜와 기분만으로 점쳐요. 생일은 오늘 운세를 뽑는 데만 쓰고 저장하거나 보내지 않아요.</p>
         </fieldset>
 
         <fieldset>
@@ -173,7 +173,7 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}
           <div class="mood-chips">
             <label><input type="radio" name="mood" value="monday"><span><span aria-hidden="true">😩</span>월요병</span></label>
             <label><input type="radio" name="mood" value="hungry"><span><span aria-hidden="true">🍗</span>배고픔</span></label>
-            <label><input type="radio" name="mood" value="offwork"><span><span aria-hidden="true">🏃</span>퇴근기원</span></label>
+            <label><input type="radio" name="mood" value="offwork"><span><span aria-hidden="true">🕔</span>퇴근기원</span></label>
             <label><input type="radio" name="mood" value="blank" checked><span><span aria-hidden="true">😐</span>무념무상</span></label>
             <label><input type="radio" name="mood" value="hyper"><span><span aria-hidden="true">🔥</span>의욕과다</span></label>
           </div>
@@ -221,7 +221,7 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}
     <img src="../rovy.webp" alt="" width="76" height="76" loading="lazy">
     <div>
       <h2 id="cta-title"><span aria-hidden="true">🎬</span> 로비 주인장의 AI 꿀팁 유튜브 보러가기</h2>
-      <p>오늘 운세는 재미로 봤다냥. 진짜 쓸모 있는 건 유튜브에 있다냥 — 로비 주인장이 AI 도구·업무 자동화 꿀팁을 짧고 굵게 올린다냥. 구독하면 오늘 운세가 한 단계 올라간다냥.</p>
+      <p>오늘 운세는 재미로 봤어요. 진짜 쓸모 있는 건 유튜브에 있어요 — 로비 주인장이 AI 도구·업무 자동화 꿀팁을 짧고 굵게 올려요. 구독하면 오늘 운세가 한 단계 올라가요.</p>
       <div class="cta-links">
         <a class="btn primary" href="https://www.youtube.com/@jinrov72" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🎬</span> 로비 주인장의 AI 꿀팁 유튜브 보러가기 (@jinrov72) <span aria-hidden="true">↗</span></a>
         <a class="btn" href="https://jinrov41-spec.github.io/" target="_blank" rel="noopener noreferrer" data-goatcounter-click="tool-cta/rovy-fortune/hub">진로브 작업실 구경하기 <span aria-hidden="true">→</span></a>
@@ -231,7 +231,7 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}
 
   <footer class="foot">
     <span>진로브 작업실 · 로비의 무료 놀이터</span>
-    <span>운세는 재미로만 보라냥 · <a href="https://www.youtube.com/@jinrov72" target="_blank" rel="noopener noreferrer">YouTube @jinrov72 ↗</a></span>
+    <span>운세는 재미로만 보세요 · <a href="https://www.youtube.com/@jinrov72" target="_blank" rel="noopener noreferrer">YouTube @jinrov72 ↗</a></span>
   </footer>
 </div>
 
@@ -243,83 +243,83 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}
   const W = 1080, H = 1350;
 
   const MOODS = {
-    monday:  { label: '월요병',   emoji: '😩', mod: { wealth: 0, work: -12, social: -3 }, reply: '월요병이라냥? 월요일은 오늘 하루뿐이다냥. 내일은 화요일이다냥.' },
-    hungry:  { label: '배고픔',   emoji: '🍗', mod: { wealth: -8, work: -4, social: 4 }, reply: '배고픔은 운세가 아니라 밥 문제다냥. 일단 먹어라냥.' },
-    offwork: { label: '퇴근기원', emoji: '🏃', mod: { wealth: 2, work: -8, social: 3 }, reply: '퇴근만 기다린다냥? 시계는 당신 편이 아니다냥. 그래도 칼퇴는 가능하다냥.' },
-    blank:   { label: '무념무상', emoji: '😐', mod: { wealth: 0, work: 0, social: 0 }, reply: '무념무상이라냥. 오늘은 생각 적게 쓰는 게 이득이다냥.' },
-    hyper:   { label: '의욕과다', emoji: '🔥', mod: { wealth: -3, work: 8, social: -4 }, reply: '의욕과다라냥? 그 기세로 미뤄둔 일 하나만 끝내라냥.' }
+    monday:  { label: '월요병',   emoji: '😩', mod: { wealth: 0, work: -12, social: -3 }, reply: '월요병이신가요? 월요일은 오늘 하루뿐이에요. 내일은 화요일이에요.' },
+    hungry:  { label: '배고픔',   emoji: '🍗', mod: { wealth: -8, work: -4, social: 4 }, reply: '배고픔은 운세가 아니라 밥 문제예요. 일단 먹어요.' },
+    offwork: { label: '퇴근기원', emoji: '🕔', mod: { wealth: 2, work: -8, social: 3 }, reply: '퇴근만 기다리시나요? 시계는 당신 편이 아니에요. 그래도 칼퇴는 가능해요.' },
+    blank:   { label: '무념무상', emoji: '😐', mod: { wealth: 0, work: 0, social: 0 }, reply: '무념무상이시군요. 오늘은 생각 적게 쓰는 게 이득이에요.' },
+    hyper:   { label: '의욕과다', emoji: '🔥', mod: { wealth: -3, work: 8, social: -4 }, reply: '의욕 과다신가요? 그 기세로 미뤄둔 일 하나만 끝내 보세요.' }
   };
 
   const LINES = {
     monday: [
-      '오늘 출근길이 유난히 무겁다냥. 그건 당신이 게으른 게 아니라 월요일이 무거운 거다냥.',
-      '월요병은 병이 아니다냥. 그냥 월요일이다냥. 약은 커피다냥.',
-      '오늘 하루 버티면 화요일은 자동으로 온다냥. 생각보다 쉽다냥.',
-      '아침 회의에서 큰일 나지 않을 확률이 높다냥. 다만 졸지는 마라냥.',
-      '월요일에는 결정을 미뤄도 된다냥. 단, 커피는 미루지 마라냥.',
-      '당신의 월요일은 늘 똑같다냥. 바꿀 수 있는 건 점심 메뉴뿐이다냥.',
-      '오늘 받는 카톡 절반은 읽지 않아도 된다냥. 진짜 급한 건 전화가 온다냥.',
-      '월요병 걸린 사람은 당신뿐이 아니다냥. 다들 티만 안 낸다냥.',
-      '오늘 지각하면 그건 운세가 아니라 침대 탓이다냥.',
-      '오늘의 목표는 딱 하나다냥. 살아서 퇴근하기다냥.',
-      '월요일 오전에 영감이 오면 바로 적어라냥. 오후엔 도망간다냥.',
-      '오늘은 “네”보다 “일정 확인해보겠습니다”가 잘 어울린다냥.'
+      '오늘 출근길이 유난히 무거워요. 그건 당신이 게으른 게 아니라 월요일이 무거운 거예요.',
+      '월요병은 병이 아니에요. 그냥 월요일이에요. 약은 커피예요.',
+      '오늘 하루 버티면 화요일은 자동으로 와요. 생각보다 쉬워요.',
+      '아침 회의에서 큰일 나지 않을 확률이 높아요. 다만 졸지는 마세요.',
+      '월요일에는 결정을 미뤄도 돼요. 단, 커피는 미루지 마세요.',
+      '당신의 월요일은 늘 똑같아요. 바꿀 수 있는 건 점심 메뉴뿐이에요.',
+      '오늘 받는 카톡 절반은 읽지 않아도 돼요. 진짜 급한 건 전화가 와요.',
+      '월요병 걸린 사람은 당신뿐이 아니에요. 다들 티만 안 내요.',
+      '오늘 지각하면 그건 운세가 아니라 침대 탓이에요.',
+      '오늘의 목표는 딱 하나예요. 살아서 퇴근하기예요.',
+      '월요일 오전에 영감이 오면 바로 적어요. 오후엔 도망가요.',
+      '오늘은 “네”보다 “일정 확인해보겠습니다”가 잘 어울려요.'
     ],
     hungry: [
-      '배고픔은 운세를 가리지 않는다냥. 일단 밥부터 먹어라냥.',
-      '오늘 점심은 고민하는 시간만큼 맛이 떨어진다냥. 제일 먼저 떠오른 걸 먹어라냥.',
-      '배가 고프면 화가 나는 건 정상이다냥. 로비도 그렇다냥.',
-      '오늘 간식에 쓰는 돈은 아깝지 않다냥. 대신 두 개는 사지 마라냥.',
-      '점심 메뉴로 고민하는 시간이 제일 아깝다냥. 아무거나 시켜라냥.',
-      '오늘은 배달비 아끼려다 늦은 점심을 먹을 수 있다냥. 미리 시켜라냥.',
-      '배고픈 상태의 결정은 믿지 마라냥. 특히 쇼핑은 절대 금지다냥.',
-      '오늘은 단 걸 먹으면 기분이 확 올라간다냥. 커피에도 설탕 넣어라냥.',
-      '배고픔 때문에 화내면 이기는 사람은 없다냥. 떡볶이 사 와라냥.',
-      '오늘 치킨 얘기를 너무 많이 하면 진짜로 시키게 된다냥. 각오해라냥.',
-      '배가 부르면 세상이 달라 보인다냥. 그걸로 오늘은 충분하다냥.',
-      '오늘의 행운은 식탁 위에 있다냥. 냉장고를 먼저 뒤져라냥.'
+      '배고픔은 운세를 가리지 않아요. 일단 밥부터 먹어요.',
+      '오늘 점심은 고민하는 시간만큼 맛이 떨어져요. 제일 먼저 떠오른 걸 먹어요.',
+      '배가 고프면 화가 나는 건 정상이에요. 로비도 그래요.',
+      '오늘 간식에 쓰는 돈은 아깝지 않아요. 대신 두 개는 사지 마세요.',
+      '점심 메뉴로 고민하는 시간이 제일 아까워요. 아무거나 시켜요.',
+      '오늘은 배달비 아끼려다 늦은 점심을 먹을 수 있어요. 미리 시켜요.',
+      '배고픈 상태의 결정은 믿지 마세요. 특히 쇼핑은 절대 금지예요.',
+      '오늘은 단 걸 먹으면 기분이 확 올라가요. 커피에도 설탕 넣어요.',
+      '배고픔 때문에 화내면 이기는 사람은 없어요. 떡볶이 사 오세요.',
+      '오늘 치킨 얘기를 너무 많이 하면 진짜로 시키게 돼요. 각오하세요.',
+      '배가 부르면 세상이 달라 보여요. 그걸로 오늘은 충분해요.',
+      '오늘의 행운은 식탁 위에 있어요. 냉장고를 먼저 뒤져 봐요.'
     ],
     offwork: [
-      '퇴근만 기다린다냥? 시계는 당신 편이 아니다냥. 일에 집중이나 해라냥.',
-      '오늘 칼퇴는 가능하다냥. 다만 오후에 던져지는 일을 조심해라냥.',
-      '퇴근 시간 5분 전에 일이 온다냥. 오늘은 미리 대비해라냥.',
-      '오늘 당신의 최대 성과는 정시 퇴근이다냥. 그걸로 만족해라냥.',
-      '퇴근 후 볼 영상을 지금 골라두면 퇴근이 빨라진다냥. 농담 아니다냥.',
-      '오늘 야근하는 사람이 있으면 그건 당신이 아닐 거다냥. 믿어라냥.',
-      '퇴근길엔 지름길보다 익숙한 길이 낫다냥. 오늘은 편한 쪽으로 가라냥.',
-      '오늘 회식이 없기를 빌지 마라냥. 있을 거라고 예상해야 안 다친다냥.',
-      '퇴근하고 집에 가면 바로 씻어라냥. 소파에 앉으면 끝이다냥.',
-      '오늘 남은 시간은 퇴근 뒤에만 진짜 당신 것이다냥. 아껴 써라냥.',
-      '퇴근이 안 보인다냥? 고개를 들어 시계를 봐라냥. 그래도 멀다냥.',
-      '오늘 하루의 승자는 칼퇴한 사람이다냥. 그 자리를 노려라냥.'
+      '퇴근만 기다리시나요? 시계는 당신 편이 아니에요. 일에 집중이나 하세요.',
+      '오늘 칼퇴는 가능해요. 다만 오후에 던져지는 일을 조심하세요.',
+      '퇴근 시간 5분 전에 일이 와요. 오늘은 미리 대비하세요.',
+      '오늘 당신의 최대 성과는 정시 퇴근이에요. 그걸로 만족하세요.',
+      '퇴근 후 볼 영상을 지금 골라두면 퇴근이 빨라져요. 농담 아니에요.',
+      '오늘 야근하는 사람이 있으면 그건 당신이 아닐 거예요. 믿어 보세요.',
+      '퇴근길엔 지름길보다 익숙한 길이 나아요. 오늘은 편한 쪽으로 가요.',
+      '오늘 회식이 없기를 빌지 마세요. 있을 거라고 예상해야 안 다쳐요.',
+      '퇴근하고 집에 가면 바로 씻어요. 소파에 앉으면 끝이에요.',
+      '오늘 남은 시간은 퇴근 뒤에만 진짜 당신 거예요. 아껴 써요.',
+      '퇴근이 안 보이나요? 고개를 들어 시계를 봐요. 그래도 멀어요.',
+      '오늘 하루의 승자는 칼퇴한 사람이에요. 그 자리를 노려 보세요.'
     ],
     blank: [
-      '무념무상이라냥. 오늘은 생각 적게 쓰는 게 이득이다냥.',
-      '오늘은 아무것도 안 해도 죄책감 없는 날이다냥. 한 번쯤은 그렇다냥.',
-      '머리가 하얗다냥? 그건 비움이다냥. 비어야 새로 들어온다냥.',
-      '오늘은 남 시키는 대로 하는 게 제일 편하다냥. 반항하지 마라냥.',
-      '아무 생각이 안 날 때는 물 한 잔 마셔라냥. 생각보다 잘 통한다냥.',
-      '오늘 당신의 매력은 과묵함이다냥. 말 아끼면 이득 본다냥.',
-      '오늘은 집중력이 도망가는 날이다냥. 잡지 말고 잠깐 놔둬라냥.',
-      '무념무상은 사실 최고의 휴식이다냥. 로비가 허락한다냥.',
-      '오늘은 새로운 걸 시작하지 마라냥. 시작은 내일 한다냥.',
-      '아무 일도 안 일어나는 하루가 제일 좋은 하루다냥. 기대해라냥.',
-      '오늘은 어떤 결과도 담담하게 받아들일 수 있다냥. 그게 당신의 능력이다냥.',
-      '멍때리는 동안 뇌가 정리 중이다냥. 계속 멍때려라냥.'
+      '무념무상이시군요. 오늘은 생각 적게 쓰는 게 이득이에요.',
+      '오늘은 아무것도 안 해도 죄책감 없는 날이에요. 한 번쯤은 그래요.',
+      '머리가 하얘요? 그건 비움이에요. 비어야 새로 들어와요.',
+      '오늘은 남 시키는 대로 하는 게 제일 편해요. 반항하지 마세요.',
+      '아무 생각이 안 날 때는 물 한 잔 마셔요. 생각보다 잘 통해요.',
+      '오늘 당신의 매력은 과묵함이에요. 말을 아끼면 이득이에요.',
+      '오늘은 집중력이 도망가는 날이에요. 잡지 말고 잠깐 놔둬요.',
+      '무념무상은 사실 최고의 휴식이에요. 로비가 허락해요.',
+      '오늘은 새로운 걸 시작하지 마세요. 시작은 내일 해요.',
+      '아무 일도 안 일어나는 하루가 제일 좋은 하루예요. 기대해 보세요.',
+      '오늘은 어떤 결과도 담담하게 받아들일 수 있어요. 그게 당신의 능력이에요.',
+      '멍때리는 동안 뇌가 정리 중이에요. 계속 멍때려요.'
     ],
     hyper: [
-      '의욕과다라냥? 그 기세로 방 정리까지 해버려라냥.',
-      '오늘 시작한 일은 대부분 끝난다냥. 다만 세 개는 넘기지 마라냥.',
-      '의욕이 넘칠 때 지갑도 같이 열린다냥. 쇼핑은 하루만 참아라냥.',
-      '오늘 당신의 말은 평소보다 빠르다냥. 남 말 끊지 말아라냥.',
-      '의욕과다인 날은 일이 잘 풀린다냥. 대신 주변 사람이 지친다냥.',
-      '오늘은 미루던 그 일을 딱 하나만 끝내라냥. 그거면 충분하다냥.',
-      '기세 좋게 시작했으면 저녁엔 배고파서 쓰러질 수 있다냥. 밥 챙겨라냥.',
-      '오늘은 운동하기 좋은 날이다냥. 오늘만큼은 로비도 본받겠다냥.',
-      '의욕과다로 회의에서 말이 많아진다냥. 세 문장만 말해라냥.',
-      '오늘은 새로운 아이디어가 샘솟는다냥. 메모는 무조건 해둬라냥.',
-      '당신이 오늘 폭주하면 내일의 당신이 수습한다냥. 적당히 해라냥.',
-      '오늘 하루만큼은 당신이 주인공이다냥. 로비는 구경한다냥.'
+      '의욕 과다신가요? 그 기세로 방 정리까지 해버려요.',
+      '오늘 시작한 일은 대부분 끝나요. 다만 세 개는 넘기지 마세요.',
+      '의욕이 넘칠 때 지갑도 같이 열려요. 쇼핑은 하루만 참아요.',
+      '오늘 당신의 말은 평소보다 빨라요. 남 말 끊지 마세요.',
+      '의욕과다인 날은 일이 잘 풀려요. 대신 주변 사람이 지쳐요.',
+      '오늘은 미루던 그 일을 딱 하나만 끝내 보세요. 그거면 충분해요.',
+      '기세 좋게 시작했으면 저녁엔 배고파서 쓰러질 수 있어요. 밥 챙겨요.',
+      '오늘은 운동하기 좋은 날이에요. 오늘만큼은 로비도 본받겠어요.',
+      '의욕과다로 회의에서 말이 많아져요. 세 문장만 말해요.',
+      '오늘은 새로운 아이디어가 샘솟아요. 메모는 무조건 해둬요.',
+      '당신이 오늘 폭주하면 내일의 당신이 수습해요. 적당히 하세요.',
+      '오늘 하루만큼은 당신이 주인공이에요. 로비는 구경해요.'
     ]
   };
 
@@ -339,38 +339,38 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}
   ];
 
   const ZODIAC = [
-    { v:'rat',     label:'쥐띠',     line:'쥐띠는 재빠르다냥. 오늘은 그 재빠름을 퇴근에 써라냥.' },
-    { v:'ox',      label:'소띠',     line:'소띠는 우직하다냥. 오늘은 그걸 루틴이라고 부르자냥.' },
-    { v:'tiger',   label:'호랑이띠', line:'호랑이띠는 추진력이 좋다냥. 오늘은 앞만 보고 가라냥.' },
-    { v:'rabbit',  label:'토끼띠',   line:'토끼띠는 눈치가 빠르다냥. 오늘은 그 눈치로 살아남아라냥.' },
-    { v:'dragon',  label:'용띠',     line:'용띠는 큰일을 한다냥. 오늘은 일단 밥부터 챙겨라냥.' },
-    { v:'snake',   label:'뱀띠',     line:'뱀띠는 끈기가 있다냥. 오늘은 참지 말고 적당히 말해라냥.' },
-    { v:'horse',   label:'말띠',     line:'말띠는 달린다냥. 가끔은 멈추는 것도 달리는 거다냥.' },
-    { v:'goat',    label:'양띠',     line:'양띠는 온순하다냥. 오늘은 한 번쯤 거절해도 된다냥.' },
-    { v:'monkey',  label:'원숭이띠', line:'원숭이띠는 머리가 좋다냥. 오늘은 그 머리를 쉬게 해라냥.' },
-    { v:'rooster', label:'닭띠',     line:'닭띠는 부지런하다냥. 오늘은 그 부지런함을 아껴 써라냥.' },
-    { v:'dog',     label:'개띠',     line:'개띠는 의리 있다냥. 오늘은 자기 자신에게 먼저 의리해라냥.' },
-    { v:'pig',     label:'돼지띠',   line:'돼지띠는 복이 많다냥. 오늘은 그 복으로 점심을 고르면 된다냥.' }
+    { v:'rat',     label:'쥐띠',     line:'쥐띠는 재빨라요. 오늘은 그 재빠름을 퇴근에 써요.' },
+    { v:'ox',      label:'소띠',     line:'소띠는 우직해요. 오늘은 그걸 루틴이라고 부르죠.' },
+    { v:'tiger',   label:'호랑이띠', line:'호랑이띠는 추진력이 좋아요. 오늘은 앞만 보고 가요.' },
+    { v:'rabbit',  label:'토끼띠',   line:'토끼띠는 눈치가 빨라요. 오늘은 그 눈치로 살아남으세요.' },
+    { v:'dragon',  label:'용띠',     line:'용띠는 큰일을 해요. 오늘은 일단 밥부터 챙겨요.' },
+    { v:'snake',   label:'뱀띠',     line:'뱀띠는 끈기가 있어요. 오늘은 참지 말고 적당히 말해요.' },
+    { v:'horse',   label:'말띠',     line:'말띠는 달려요. 가끔은 멈추는 것도 달리는 거예요.' },
+    { v:'goat',    label:'양띠',     line:'양띠는 온순해요. 오늘은 한 번쯤 거절해도 돼요.' },
+    { v:'monkey',  label:'원숭이띠', line:'원숭이띠는 머리가 좋아요. 오늘은 그 머리를 쉬게 하세요.' },
+    { v:'rooster', label:'닭띠',     line:'닭띠는 부지런해요. 오늘은 그 부지런함을 아껴 써요.' },
+    { v:'dog',     label:'개띠',     line:'개띠는 의리 있어요. 오늘은 자기 자신에게 먼저 의리해 보세요.' },
+    { v:'pig',     label:'돼지띠',   line:'돼지띠는 복이 많아요. 오늘은 그 복으로 점심을 고르면 돼요.' }
   ];
   const STARS = [
-    { v:'aries',       label:'양자리',     line:'양자리는 돌진한다냥. 오늘은 속도보다 방향이다냥.' },
-    { v:'taurus',      label:'황소자리',   line:'황소자리는 고집이 세다냥. 오늘은 그 고집을 퇴근에 써라냥.' },
-    { v:'gemini',      label:'쌍둥이자리', line:'쌍둥이자리는 머리가 두 개다냥. 하나는 일하고 하나는 쉬어라냥.' },
-    { v:'cancer',      label:'게자리',     line:'게자리는 다정하다냥. 오늘은 그 다정함을 자기에게 써라냥.' },
-    { v:'leo',         label:'사자자리',   line:'사자자리는 주인공이다냥. 오늘은 무대 욕심 조금만 줄여라냥.' },
-    { v:'virgo',       label:'처녀자리',   line:'처녀자리는 완벽주의다냥. 오늘은 90%만 맞으면 통과다냥.' },
-    { v:'libra',       label:'천칭자리',   line:'천칭자리는 고민이 많다냥. 오늘은 동전 던지면 된다냥.' },
-    { v:'scorpio',     label:'전갈자리',   line:'전갈자리는 집념이 강하다냥. 오늘은 그 집념으로 밥을 사라냥.' },
-    { v:'sagittarius', label:'사수자리',   line:'사수자리는 자유를 사랑한다냥. 오늘은 퇴근 뒤에 누려라냥.' },
-    { v:'capricorn',   label:'염소자리',   line:'염소자리는 성실하다냥. 오늘은 그 성실함에 칼퇴를 더해라냥.' },
-    { v:'aquarius',    label:'물병자리',   line:'물병자리는 엉뚱하다냥. 오늘은 그 엉뚱함이 정답이다냥.' },
-    { v:'pisces',      label:'물고기자리', line:'물고기자리는 감성이 풍부하다냥. 오늘은 그 감성으로 노래나 들어라냥.' }
+    { v:'aries',       label:'양자리',     line:'양자리는 돌진해요. 오늘은 속도보다 방향이에요.' },
+    { v:'taurus',      label:'황소자리',   line:'황소자리는 고집이 세요. 오늘은 그 고집을 퇴근에 써요.' },
+    { v:'gemini',      label:'쌍둥이자리', line:'쌍둥이자리는 머리가 두 개예요. 하나는 일하고 하나는 쉬어요.' },
+    { v:'cancer',      label:'게자리',     line:'게자리는 다정해요. 오늘은 그 다정함을 자기에게 써요.' },
+    { v:'leo',         label:'사자자리',   line:'사자자리는 주인공이에요. 오늘은 무대 욕심 조금만 줄여 보세요.' },
+    { v:'virgo',       label:'처녀자리',   line:'처녀자리는 완벽주의예요. 오늘은 90%만 맞으면 통과예요.' },
+    { v:'libra',       label:'천칭자리',   line:'천칭자리는 고민이 많아요. 오늘은 동전 던지면 돼요.' },
+    { v:'scorpio',     label:'전갈자리',   line:'전갈자리는 집념이 강해요. 오늘은 그 집념으로 밥을 사세요.' },
+    { v:'sagittarius', label:'사수자리',   line:'사수자리는 자유를 사랑해요. 오늘은 퇴근 뒤에 누려요.' },
+    { v:'capricorn',   label:'염소자리',   line:'염소자리는 성실해요. 오늘은 그 성실함에 칼퇴를 더해요.' },
+    { v:'aquarius',    label:'물병자리',   line:'물병자리는 엉뚱해요. 오늘은 그 엉뚱함이 정답이에요.' },
+    { v:'pisces',      label:'물고기자리', line:'물고기자리는 감성이 풍부해요. 오늘은 그 감성으로 노래나 들어요.' }
   ];
 
   const CAT = {
-    wealth: { label: '재물운', tip: '오늘은 지갑을 조금 닫아두는 게 낫다냥.' },
-    work:   { label: '직장·학업운', tip: '오늘 일은 딱 할 만큼만 하고 칼퇴해라냥.' },
-    social: { label: '인간관계운', tip: '오늘은 말을 아끼면 평화가 온다냥.' }
+    wealth: { label: '재물운', tip: '오늘은 지갑을 조금 닫아두는 게 나아요.' },
+    work:   { label: '직장·학업운', tip: '오늘 일은 딱 할 만큼만 하고 칼퇴하세요.' },
+    social: { label: '인간관계운', tip: '오늘은 말을 아끼면 평화가 와요.' }
   };
 
   const canvas = $('card');
@@ -450,12 +450,12 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}
   function findStar(v){ return STARS.find(function(s){ return s.v === v; }) || STARS[0]; }
 
   function richComment(p){
-    if (p <= 4) return '오늘은 지갑을 닫아라냥.';
-    if (p <= 15) return '소액 지출만 해라냥. 로또는 금지다냥.';
-    if (p <= 40) return '치킨 값은 번다냥. 그 이상은 야근 값이다냥.';
-    if (p <= 70) return '괜찮다냥. 다만 방심은 금물이다냥.';
-    if (p <= 90) return '부자 기운이 붙었다냥. 영수증은 챙겨라냥.';
-    return '로비도 놀랐다냥. 오늘은 행운을 믿어라냥.';
+    if (p <= 4) return '오늘은 지갑을 닫아 두세요.';
+    if (p <= 15) return '소액 지출만 하세요. 로또는 금지예요.';
+    if (p <= 40) return '치킨 값은 벌어요. 그 이상은 야근 값이에요.';
+    if (p <= 70) return '괜찮아요. 다만 방심은 금물이에요.';
+    if (p <= 90) return '부자 기운이 붙었어요. 영수증은 챙기세요.';
+    return '로비도 놀랐어요. 오늘은 행운을 믿어요.';
   }
 
   function readInputs(){
@@ -466,8 +466,8 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}
     const star = $('star').value;
     const mood = document.querySelector('input[name="mood"]:checked').value;
     const max = $('birth').max;
-    if (mode === 'birth' && birth && (birth < '1920-01-01' || (max && birth > max))) return { error: '생년월일을 1920년 이후 오늘 이전으로 골라라냥.' };
-    if (!MOODS[mood]) return { error: '오늘 기분을 하나 골라라냥.' };
+    if (mode === 'birth' && birth && (birth < '1920-01-01' || (max && birth > max))) return { error: '생년월일을 1920년 이후 오늘 이전으로 골라 주세요.' };
+    if (!MOODS[mood]) return { error: '오늘 기분을 하나 골라 주세요.' };
     return { nick: nick, mode: mode, birth: birth, zodiac: zodiac, star: star, mood: mood, variant: state.variant };
   }
 
@@ -545,7 +545,7 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}
 
     // 인사
     ctx.fillStyle = '#1C1B18'; ctx.font = font(850, 38); ctx.textAlign = 'center';
-    ctx.fillText(res.nick ? res.nick + '아, 오늘은 이렇다냥' : '오늘은 이렇다냥', W / 2, 404);
+    ctx.fillText(res.nick ? res.nick + '아, 오늘은 이래요' : '오늘은 이래요', W / 2, 404);
 
     // 한 줄 팩폭 (가운데 정렬, 최대 3줄)
     let qSize = 58, qLines = [];
@@ -654,8 +654,8 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}
     $('fdWeak').textContent = CAT[res.weak].label + ' ' + res.scores[res.weak] + '% — ' + CAT[res.weak].tip;
     $('fdMood').textContent = res.moodLabel + ' — ' + res.moodReply;
     $('fdVariant').textContent = res.variant > 0
-      ? '오늘 ' + (res.variant + 1) + '번째 점괘다냥. 마음에 들 때까지 “다시 점치기”를 눌러도 되지만, 너무 많이 누르면 로비가 지친다냥. 새로고침하면 첫 점괘로 돌아간다냥.'
-      : '같은 날 같은 입력이면 로비는 같은 점괘를 뽑는다냥. 다른 점괘가 궁금하면 “다시 점치기”를 눌러라냥.';
+      ? '오늘 ' + (res.variant + 1) + '번째 점괘예요. 마음에 들 때까지 “다시 점치기”를 눌러도 되지만, 너무 많이 누르면 로비가 지쳐요. 새로고침하면 첫 점괘로 돌아가요.'
+      : '같은 날 같은 입력이면 로비는 같은 점괘를 뽑아요. 다른 점괘가 궁금하면 “다시 점치기”를 눌러요.';
     canvas.setAttribute('aria-label', '오늘의 운세 결과 카드: ' + res.line + ' 재물운 ' + res.scores.wealth + '%, 직장·학업운 ' + res.scores.work + '%, 인간관계운 ' + res.scores.social + '%, 부자 될 확률 ' + res.rich + '%.');
   }
 
@@ -746,14 +746,14 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}
     document.querySelector('input[name="mood"][value="blank"]').checked = true;
     state.variant = 0;
     update();
-    status('처음 상태로 돌아갔다냥.');
+    status('처음 상태로 돌아갔어요.');
   });
 
   $('rerollBtn').addEventListener('click', function(){
     state.variant += 1;
     update();
     scrollToCard();
-    if (state.current) status('다른 점괘를 뽑았다냥 (오늘 ' + (state.current.variant + 1) + '번째).');
+    if (state.current) status('다른 점괘를 뽑았어요 (오늘 ' + (state.current.variant + 1) + '번째).');
   });
 
   $('saveBtn').addEventListener('click', async function(){
@@ -765,9 +765,9 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}
       a.href = url; a.download = fileName(state.current);
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
-      status('결과 카드 PNG를 저장했다냥 (' + fileName(state.current) + '). 오늘 운세 자랑하러 가라냥.');
+      status('결과 카드 PNG를 저장했어요 (' + fileName(state.current) + '). 오늘 운세 자랑하러 가요.');
     } catch (e) {
-      status('저장이 잘 안 된다냥. 카드를 길게 눌러 이미지로 저장해 봐라냥.');
+      status('저장이 잘 안 돼요. 카드를 길게 눌러 이미지로 저장해 봐요.');
     }
   });
 
@@ -787,9 +787,9 @@ fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}
     if (ok){
       btn.textContent = '복사됨 ✓';
       setTimeout(function(){ btn.textContent = '링크 복사'; }, 1600);
-      status('오늘 운세 링크를 복사했다냥. 친구한테 보내면 오늘 기준 같은 점괘가 열린다냥.');
+      status('오늘 운세 링크를 복사했어요. 친구한테 보내면 오늘 기준 같은 점괘가 열려요.');
     } else {
-      status('복사가 막혔다냥. 주소창의 링크를 직접 복사해라냥: ' + url);
+      status('복사가 막혔어요. 주소창의 링크를 직접 복사해 주세요: ' + url);
     }
   });
 

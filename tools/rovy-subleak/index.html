@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://jinrov.goatcounter.com/count; base-uri 'self'">
 <title>로비의 구독료 누수 탐지기 · 로비의 무료 놀이터</title>
-<meta name="description" content="넷플릭스·티빙·유튜브 프리미엄·멜론·ChatGPT·쿠팡 와우 같은 구독을 고르고 사용 빈도(매일/가끔/안 씀)만 1탭으로 찍으면 월 총 구독료, 1년에 새는 돈, 치킨 N마리·해외항공권 N% 환산, 탐정 로비의 팩폭 등급(Lv.1~6), 오늘 해지하면 아끼는 돈 TOP 3와 결과 카드 PNG 저장까지. 금액·이름을 숨기는 익명 공유 토글 포함. 입력값은 서버로 전송되지 않는다냥.">
-<meta property="og:title" content="로비의 구독료 누수 탐지기 🔍">
-<meta property="og:description" content="구독을 고르고 사용 빈도만 1탭. 1년에 새는 돈과 오늘 해지하면 아끼는 돈 TOP 3를 탐정 로비가 잡아준다냥. 결과 카드 PNG 저장 · 익명 공유 토글.">
+<meta name="description" content="넷플릭스·티빙·유튜브 프리미엄·멜론·ChatGPT·쿠팡 와우 같은 구독을 고르고 사용 빈도(매일/가끔/안 씀)만 1탭으로 찍으면 월 총 구독료, 1년에 새는 돈, 치킨 N마리·해외항공권 N% 환산, 탐정 로비의 팩폭 등급(Lv.1~6), 오늘 해지하면 아끼는 돈 TOP 3와 결과 카드 PNG 저장까지. 금액·이름을 숨기는 익명 공유 토글 포함. 입력값은 서버로 전송되지 않아요.">
+<meta property="og:title" content="로비의 구독료 누수 탐지기">
+<meta property="og:description" content="구독을 고르고 사용 빈도만 1탭. 1년에 새는 돈과 오늘 해지하면 아끼는 돈 TOP 3를 탐정 로비가 잡아줘요. 결과 카드 PNG 저장 · 익명 공유 토글.">
 <meta property="og:image" content="https://jinrov41-spec.github.io/tools/rovy-subleak/og.png">
 <meta property="og:url" content="https://jinrov41-spec.github.io/tools/rovy-subleak/">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 <style>
 :root{
   --bg:#F6F1E7; --paper:#FFFDF7; --ink:#1C1B18; --muted:#6A6254; --line:#DCD2BF; --line-strong:#B9AC93;
-  --mustard:#E5A93B; --mustard-deep:#8F6008; --terracotta:#B3402A; --focus:#1E5AA8; --wash:#EFE7D6;
+  --mustard:#E5A93B; --mustard-deep:#8F6008; --terracotta:#B3402A; --focus:#8F6008; --wash:#EFE7D6;
   --sans:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
@@ -193,9 +193,9 @@ details.formula[open] summary::before{content:"−"}
 
   <section class="hero">
     <div>
-      <p class="kicker">🔍 탐정 로비 · 로비의 무료 놀이터</p>
+      <p class="kicker"><svg class="ico-mag" aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" style="flex:none;vertical-align:-.12em"><circle cx="10.5" cy="10.5" r="6.3"/><path d="M15.2 15.2 20 20"/></svg> 탐정 로비 · 로비의 무료 놀이터</p>
       <h1>로비의 구독료<br>누수 탐지기</h1>
-      <p class="lede">넷플릭스·유튜브 프리미엄·멜론·ChatGPT·쿠팡 와우… 쓰는 구독을 고르고 <b>매일/가끔/안 씀</b>만 1탭으로 찍어라냥. 탐정 로비가 1년에 새는 돈과 오늘 해지할 TOP 3를 잡아준다냥. 입력값은 서버로 안 간다냥.</p>
+      <p class="lede">넷플릭스·유튜브 프리미엄·멜론·ChatGPT·쿠팡 와우… 쓰는 구독을 고르고 <b>매일/가끔/안 씀</b>만 1탭으로 고르면 돼요. 탐정 로비가 1년에 새는 돈과 오늘 해지할 TOP 3를 잡아드려요. 입력값은 서버로 보내지 않아요.</p>
       <div class="clue">
         <span class="clue-badge">🕵️ 오늘의 단서</span>
         <span class="clue-text">구독서비스 1인 평균 <b>5.5개</b> · 월평균 <b>4만 원</b> · 연 <b>48만 원</b> <a href="https://www.dailian.co.kr/news/view/1725194/" target="_blank" rel="noopener noreferrer">(공정거래위원회 조사 보도, 2026.12) ↗</a></span>
@@ -210,7 +210,7 @@ details.formula[open] summary::before{content:"−"}
         <h2 id="form-title">내 구독 목록 · 사용 빈도</h2>
         <button type="button" id="resetBtn" class="text-btn">처음부터</button>
       </div>
-      <p class="form-sub">예시 구독이 들어가 있다냥. 칩을 눌러 빼거나 더하고, 요금·사용 빈도를 내 것으로 고쳐라냥.</p>
+      <p class="form-sub">예시 구독이 미리 들어가 있어요. 칩을 눌러 빼거나 더하고, 요금·사용 빈도를 내 것으로 고쳐 보세요.</p>
 
       <fieldset class="q">
         <legend><span class="qnum">1</span> 구독 빠른 선택 <em>(예시 월 요금 · 다시 누르면 빠짐)</em></legend>
@@ -232,7 +232,7 @@ details.formula[open] summary::before{content:"−"}
           </div>
           <p class="err" id="addErr" role="alert"></p>
         </div>
-        <p class="hint">요금은 <b>예시</b>다냥. 실제 카드 명세서의 월 결제 금액으로 고쳐라냥. 해지 버튼이 헷갈리면 결제일·요금제를 앱이 아니라 <b>웹 결제 화면</b>에서 확인해라냥.</p>
+        <p class="hint">요금은 <b>예시</b>예요. 실제 카드 명세서의 월 결제 금액으로 고쳐 주세요. 해지 버튼이 헷갈리면 결제일·요금제를 앱이 아니라 <b>웹 결제 화면</b>에서 확인해 보세요.</p>
       </fieldset>
 
       <p class="live" id="quickLive" aria-live="polite"></p>
@@ -252,7 +252,7 @@ details.formula[open] summary::before{content:"−"}
       </div>
       <label class="anon-row" for="anonToggle">
         <input type="checkbox" id="anonToggle">
-        <span><b>익명 공유 (금액·서비스 이름 숨김)</b><em>켜면 결과 카드와 공유 링크에서 실제 금액과 구독 이름이 가려진다냥.</em></span>
+        <span><b>익명 공유 (금액·서비스 이름 숨김)</b><em>켜면 결과 카드와 공유 링크에서 실제 금액과 구독 이름이 가려져요.</em></span>
       </label>
       <div class="share-row">
         <button id="saveBtn" type="button" class="btn primary">결과 카드 저장 (PNG)</button>
@@ -281,14 +281,14 @@ details.formula[open] summary::before{content:"−"}
           <summary>수사 기준·계산 근거</summary>
           <div class="basis" id="basis"></div>
           <div class="basis">
-            <p>근거: <a href="https://www.dailian.co.kr/news/view/1725194/" target="_blank" rel="noopener noreferrer">구독서비스 이용 실태 보도(2026-12-09)</a> — 구독서비스 이용자 1인 평균 5.5개, 월평균 4만 원, 연 48만 원. 요금은 2026년 12월 기준 예시이며 실제 청구 금액으로 수정해라냥.</p>
+            <p>근거: <a href="https://www.dailian.co.kr/news/view/1725194/" target="_blank" rel="noopener noreferrer">구독서비스 이용 실태 보도(2026-12-09)</a> — 구독서비스 이용자 1인 평균 5.5개, 월평균 4만 원, 연 48만 원. 요금은 2026년 12월 기준 예시이며 실제 청구 금액으로 수정해 주세요.</p>
           </div>
         </details>
-        <p class="disclaimer"><b>예상 참고치다냥.</b> 실제 청구 금액·요금제·해지 조건은 각 서비스의 앱·웹 결제 화면과 약관에서 확인해라냥. "안 씀"은 월 요금 전액을, "가끔"은 월 요금의 절반을 누수로 계산했다냥. 치킨은 한 마리 23,000원, 해외항공권은 왕복 1,200,000원 기준 환산이다냥. 이 도구는 모든 입력을 브라우저 안에서만 계산하고 서버에 저장·전송하지 않는다냥.</p>
+        <p class="disclaimer"><b>예상 참고치예요.</b> 실제 청구 금액·요금제·해지 조건은 각 서비스의 앱·웹 결제 화면과 약관에서 확인해 주세요. "안 씀"은 월 요금 전액을, "가끔"은 월 요금의 절반을 누수로 계산했어요. 치킨은 한 마리 23,000원, 해외항공권은 왕복 1,200,000원 기준으로 환산했어요. 이 도구는 모든 입력을 브라우저 안에서만 계산하고 서버에 저장·전송하지 않아요.</p>
       </div>
 
       <aside class="kit-cta" aria-labelledby="kit-cta-title">
-        <p class="kit-cta-kicker">🧾 2027 가계부·구독 점검 키트 · 크몽</p>
+        <p class="kit-cta-kicker"><svg class="ico-receipt" aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" style="flex:none;vertical-align:-.14em"><path d="M6 3.5h12v17l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg> 2027 가계부·구독 점검 키트 · 크몽</p>
         <p class="kit-cta-title" id="kit-cta-title">해지할 구독과 아낀 돈을 <b>2027 가계부</b>에 이어서 기록하려면</p>
         <p class="kit-cta-desc">구독료 누수 점검표 포함 자동계산 엑셀 5시트(수식 1,281개) + 오프라인 HTML 체크리스트. 설치·가입 없는 ZIP 1개, 1회 결제·평생 소장.</p>
         <div class="kit-cta-links">
@@ -302,7 +302,7 @@ details.formula[open] summary::before{content:"−"}
     <img src="../rovy.webp" alt="" width="76" height="76" loading="lazy">
     <div>
       <h2 id="cta-title"><span aria-hidden="true">🎬</span> 로비 주인장의 AI 꿀팁 유튜브 보러가기</h2>
-      <p>구독 도둑은 탐정 로비가 잡았다냥. AI 도구·업무 자동화·돈 되는 꿀팁은 로비 주인장 유튜브에 짧고 굵게 올라온다냥. 구독 다이어트하고 구독 한 번 눌러라냥.</p>
+      <p>구독 도둑은 탐정 로비가 잡았어요. AI 도구·업무 자동화·돈 되는 꿀팁은 로비 주인장 유튜브에 짧고 굵게 올라와요. 구독 다이어트하고 구독 한 번 눌러 주세요.</p>
       <div class="cta-links">
         <a class="btn primary" href="https://www.youtube.com/@jinrov72" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🎬</span> 로비 주인장의 AI 꿀팁 유튜브 보러가기 (@jinrov72) <span aria-hidden="true">↗</span></a>
         <a class="btn" href="https://jinrov41-spec.github.io/" target="_blank" rel="noopener noreferrer" data-goatcounter-click="tool-cta/rovy-subleak/hub">진로브 작업실 구경하기 <span aria-hidden="true">→</span></a>
@@ -368,18 +368,18 @@ details.formula[open] summary::before{content:"−"}
   ];
 
   const GRADES = {
-    1: { title: '구독 도둑이 발 붙일 틈이 없다냥', line: '지금 쓰는 것만 결제하고 있다냥. 이 페이스면 통장은 안전하다냥.' },
-    2: { title: '수상한 그림자가 지나갔다냥', line: '가끔 쓰는 구독 하나쯤은 도둑의 발자국이다냥. 오늘 하나만 잡아라냥.' },
-    3: { title: '구독 도둑이 집 안에 숨어 있다냥', line: '매달 나가는 돈인데 쓰는 날은 손에 꼽는다냥. 해지 버튼 한 번이면 끝이다냥.' },
-    4: { title: '도둑이 매달 월세를 받아 간다냥', line: '1년이면 꽤 큰돈이다냥. 안 쓰는 것부터 바로 손절해라냥.' },
-    5: { title: '통장에 구멍이 났다냥', line: '쓰지도 않으면서 결제만 충실하다냥. 오늘 하나만 해지해도 내일부터 이득이다냥.' },
-    6: { title: '구독 도둑이 통장을 통째로 들고 갔다냥', line: '1년 치면 여행 가고도 남는다냥. 탐정 로비가 지금 당장 해지 명령을 내린다냥.' }
+    1: { title: '구독 도둑이 발 붙일 틈이 없어요', line: '지금 쓰는 것만 결제하고 있어요. 이 페이스면 통장은 안전해요.' },
+    2: { title: '수상한 그림자가 지나갔어요', line: '가끔 쓰는 구독 하나쯤은 도둑의 발자국이에요. 오늘 하나만 잡아 보세요.' },
+    3: { title: '구독 도둑이 집 안에 숨어 있어요', line: '매달 나가는 돈인데 쓰는 날은 손에 꼽혀요. 해지 버튼 한 번이면 끝이에요.' },
+    4: { title: '도둑이 매달 월세를 받아 가요', line: '1년이면 꽤 큰돈이에요. 안 쓰는 것부터 바로 손절해 보세요.' },
+    5: { title: '통장에 구멍이 났어요', line: '쓰지도 않으면서 결제만 충실해요. 오늘 하나만 해지해도 내일부터 이득이에요.' },
+    6: { title: '구독 도둑이 통장을 통째로 들고 갔어요', line: '1년 치면 여행 가고도 남아요. 탐정 로비가 지금 당장 해지 명령을 내려요.' }
   };
 
   const TIPS = [
-    { short: '매일 쓰는 구독은 웹·연간 결제로 단가 낮추기', text: '매일 쓰는 구독은 앱 내 결제보다 웹 결제·연간 결제가 싼 경우가 많다냥. 결제 화면에서 단가를 한 번 비교해라냥.' },
-    { short: '결제일을 월초로 몰아 카드 명세서 점검하기', text: '구독 결제일을 월초로 몰아 두면 카드 명세서 한 번에 새는 돈을 잡을 수 있다냥.' },
-    { short: '3개월마다 안 쓰는 구독 점검하는 날 정하기', text: '달력에 3개월마다 "구독 점검일"을 정해 두면 새 구독이 늘어도 누수를 바로 잡는다냥.' }
+    { short: '매일 쓰는 구독은 웹·연간 결제로 단가 낮추기', text: '매일 쓰는 구독은 앱 내 결제보다 웹 결제·연간 결제가 싼 경우가 많아요. 결제 화면에서 단가를 한 번 비교해 보세요.' },
+    { short: '결제일을 월초로 몰아 카드 명세서 점검하기', text: '구독 결제일을 월초로 몰아 두면 카드 명세서 한 번에 새는 돈을 잡을 수 있어요.' },
+    { short: '3개월마다 안 쓰는 구독 점검하는 날 정하기', text: '달력에 3개월마다 "구독 점검일"을 정해 두면 새 구독이 늘어도 누수를 바로 잡을 수 있어요.' }
   ];
 
   let uid = 0;
@@ -527,7 +527,7 @@ details.formula[open] summary::before{content:"−"}
     if (idx >= 0){
       subs.splice(idx, 1);
     } else {
-      if (subs.length >= MAX_SUBS){ status('구독은 ' + MAX_SUBS + '개까지만 넣을 수 있다냥.'); return; }
+      if (subs.length >= MAX_SUBS){ status('구독은 ' + MAX_SUBS + '개까지만 넣을 수 있어요.'); return; }
       subs.push(makeSub({ cid: c.id, name: c.name, cat: c.cat, amount: c.price, usage: 'daily' }));
     }
     renderList();
@@ -542,7 +542,7 @@ details.formula[open] summary::before{content:"−"}
     if (!subs.length){
       const li = document.createElement('li');
       li.className = 'sub-empty';
-      li.textContent = '아직 구독이 없다냥. 위 칩을 누르거나 아래에서 직접 추가해라냥.';
+      li.textContent = '아직 구독이 없어요. 위 칩을 누르거나 아래에서 직접 추가해 보세요.';
       ul.appendChild(li);
       return;
     }
@@ -630,9 +630,9 @@ details.formula[open] summary::before{content:"−"}
   function addCustom(){
     const nameVal = $('addName').value.trim().replace(/\s+/g, ' ').slice(0, 24);
     const amtVal = parseInt(String($('addAmount').value).replace(/[^0-9]/g, ''), 10) || 0;
-    if (!nameVal){ $('addErr').textContent = '서비스 이름을 넣어라냥.'; $('addName').focus(); return; }
-    if (amtVal <= 0){ $('addErr').textContent = '월 요금을 1원 이상 넣어라냥.'; $('addAmount').focus(); return; }
-    if (subs.length >= MAX_SUBS){ $('addErr').textContent = '구독은 ' + MAX_SUBS + '개까지만 넣을 수 있다냥.'; return; }
+    if (!nameVal){ $('addErr').textContent = '서비스 이름을 입력해 주세요.'; $('addName').focus(); return; }
+    if (amtVal <= 0){ $('addErr').textContent = '월 요금을 1원 이상 입력해 주세요.'; $('addAmount').focus(); return; }
+    if (subs.length >= MAX_SUBS){ $('addErr').textContent = '구독은 ' + MAX_SUBS + '개까지만 넣을 수 있어요.'; return; }
     $('addErr').textContent = '';
     const catVal = $('addCat').value;
     subs.push(makeSub({ cid: null, name: nameVal, cat: CATS[catVal] ? catVal : 'cloud', amount: amtVal, usage: 'daily' }));
@@ -640,7 +640,7 @@ details.formula[open] summary::before{content:"−"}
     $('addAmount').value = '';
     renderList();
     update();
-    status('"' + nameVal + '"을(를) 목록에 추가했다냥. 사용 빈도를 눌러 바꿔라냥.');
+    status('"' + nameVal + '"을(를) 목록에 추가했어요. 사용 빈도를 눌러 바꿔 보세요.');
   }
 
   /* ---------- canvas ---------- */
@@ -714,14 +714,14 @@ details.formula[open] summary::before{content:"−"}
     ctx.lineWidth = 7; ctx.strokeStyle = '#E5A93B'; ctx.stroke();
   }
   function drawEmpty(){
-    drawBase('탐정 로비 · 구독료 누수 탐지', '구독을 넣으면 로비가 수사한다냥');
+    drawBase('탐정 로비 · 구독료 누수 탐지', '구독을 넣으면 로비가 수사해요');
     drawRovyCircle(300, 84);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = '#1C1B18'; ctx.font = font(900, 54);
-    ctx.fillText('수사할 구독이 없다냥', W / 2, 560);
+    ctx.fillText('수사할 구독이 없어요', W / 2, 560);
     ctx.fillStyle = '#6A6254'; ctx.font = font(700, 32);
     ctx.fillText('위에서 구독 칩을 누르거나 직접 추가하면', W / 2, 634);
-    ctx.fillText('탐정 로비가 바로 누수를 잡아준다냥.', W / 2, 680);
+    ctx.fillText('탐정 로비가 바로 누수를 잡아드려요.', W / 2, 680);
   }
 
   function drawCard(res){
@@ -844,7 +844,7 @@ details.formula[open] summary::before{content:"−"}
   function updateLive(res){
     const live = $('quickLive');
     if (res.empty){
-      live.innerHTML = '아직 구독이 없다냥. 위 칩을 누르거나 직접 추가해라냥.';
+      live.innerHTML = '아직 구독이 없어요. 위 칩을 누르거나 직접 추가해 보세요.';
       return;
     }
     live.innerHTML = '구독 <b>' + res.items.length + '개</b> · 월 <b>' + won(res.monthly) + '</b> · 1년 누수 <b>' + won(res.leakAnnual) + '</b> · Lv.' + res.lv;
@@ -856,7 +856,7 @@ details.formula[open] summary::before{content:"−"}
     $('fdTotal').textContent = won(res.leakAnnual);
     $('fdTotal').classList.toggle('zero', res.leakAnnual <= 0);
     $('fdQuote').textContent = empty
-      ? '“아직 수사할 구독이 없다냥. 위에서 구독 칩을 눌러 도둑을 소환해라냥.”'
+      ? '“아직 수사할 구독이 없어요. 위에서 구독 칩을 눌러 도둑을 소환해 보세요.”'
       : ('“Lv.' + res.lv + ' ' + res.grade.title + ' — ' + res.grade.line + '”');
 
     $('bdMonthly').innerHTML = empty ? '아직 구독 없음' : (won(res.monthly) + ' · 구독 ' + res.items.length + '개');
@@ -878,11 +878,11 @@ details.formula[open] summary::before{content:"−"}
       ol.appendChild(li);
     });
     $('saveAll').textContent = res.cancelCandidates.length
-      ? ('안 쓰거나 가끔 쓰는 구독 ' + res.cancelCandidates.length + '개를 오늘 다 해지하면 1년에 ' + won(res.saveAll) + '을 아낀다냥.')
+      ? ('안 쓰거나 가끔 쓰는 구독 ' + res.cancelCandidates.length + '개를 오늘 다 해지하면 1년에 ' + won(res.saveAll) + '을 아껴요.')
       : '';
 
     if (empty){
-      $('basis').innerHTML = '<ul><li>아직 입력한 구독이 없다냥.</li></ul>';
+      $('basis').innerHTML = '<ul><li>아직 입력한 구독이 없어요.</li></ul>';
     } else {
       $('basis').innerHTML =
         '<ul>' +
@@ -975,15 +975,15 @@ details.formula[open] summary::before{content:"−"}
     renderList();
     syncChips();
     update();
-    status('처음 상태로 돌아갔다냥.');
+    status('처음 상태로 돌아왔어요.');
   });
 
   $('anonToggle').addEventListener('change', function(){
     anon = $('anonToggle').checked;
     update();
     status(anon
-      ? '익명 공유를 켰다냥. 결과 카드와 공유 링크에서 금액·서비스 이름을 가린다냥.'
-      : '익명 공유를 껐다냥. 이제 카드와 링크에 내 구독 정보가 그대로 보인다냥.');
+      ? '익명 공유를 켰어요. 결과 카드와 공유 링크에서 금액·서비스 이름을 가려요.'
+      : '익명 공유를 껐어요. 이제 카드와 링크에 내 구독 정보가 그대로 보여요.');
   });
 
   $('saveBtn').addEventListener('click', async function(){
@@ -995,9 +995,9 @@ details.formula[open] summary::before{content:"−"}
       a.href = url; a.download = fileName(state.current);
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
-      status((anon ? '익명 결과 카드 PNG를 저장했다냥' : '결과 카드 PNG를 저장했다냥') + ' (' + fileName(state.current) + '). 친구한테 보여줘라냥.');
+      status((anon ? '익명 결과 카드 PNG를 저장했어요' : '결과 카드 PNG를 저장했어요') + ' (' + fileName(state.current) + '). 친구한테 보여 주세요.');
     } catch (e) {
-      status('저장이 잘 안 된다냥. 카드를 길게 눌러 이미지로 저장해 봐라냥.');
+      status('저장이 잘 안 돼요. 카드를 길게 눌러 이미지로 저장해 보세요.');
     }
   });
 
@@ -1018,10 +1018,10 @@ details.formula[open] summary::before{content:"−"}
       btn.textContent = '복사됨 ✓';
       setTimeout(function(){ btn.textContent = '링크 복사'; }, 1600);
       status(anon
-        ? '익명 모드라 입력값 없이 페이지 주소만 복사했다냥. 카드 이미지와 함께 보내라냥.'
-        : '입력값이 담긴 링크를 복사했다냥. 친구한테 보내면 같은 조건으로 열린다냥.');
+        ? '익명 모드라 입력값 없이 페이지 주소만 복사했어요. 카드 이미지와 함께 보내 주세요.'
+        : '입력값이 담긴 링크를 복사했어요. 친구한테 보내면 같은 조건으로 열려요.');
     } else {
-      status('복사가 막혔다냥. 주소창의 링크를 직접 복사해라냥: ' + url);
+      status('복사가 막혔어요. 주소창의 링크를 직접 복사해 주세요: ' + url);
     }
   });
 
@@ -1038,8 +1038,8 @@ details.formula[open] summary::before{content:"−"}
         const blob = await toBlob();
         const file = new File([blob], fileName(res), { type: 'image/png' });
         const text = anon
-          ? ('내 구독료 누수 Lv.' + res.lv + ' · 탐정 로비가 잡아줬다냥 ' + buildUrl())
-          : ('내 구독료 누수 Lv.' + res.lv + ' · 1년에 ' + won(res.leakAnnual) + ' 샌다냥 ' + buildUrl());
+          ? ('내 구독료 누수 Lv.' + res.lv + ' · 탐정 로비가 잡아줬어요 ' + buildUrl())
+          : ('내 구독료 누수 Lv.' + res.lv + ' · 1년에 ' + won(res.leakAnnual) + ' 샜어요 ' + buildUrl());
         await navigator.share({ files: [file], title: '로비의 구독료 누수 탐지기', text: text });
       } catch (_) { /* 공유 취소 */ }
     });

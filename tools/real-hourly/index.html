@@ -8,7 +8,7 @@
 <title>내 진짜 시급 팩폭 계산기 · 로비의 무료 놀이터</title>
 <meta name="description" content="월 실수령액에 야근·주말근무·통근 시간까지 넣고 다시 계산한 진짜 시급. 2026 최저시급 대비 배수, 커피·치킨 환산, 로비의 6단계 팩폭과 결과 카드 PNG 저장까지. 입력한 값은 서버로 전송되지 않습니다.">
 <meta property="og:title" content="내 진짜 시급 팩폭 계산기 — 로비의 무료 놀이터">
-<meta property="og:description" content="야근·통근까지 넣고 다시 계산한 내 시간의 값. 로비가 6단계로 팩폭한다냥.">
+<meta property="og:description" content="야근·통근까지 넣고 다시 계산한 내 시간의 값. 로비가 6단계로 팩폭해요.">
 <meta property="og:image" content="https://jinrov41-spec.github.io/tools/real-hourly/og.png">
 <meta property="og:url" content="https://jinrov41-spec.github.io/tools/real-hourly/">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 <style>
 :root{
   --bg:#F6F1E7; --paper:#FFFDF7; --ink:#1C1B18; --muted:#6A6254; --line:#DCD2BF; --line-strong:#B9AC93;
-  --mustard:#E5A93B; --mustard-deep:#8F6008; --terracotta:#B3402A; --focus:#1E5AA8; --wash:#EFE7D6;
+  --mustard:#E5A93B; --mustard-deep:#8F6008; --terracotta:#B3402A; --focus:#8F6008; --wash:#EFE7D6;
   --sans:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
@@ -132,9 +132,9 @@ details.formula[open] summary::before{content:"−"}
 
   <section class="hero">
     <div>
-      <p class="kicker">🐾 로비의 무료 놀이터</p>
+      <p class="kicker"><svg class="ico-paw" aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" style="flex:none;vertical-align:-.12em"><ellipse cx="5.6" cy="9.8" rx="2.3" ry="3" transform="rotate(-22 5.6 9.8)"/><ellipse cx="10.1" cy="5.7" rx="2.3" ry="3.1"/><ellipse cx="14.9" cy="5.7" rx="2.3" ry="3.1"/><ellipse cx="19.4" cy="9.8" rx="2.3" ry="3" transform="rotate(22 19.4 9.8)"/><path d="M12.5 10.6c-3.2 0-5.9 2.4-5.9 5.3 0 2 1.6 3.4 3.6 3.4 1 0 1.5-.4 2.3-.4s1.3.4 2.3.4c2 0 3.6-1.4 3.6-3.4 0-2.9-2.7-5.3-5.9-5.3z"/></svg> 로비의 무료 놀이터</p>
       <h1>내 진짜 시급<br>팩폭 계산기</h1>
-      <p class="lede">월급은 그럴듯한데 야근·통근까지 넣으면 시급이 얼마냥? 로비가 6단계로 팩폭한다냥.</p>
+      <p class="lede">월급은 그럴듯한데 야근·통근까지 넣으면 시급은 얼마일까요? 로비가 6단계로 팩폭해요.</p>
     </div>
     <figure class="hero-art"><img src="../rovy.webp" alt="안경 쓴 검은 고양이 로비" width="136" height="136"></figure>
   </section>
@@ -156,19 +156,19 @@ details.formula[open] summary::before{content:"−"}
           <span class="flabel">주당 계약 근무시간</span>
           <span class="entry"><input id="hours" name="hours" type="text" inputmode="decimal" maxlength="5" value="40" aria-describedby="hoursHint"><span class="unit">시간 / 주</span></span>
         </label>
-        <p class="hint" id="hoursHint">보통 40시간. 알바면 실제 계약 시간을 넣어라냥.</p>
+        <p class="hint" id="hoursHint">보통 40시간. 알바라면 실제 계약 시간을 넣어 주세요.</p>
 
         <label class="field" for="ot">
           <span class="flabel">주당 야근 · 주말근무</span>
           <span class="entry"><input id="ot" name="ot" type="text" inputmode="decimal" maxlength="5" value="8" aria-describedby="otHint"><span class="unit">시간 / 주</span></span>
         </label>
-        <p class="hint" id="otHint">계약 시간 밖에서 더 일하는 시간. 수당이 이미 월급에 포함이면 그대로 넣어라냥.</p>
+        <p class="hint" id="otHint">계약 시간 밖에서 더 일하는 시간. 수당이 이미 월급에 포함돼 있으면 그대로 넣어 주세요.</p>
 
         <label class="field" for="commute">
           <span class="flabel">왕복 통근시간</span>
           <span class="entry"><input id="commute" name="commute" type="text" inputmode="decimal" maxlength="5" value="90" aria-describedby="commuteHint"><span class="unit">분 / 일</span></span>
         </label>
-        <p class="hint" id="commuteHint">집에서 회사까지 다녀오는 시간. 주 5일 기준으로 더한다냥.</p>
+        <p class="hint" id="commuteHint">집에서 회사까지 다녀오는 시간. 주 5일 기준으로 더해요.</p>
 
         <fieldset class="stress">
           <legend class="flabel">스트레스 보정</legend>
@@ -193,8 +193,8 @@ details.formula[open] summary::before{content:"−"}
           <div><dt>커피 · 치킨 환산</dt><dd id="bdConv">커피 22분 · 치킨 1시간 46분</dd></div>
         </dl>
         <details class="formula">
-          <summary>계산식이 궁금하다냥</summary>
-          <p>월 실제 투입 시간 = (주 계약 근무 + 주 야근·주말 + 왕복 통근 × 주 5일) × 4.345주(365÷12÷7). 기본 진짜 시급 = 월 실수령액 ÷ 월 실제 투입 시간. 체감 시급 = 기본 진짜 시급 × 스트레스 보정(평온 ×1.00 · 보통 ×0.90 · 퇴사 마렵다 ×0.75). 최저시급 배수는 보정 전 진짜 시급을 2026년 최저시급 10,320원(고용노동부 고시 제2025-47호 · 월 환산 2,156,880원, 209시간 기준)과 비교한다냥. 등급은 체감 시급 기준이다냥. 커피 4,500원 · 치킨 22,000원은 예시 가격이다냥.</p>
+          <summary>계산식이 궁금하다면</summary>
+          <p>월 실제 투입 시간 = (주 계약 근무 + 주 야근·주말 + 왕복 통근 × 주 5일) × 4.345주(365÷12÷7). 기본 진짜 시급 = 월 실수령액 ÷ 월 실제 투입 시간. 체감 시급 = 기본 진짜 시급 × 스트레스 보정(평온 ×1.00 · 보통 ×0.90 · 퇴사 마렵다 ×0.75). 최저시급 배수는 보정 전 진짜 시급을 2026년 최저시급 10,320원(고용노동부 고시 제2025-47호 · 월 환산 2,156,880원, 209시간 기준)과 비교해요. 등급은 체감 시급 기준이에요. 커피 4,500원 · 치킨 22,000원은 예시 가격이에요.</p>
         </details>
       </div>
     </section>
@@ -202,9 +202,9 @@ details.formula[open] summary::before{content:"−"}
     <section class="result-area" aria-label="결과 카드">
       <label class="anon-toggle">
         <input type="checkbox" id="hidePay" aria-describedby="anonNote">
-        <span class="anon-chip"><span aria-hidden="true">🔒</span> 결과 카드에서 시급 숨기기 <small>익명 공유용</small></span>
+        <span class="anon-chip"><svg aria-hidden="true" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" style="flex:none"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></svg> 결과 카드에서 시급 숨기기 <small>익명 공유용</small></span>
       </label>
-      <p class="anon-note" id="anonNote" hidden>익명 모드라냥. 카드에서 시급·투입 시간이 빠지고, 링크 복사는 월급·조건 없는 기본 주소로 된다냥.</p>
+      <p class="anon-note" id="anonNote" hidden>익명 모드예요. 카드에서 시급·투입 시간이 빠지고, 링크 복사는 월급·조건 없는 기본 주소로 돼요.</p>
       <div class="canvas-wrap" id="cardWrap">
         <canvas id="card" width="1080" height="1350" role="img" aria-label="내 진짜 시급 결과 카드"></canvas>
       </div>
@@ -222,7 +222,7 @@ details.formula[open] summary::before{content:"−"}
     <img src="../rovy.webp" alt="" width="76" height="76" loading="lazy">
     <div>
       <h2 id="cta-title"><span aria-hidden="true">🎬</span> 로비 주인장의 AI 꿀팁 유튜브 보러가기</h2>
-      <p>시급 얘기 끝났으면 유튜브로 가라냥. 로비 주인장이 AI 도구·업무 자동화 꿀팁을 짧고 굵게 올린다냥. 구독하면 로비가 꼬리를 흔든다냥.</p>
+      <p>시급 얘기 끝났으면 유튜브로 가 보세요. 로비 주인장이 AI 도구·업무 자동화 꿀팁을 짧고 굵게 올려요. 구독하면 로비가 꼬리를 흔들어요.</p>
       <div class="cta-links">
         <a class="btn primary" href="https://www.youtube.com/@jinrov72" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🎬</span> 로비 주인장의 AI 꿀팁 유튜브 보러가기 (@jinrov72) <span aria-hidden="true">↗</span></a>
         <a class="btn" href="https://jinrov41-spec.github.io/" target="_blank" rel="noopener noreferrer" data-goatcounter-click="tool-cta/real-hourly/hub">진로브 작업실 구경하기 <span aria-hidden="true">→</span></a>
@@ -232,7 +232,7 @@ details.formula[open] summary::before{content:"−"}
 
   <footer class="foot">
     <span>진로브 작업실 · 로비의 무료 놀이터</span>
-    <span>입력한 값은 저장하거나 전송하지 않는다냥 · <a href="https://www.youtube.com/@jinrov72" target="_blank" rel="noopener noreferrer">YouTube @jinrov72 ↗</a></span>
+    <span>입력한 값은 저장하거나 전송하지 않아요 · <a href="https://www.youtube.com/@jinrov72" target="_blank" rel="noopener noreferrer">YouTube @jinrov72 ↗</a></span>
   </footer>
 </div>
 
@@ -250,12 +250,12 @@ details.formula[open] summary::before{content:"−"}
     burn:   { label: '퇴사 마렵다', factor: 0.75 }
   };
   const TIERS = [
-    { cut: 0.70,     name: '숨만 쉬어도 적자냥',          color: '#B3402A', comment: '이건 일이 아니라 봉사다냥. 당신의 시간이 공짜로 팔렸다냥.' },
-    { cut: 1.00,     name: '편의점 야간알바가 부럽다냥',   color: '#A8541B', comment: '야간알바가 시급 더 준다냥. 최저시급만도 못 받고 있다냥.' },
-    { cut: 1.30,     name: '최저시급 턱걸이다냥',         color: '#8A6410', comment: '월급은 그럴듯한데 시간 다 넣으면 겨우 최저선이다냥.' },
-    { cut: 1.80,     name: '이 정도면 버틸 만하다냥',      color: '#3F6B3A', comment: '평균보다는 낫다냥. 야근 줄이면 시급이 더 오른다냥.' },
-    { cut: 2.60,     name: '월급은 있는데 삶이 없다냥',   color: '#2C5A63', comment: '돈은 꽤 버는데 그 돈 쓸 시간이 없다냥. 야근 좀 줄여라냥.' },
-    { cut: Infinity, name: '당신이 승리자다냥',           color: '#8A5A0B', comment: '당신이 승리자다냥. 로비가 커피 세 잔 끓였다냥.' }
+    { cut: 0.70,     name: '숨만 쉬어도 적자예요',          color: '#B3402A', comment: '이건 일이 아니라 봉사예요. 당신의 시간이 공짜로 팔렸어요.' },
+    { cut: 1.00,     name: '편의점 야간알바가 부러워요',   color: '#A8541B', comment: '야간알바가 시급을 더 줘요. 최저시급만도 못 받고 있어요.' },
+    { cut: 1.30,     name: '최저시급 턱걸이예요',         color: '#8A6410', comment: '월급은 그럴듯한데 시간을 다 넣으면 겨우 최저선이에요.' },
+    { cut: 1.80,     name: '이 정도면 버틸 만해요',      color: '#3F6B3A', comment: '평균보다는 나아요. 야근을 줄이면 시급이 더 올라요.' },
+    { cut: 2.60,     name: '월급은 있는데 삶이 없어요',   color: '#6B3F2E', comment: '돈은 꽤 버는데 그 돈을 쓸 시간이 없어요. 야근을 좀 줄여 보세요.' },
+    { cut: Infinity, name: '당신이 승리자예요',           color: '#8A5A0B', comment: '당신이 승리자예요. 로비가 커피 세 잔을 끓였어요.' }
   ];
   const DEFAULTS = { pay: '300', hours: '40', ot: '8', commute: '90', stress: 'normal' };
   const SANS = '"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",system-ui,sans-serif';
@@ -319,10 +319,10 @@ details.formula[open] summary::before{content:"−"}
     const commute = parseNum($('commute').value);
     const stress = document.querySelector('input[name="stress"]:checked').value;
     const checks = [
-      ['pay', pay !== null && pay > 0 && pay <= 100000, '월 실수령액을 0보다 크고 100,000 이하(만원)로 넣어라냥.'],
-      ['hours', hours !== null && hours > 0 && hours <= 168, '주당 계약 근무시간을 0보다 크고 168 이하로 넣어라냥.'],
-      ['ot', ot !== null && ot <= 112, '주당 야근·주말근무 시간을 0~112 사이로 넣어라냥.'],
-      ['commute', commute !== null && commute <= 600, '왕복 통근시간을 0~600분 사이로 넣어라냥.']
+      ['pay', pay !== null && pay > 0 && pay <= 100000, '월 실수령액을 0보다 크고 100,000 이하(만원)로 넣어 주세요.'],
+      ['hours', hours !== null && hours > 0 && hours <= 168, '주당 계약 근무시간을 0보다 크고 168 이하로 넣어 주세요.'],
+      ['ot', ot !== null && ot <= 112, '주당 야근·주말근무 시간을 0~112 사이로 넣어 주세요.'],
+      ['commute', commute !== null && commute <= 600, '왕복 통근시간을 0~600분 사이로 넣어 주세요.']
     ];
     let bad = null;
     for (const c of checks){
@@ -471,7 +471,7 @@ details.formula[open] summary::before{content:"−"}
 
     // 푸터
     ctx.fillStyle = '#6A6254'; ctx.font = font(700, 28);
-    ctx.fillText('로비가 계산했다냥 · 내 시급도 재보기', W / 2, 1216);
+    ctx.fillText('로비가 계산했어요 · 내 시급도 재보기', W / 2, 1216);
     ctx.fillStyle = '#8F6008'; ctx.font = font(800, 26);
     ctx.fillText('jinrov41-spec.github.io · YouTube @jinrov72', W / 2, 1272);
   }
@@ -565,7 +565,7 @@ details.formula[open] summary::before{content:"−"}
     $('ot').value = DEFAULTS.ot; $('commute').value = DEFAULTS.commute;
     document.querySelector('input[name="stress"][value="' + DEFAULTS.stress + '"]').checked = true;
     update();
-    status('예시 값으로 되돌렸다냥.');
+    status('예시 값으로 되돌렸어요.');
   });
 
   $('saveBtn').addEventListener('click', async function(){
@@ -577,9 +577,9 @@ details.formula[open] summary::before{content:"−"}
       a.href = url; a.download = fileName(state.current);
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
-      status((state.hide ? '익명 카드라냥. ' : '') + '결과 카드 PNG를 저장했다냥 (' + fileName(state.current) + '). 이제 자랑하러 가라냥.');
+      status((state.hide ? '익명 카드예요. ' : '') + '결과 카드 PNG를 저장했어요 (' + fileName(state.current) + '). 이제 자랑하러 가 보세요.');
     } catch (e) {
-      status('저장이 잘 안 된다냥. 카드를 길게 눌러 이미지로 저장해 봐라냥.');
+      status('저장이 잘 안 돼요. 카드를 길게 눌러 이미지로 저장해 보세요.');
     }
   });
 
@@ -600,10 +600,10 @@ details.formula[open] summary::before{content:"−"}
       btn.textContent = '복사됨 ✓';
       setTimeout(function(){ btn.textContent = '링크 복사'; }, 1600);
       status(state.hide
-        ? '익명 모드라냥. 시급·조건이 빠진 기본 주소를 복사했다냥. 결과 카드도 시급 없이 저장된다냥.'
-        : '내 조건이 담긴 링크를 복사했다냥. 친구한테 보내면 같은 조건으로 열린다냥.');
+        ? '익명 모드예요. 시급·조건이 빠진 기본 주소를 복사했어요. 결과 카드도 시급 없이 저장돼요.'
+        : '내 조건이 담긴 링크를 복사했어요. 친구한테 보내면 같은 조건으로 열려요.');
     } else {
-      status('복사가 막혔다냥. 주소창의 링크를 직접 복사해라냥: ' + url);
+      status('복사가 막혔어요. 주소창의 링크를 직접 복사해 주세요: ' + url);
     }
   });
 

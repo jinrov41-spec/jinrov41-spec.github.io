@@ -2,12 +2,12 @@
 
 귀찮아서, 못 믿겠어서, 직접 만든 도구와 기록을 모은 공식 허브입니다.
 
-허브는 **로비(Rovy) 중심**으로 구성됩니다. 상단에는 `🐾 로비의 무료 놀이터`와 `로비 스토어(01~06)`가 바로 이어지고, 실무·개발 도구(RuleMint·발주데스크·Launch OS)는 하단의 `그 외 작업물 · Archive`(기본 펼침, 접기 가능)에 모여 있습니다.
+허브는 **로비(Rovy) 중심**으로 구성됩니다. 상단에는 `로비의 무료 놀이터`와 `로비 스토어(01~06)`가 바로 이어지고, 실무·개발 도구(RuleMint·발주데스크·Launch OS)는 하단의 `그 외 작업물 · Archive`(기본 펼침, 접기 가능)에 모여 있습니다.
 
 - 공개 페이지: https://jinrov41-spec.github.io/
 - 이메일: jinrov72@gmail.com
 
-## 🐾 로비의 무료 놀이터 (상단)
+## 로비의 무료 놀이터 (상단)
 
 - **내 진짜 시급 팩폭 계산기** — 월 실수령액에 야근·주말근무·통근 시간까지 넣고 다시 계산한 진짜 시급, 2026 최저시급(10,320원) 대비 배수, 커피·치킨 환산, 6단계 팩폭 등급과 결과 카드 PNG 저장: https://jinrov41-spec.github.io/tools/real-hourly/
 - **로비의 오늘의 팩폭 운세** — 날짜·닉네임·생년월일(또는 띠/별자리)·오늘 기분으로 뽑는 결정론적 오늘의 운세. 한 줄 팩폭, 재물운·직장/학업운·인간관계운, 피해야 할 유형, 행운템, 부자 될 확률과 결과 카드 PNG 저장: https://jinrov41-spec.github.io/tools/rovy-fortune/
@@ -91,7 +91,7 @@
 
 ## English
 
-**Jinrov Workshop** is the public hub for local-first tools built by a Korean indie maker. The hub leads with **Rovy**: the free `🐾 Rovy’s Free Playground`, then the `Rovy Store (01–06)`; practical and developer tools (RuleMint, OrderDesk, Launch OS) sit in a compact, expanded-by-default `More work · Archive` section below.
+**Jinrov Workshop** is the public hub for local-first tools built by a Korean indie maker. The hub leads with **Rovy**: the free `Rovy’s Free Playground`, then the `Rovy Store (01–06)`; practical and developer tools (RuleMint, OrderDesk, Launch OS) sit in a compact, expanded-by-default `More work · Archive` section below.
 
 - **Rovy’s 2027 New Year Routine & Habit Tracker** (01, v1.0.0, ₩3,900 / $3) — Single offline HTML file for 2027 routines and habits: daily checklist and streaks, 365-day grass heatmap, 5 reactive Rovy poses, weekly/monthly PNG proof cards, and JSON/CSV backups. https://jinrov.gumroad.com/l/rovy-2027-routine ($3) · https://ctee.kr/item/store/131476 (₩3,900)
 - **Rovy Pixel Wallpaper & Sticker Pack** (02, v1.0.0, ₩2,900 / $2) — 18 PNGs in one ZIP: 6 high-resolution wallpapers (3 mobile 9:16, 3 desktop 16:9) and 12 transparent PNG stickers with white die-cut borders. https://jinrov.gumroad.com/l/rovy-wallpaper-sticker-pack ($2) · https://ctee.kr/item/store/131625 (₩2,900)

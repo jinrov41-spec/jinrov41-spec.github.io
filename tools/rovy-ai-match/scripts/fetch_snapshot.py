@@ -42,7 +42,7 @@ CATEGORIES = [
     {
         "id": "streaming",
         "categoryKey": "software-entertainment-videostreaming",
-        "emoji": "📺",
+        "emoji": "🎬",
         "prompt": "주말에 정주행할 앱 하나만 고른다면?",
         "hint": "구독은 하나만 남긴다고 치고",
         "preferredQuestions": [
@@ -52,7 +52,7 @@ CATEGORIES = [
     {
         "id": "bank",
         "categoryKey": "services-financial-banks",
-        "emoji": "🏦",
+        "emoji": "🏛",
         "prompt": "월급 통장, 어디에 둘까?",
         "hint": "앱 쓰기 편한 곳 우선",
         "preferredQuestions": [
@@ -82,7 +82,7 @@ CATEGORIES = [
     {
         "id": "ecommerce",
         "categoryKey": "software-ecommerce-platforms",
-        "emoji": "🛒",
+        "emoji": "🛍",
         "prompt": "온라인에 뭐 좀 팔아본다면, 어디서?",
         "hint": "처음 시작한다고 치고",
         "preferredQuestions": [
@@ -92,7 +92,7 @@ CATEGORIES = [
     {
         "id": "study",
         "categoryKey": "places-study-cafes",
-        "emoji": "📚",
+        "emoji": "🪑",
         "prompt": "집중 안 될 때, 어디로 갈까?",
         "hint": "조용히 앉아 있어야 한다면",
         "preferredQuestions": [

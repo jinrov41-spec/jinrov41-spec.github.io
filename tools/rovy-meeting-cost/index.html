@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://jinrov.goatcounter.com/count; base-uri 'self'">
 <title>로비의 회의 비용 계산기 · 이 회의, 지금 얼마 태우고 있나? · 로비의 무료 놀이터</title>
-<meta name="description" content="이 회의, 지금 얼마 태우고 있나? 참석자 수와 직급별 시급(신입·대리·과장·팀장·임원 또는 직접 입력), 회의 시간(30분·1시간·2시간)만 넣으면 총 회의 비용과 1초당 태우는 돈, 커피·치킨·월세 환산, 로비의 팩폭 등급과 회의 줄이는 팁 3가지, 결과 카드 PNG 저장까지. 입력값은 서버로 전송되지 않는다냥.">
+<meta name="description" content="이 회의, 지금 얼마 태우고 있나? 참석자 수와 직급별 시급(신입·대리·과장·팀장·임원 또는 직접 입력), 회의 시간(30분·1시간·2시간)만 넣으면 총 회의 비용과 1초당 태우는 돈, 커피·치킨·월세 환산, 로비의 팩폭 등급과 회의 줄이는 팁 3가지, 결과 카드 PNG 저장까지. 입력값은 서버로 전송되지 않아요.">
 <meta property="og:title" content="이 회의, 지금 얼마 태우고 있나? · 로비의 회의 비용 계산기 💸">
-<meta property="og:description" content="참석자와 시급, 회의 시간만 넣으면 총 회의 비용이 바로 나온다냥. 1초당 태우는 돈, 커피·치킨·월세 환산, 로비의 팩폭 등급과 결과 카드 PNG 저장까지. 무료·가입 없음·입력값 서버 전송 없음.">
+<meta property="og:description" content="참석자와 시급, 회의 시간만 넣으면 총 회의 비용이 바로 나와요. 1초당 태우는 돈, 커피·치킨·월세 환산, 로비의 팩폭 등급과 결과 카드 PNG 저장까지. 무료·가입 없음·입력값 서버 전송 없음.">
 <meta property="og:image" content="https://jinrov41-spec.github.io/tools/rovy-meeting-cost/og.png">
 <meta property="og:url" content="https://jinrov41-spec.github.io/tools/rovy-meeting-cost/">
 <meta property="og:type" content="website">
@@ -166,7 +166,7 @@ details.formula[open] summary::before{content:"−"}
     <div>
       <p class="kicker">💸 로비의 회의 비용 계산기 · 로비의 무료 놀이터</p>
       <h1>이 회의, 지금<br>얼마 태우고 있나?</h1>
-      <p class="lede">참석자와 시급, 회의 시간만 넣으면 이 회의가 태우는 돈이 바로 나온다냥. <b>1초당 얼마씩 타는지</b>와 <b>커피·치킨·월세 환산</b>까지 알려준다냥. 입력값은 서버로 안 간다냥.</p>
+      <p class="lede">참석자와 시급, 회의 시간만 넣으면 이 회의가 태우는 돈이 바로 나와요. <b>1초당 얼마씩 타는지</b>와 <b>커피·치킨·월세 환산</b>까지 알려드려요. 입력값은 서버로 보내지 않아요.</p>
     </div>
     <figure class="hero-art"><img src="../rovy.webp" alt="로비 — 검은 고양이" width="136" height="136"></figure>
   </section>
@@ -177,7 +177,7 @@ details.formula[open] summary::before{content:"−"}
         <h2 id="form-title">회의 조건 넣기</h2>
         <button type="button" id="resetBtn" class="text-btn">처음부터</button>
       </div>
-      <p class="form-sub">기본값은 <b>6명 · 1시간 회의</b>다냥. 숫자를 바꾸면 바로 다시 계산한다냥.</p>
+      <p class="form-sub">기본값은 <b>6명 · 1시간 회의</b>예요. 숫자를 바꾸면 바로 다시 계산해요.</p>
 
       <fieldset class="q">
         <legend><span class="qnum">1</span> 참석자 구성 <em>(직급별 인원 · 시간당 시급)</em></legend>
@@ -241,16 +241,16 @@ details.formula[open] summary::before{content:"−"}
           <div><dt>치킨 환산</dt><dd id="bdChicken"></dd></div>
           <div><dt>월세 환산</dt><dd id="bdRent"></dd></div>
         </dl>
-        <h3 class="todo-title">이 회의, 이렇게 줄여라냥</h3>
+        <h3 class="todo-title">이 회의, 이렇게 줄여 보세요</h3>
         <ol class="todo" id="tipList"></ol>
         <details class="formula">
           <summary>계산 기준·근거</summary>
           <div class="basis" id="basis"></div>
           <div class="basis">
-            <p>시급은 예시 기본값이다냥(신입 30,000원 · 대리·과장 45,000원 · 팀장·임원 70,000원/시간). 실제로는 급여에 4대보험·복리후생·준비 시간까지 얹은 <b>회사가 부담하는 시간당 인건비</b>로 직접 고쳐 넣어라냥. 환산 가격(커피 4,500원 · 치킨 20,000원 · 원룸 월세 500,000원)도 예시다냥.</p>
+            <p>시급은 예시 기본값이에요(신입 30,000원 · 대리·과장 45,000원 · 팀장·임원 70,000원/시간). 실제로는 급여에 4대보험·복리후생·준비 시간까지 얹은 <b>회사가 부담하는 시간당 인건비</b>로 직접 고쳐 넣어 주세요. 환산 가격(커피 4,500원 · 치킨 20,000원 · 원룸 월세 500,000원)도 예시예요.</p>
           </div>
         </details>
-        <p class="disclaimer"><b>예상 참고치다냥.</b> 회의 비용은 회사가 실제로 부담하는 인건비(급여+4대보험·복리후생 등)와 회의 준비·이동 시간에 따라 달라진다냥. 이 도구는 모든 입력을 브라우저 안에서만 계산하고 서버에 저장·전송하지 않는다냥.</p>
+        <p class="disclaimer"><b>예상 참고치예요.</b> 회의 비용은 회사가 실제로 부담하는 인건비(급여+4대보험·복리후생 등)와 회의 준비·이동 시간에 따라 달라져요. 이 도구는 모든 입력을 브라우저 안에서만 계산하고 서버에 저장·전송하지 않아요.</p>
       </div>
     </section>
   </main>
@@ -259,7 +259,7 @@ details.formula[open] summary::before{content:"−"}
     <img src="../rovy.webp" alt="" width="76" height="76" loading="lazy">
     <div>
       <h2 id="cta-title"><span aria-hidden="true">🎬</span> 로비 주인장의 AI 꿀팁 유튜브 보러가기</h2>
-      <p>이 회의, 얼마 태웠는지 궁금하면 로비가 계산해 줬다냥. AI 도구·업무 자동화·돈 되는 꿀팁은 로비 주인장 유튜브에 짧고 굵게 올라온다냥. 구독 한 번 눌러라냥.</p>
+      <p>이 회의, 얼마 태웠는지 궁금하면 로비가 계산해 줬어요. AI 도구·업무 자동화·돈 되는 꿀팁은 로비 주인장 유튜브에 짧고 굵게 올라와요. 구독 한 번 눌러 주세요.</p>
       <div class="cta-links">
         <a class="btn primary" href="https://www.youtube.com/@jinrov72" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🎬</span> 로비 주인장의 AI 꿀팁 유튜브 보러가기 (@jinrov72) <span aria-hidden="true">↗</span></a>
         <a class="btn" href="https://jinrov41-spec.github.io/" target="_blank" rel="noopener noreferrer" data-goatcounter-click="tool-cta/rovy-meeting-cost/hub">진로브 작업실 구경하기 <span aria-hidden="true">→</span></a>
@@ -290,12 +290,12 @@ details.formula[open] summary::before{content:"−"}
   const DEFAULTS = { junior: 1, mid: 4, senior: 1, minutes: 60 };
 
   const GRADES = {
-    1: { title: '이 정도면 전등값은 뽑았다냥', line: '안건만 정하고 짧게 끝내면 본전은 나온다냥.' },
-    2: { title: '커피 한 잔씩은 회사가 샀다냥', line: '한 시간이면 작은 결정 하나는 하고 나와야 아깝지 않다냥.' },
-    3: { title: '치킨이 열 마리 넘게 날아갔다냥', line: '결정 없이 끝난 회의라면 그냥 허공에 뿌린 돈이다냥.' },
-    4: { title: '이 돈이면 치킨이 몇십 마리다냥', line: '아무 결정 없이 끝났으면 로비가 환불을 요구한다냥.' },
-    5: { title: '한 달 월세가 회의실에서 탔다냥', line: '두 시간만 앉아 있어도 이 정도다냥. 전등 끄고 나와라냥.' },
-    6: { title: '회의실이 돈 구멍이다냥', line: '이 돈이면 사람을 하나 더 뽑는다냥. 회의를 반으로 줄여라냥.' }
+    1: { title: '이 정도면 전등값은 뽑았어요', line: '안건만 정하고 짧게 끝내면 본전은 나와요.' },
+    2: { title: '커피 한 잔씩은 회사가 샀어요', line: '한 시간이면 작은 결정 하나는 하고 나와야 아깝지 않아요.' },
+    3: { title: '치킨이 열 마리 넘게 날아갔어요', line: '결정 없이 끝난 회의라면 그냥 허공에 뿌린 돈이에요.' },
+    4: { title: '이 돈이면 치킨이 몇십 마리예요', line: '아무 결정 없이 끝났으면 로비가 환불을 요구해요.' },
+    5: { title: '한 달 월세가 회의실에서 탔어요', line: '두 시간만 앉아 있어도 이 정도예요. 전등 끄고 나오세요.' },
+    6: { title: '회의실이 돈 구멍이에요', line: '이 돈이면 사람을 하나 더 뽑아요. 회의를 반으로 줄여 보세요.' }
   };
 
   const TIPS_SHORT = [
@@ -304,9 +304,9 @@ details.formula[open] summary::before{content:"−"}
     '공유로 끝날 건 메시지로 대신하기'
   ];
   const TIPS_LONG = [
-    '안건과 담당자가 없는 회의는 잡지 않기 — 30분으로 줄이면 그만큼 덜 태운다냥.',
-    '보고만 받는 사람은 빼기 — 꼭 결정에 필요한 사람만 남기면 시간당 비용이 뚝 떨어진다냥.',
-    '공유로 끝날 일은 메시지로 대신하기 — 정할 게 없으면 회의실에 앉을 이유가 없다냥.'
+    '안건과 담당자가 없는 회의는 잡지 않기 — 30분으로 줄이면 그만큼 덜 태워요.',
+    '보고만 받는 사람은 빼기 — 꼭 결정에 필요한 사람만 남기면 시간당 비용이 뚝 떨어져요.',
+    '공유로 끝날 일은 메시지로 대신하기 — 정할 게 없으면 회의실에 앉을 이유가 없어요.'
   ];
 
   const state = {
@@ -500,14 +500,14 @@ details.formula[open] summary::before{content:"−"}
     ctx.lineWidth = 7; ctx.strokeStyle = '#E5A93B'; ctx.stroke();
   }
   function drawEmpty(){
-    drawBase('로비 · 회의 비용 계산기', '참석자와 회의 시간을 넣으면 로비가 계산한다냥');
+    drawBase('로비 · 회의 비용 계산기', '참석자와 회의 시간을 넣으면 로비가 계산해요');
     drawRovyCircle(300, 84);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = '#1C1B18'; ctx.font = font(900, 54);
     ctx.fillText('이 회의, 얼마 태우고 있나?', W / 2, 560);
     ctx.fillStyle = '#6A6254'; ctx.font = font(700, 32);
     ctx.fillText('위에서 참석자와 회의 시간을 넣으면', W / 2, 634);
-    ctx.fillText('로비가 바로 계산해 준다냥.', W / 2, 680);
+    ctx.fillText('로비가 바로 계산해 드려요.', W / 2, 680);
   }
 
   function drawCard(res){
@@ -569,7 +569,7 @@ details.formula[open] summary::before{content:"−"}
     rr(68, ty, 944, th2, 28); ctx.fillStyle = '#1C1B18'; ctx.fill();
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = '#E5A93B'; ctx.font = font(850, 28);
-    ctx.fillText('이 회의, 이렇게 줄여라냥', 104, ty + 48);
+    ctx.fillText('이 회의, 이렇게 줄여 보세요', 104, ty + 48);
     ctx.fillStyle = '#FFF9EE'; ctx.font = font(650, 21); ctx.textAlign = 'right';
     ctx.fillText('결정 없이 끝나면 그냥 돈 버리기', 978, ty + 48);
     for (let i = 0; i < 3; i++){
@@ -607,10 +607,10 @@ details.formula[open] summary::before{content:"−"}
     $('quickTotal').textContent = won(res.total);
     $('quickTotal').classList.toggle('zero', res.total <= 0);
     $('quickSub').textContent = res.empty
-      ? '참석자와 회의 시간을 한 명 이상 넣어라냥'
+      ? '참석자와 회의 시간을 한 명 이상 넣어 주세요'
       : ('참석 ' + res.attendees + '명 · ' + res.durLabel + ' · 1초당 ' + comma(res.perSecR) + '원');
     $('quickLive').innerHTML = res.empty
-      ? '참석자와 회의 시간을 한 명 이상 넣어라냥.'
+      ? '참석자와 회의 시간을 한 명 이상 넣어 주세요.'
       : ('참석 <b>' + res.attendees + '명</b> · <b>' + res.durLabel + '</b> → 총 <b>' + won(res.total) + '</b> · 1초당 <b>' + comma(res.perSecR) + '원</b>');
   }
 
@@ -628,7 +628,7 @@ details.formula[open] summary::before{content:"−"}
     $('fdTotal').textContent = won(res.total);
     $('fdTotal').classList.toggle('zero', res.total <= 0);
     $('fdQuote').textContent = empty
-      ? '“참석자와 회의 시간을 넣으면 로비가 바로 계산해 준다냥.”'
+      ? '“참석자와 회의 시간을 넣으면 로비가 바로 계산해 드려요.”'
       : ('“이 돈이면 치킨이 ' + comma(res.chicken) + '마리… Lv.' + res.lv + ' ' + res.grade.title + '”');
 
     $('bdAttend').innerHTML = empty ? '아직 없음'
@@ -649,7 +649,7 @@ details.formula[open] summary::before{content:"−"}
     });
 
     $('basis').innerHTML = empty
-      ? '<ul><li>아직 참석자나 회의 시간이 없다냥.</li></ul>'
+      ? '<ul><li>아직 참석자나 회의 시간이 없어요.</li></ul>'
       : ('<ul>' +
          '<li>총 회의 비용 = Σ(직급별 인원 × 시간당 시급) × 회의 시간(분) ÷ 60</li>' +
          '<li>참석 ' + res.attendees + '명: ' + res.parts.map(function(p){ return p.name + ' ' + p.count + '명 × ' + comma(p.rate) + '원'; }).join(' + ') +
@@ -803,7 +803,7 @@ details.formula[open] summary::before{content:"−"}
     $('minutes').value = String(state.minutes);
     document.querySelectorAll('#durChips .chip').forEach(function(c){ c.setAttribute('aria-pressed', 'false'); });
     update();
-    status('처음 상태(6명 · 1시간)로 돌아왔다냥.');
+    status('처음 상태(6명 · 1시간)로 돌아왔어요.');
   });
 
   $('calcBtn').addEventListener('click', scrollToCard);
@@ -817,19 +817,19 @@ details.formula[open] summary::before{content:"−"}
       a.href = url; a.download = fileName(res);
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
-      status('결과 카드 PNG를 저장했다냥 (' + fileName(res) + '). 회의실에 붙여 놓고 써라냥.');
+      status('결과 카드 PNG를 저장했어요 (' + fileName(res) + '). 회의실에 붙여 놓고 써 보세요.');
     }).catch(function(){
-      status('PNG 저장에 실패했다냥. 카드를 길게 눌러 저장해라냥.');
+      status('PNG 저장에 실패했어요. 카드를 길게 눌러 저장해 보세요.');
     });
   });
 
   $('copyBtn').addEventListener('click', function(){
     const url = buildUrl();
     if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(url).then(function(){ status('링크를 복사했다냥. 회의 전에 동료한테 보여줘라냥.'); })
-        .catch(function(){ status('링크를 복사하지 못했다냥. 주소창의 링크를 복사해라냥.'); });
+      navigator.clipboard.writeText(url).then(function(){ status('링크를 복사했어요. 회의 전에 동료한테 보여 주세요.'); })
+        .catch(function(){ status('링크를 복사하지 못했어요. 주소창의 링크를 복사해 주세요.'); });
     } else {
-      status('이 브라우저에서는 링크 복사가 안 된다냥. 주소창의 링크를 복사해라냥.');
+      status('이 브라우저에서는 링크 복사가 안 돼요. 주소창의 링크를 복사해 주세요.');
     }
   });
 

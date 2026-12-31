@@ -64,6 +64,8 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .logs { border-block-start:1px solid var(--rule); padding-block:clamp(20px,3vw,33px) clamp(36px,6vw,73px); }
 .section-heading { display:flex; justify-content:space-between; align-items:start; gap:10px 16px; margin-block-end:13px; }
 .section-heading h2, .contact h2 { font-size:clamp(1.6rem,3.1vw,2.45rem); }
+#playground-title { display:flex; align-items:center; gap:.22em; }
+#playground-title .title-paw { flex:none; width:.82em; height:.82em; color:var(--accent); }
 .section-heading p { color:var(--muted); font-size:.94rem; margin-block-start:5px; }
 .note-list, .product-tags, .purchase-list, .contact-directory { list-style:none; margin:0; padding:0; }
 .note-list { border-block-end:1px solid var(--line); }
