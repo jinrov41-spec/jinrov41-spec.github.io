@@ -171,8 +171,8 @@ export const PRODUCTS = [
     version: 'v1.0.0',
     name: { en: 'Rovy’s Year-End Tax Kit (2026)', ko: '로비의 연말정산 실전 체크리스트 & 자동계산 엑셀 (2026년 귀속)' },
     makerNote: {
-      en: 'Year-end tax refunds are decided by what you do before December 31. So Rovy made a kit that shows the exact won amount still on the table.',
-      ko: '연말정산은 12월 31일 전에 뭘 하느냐로 금액이 갈려서, 얼마가 달라지는지 숫자로 보여주는 키트를 만들었습니다.'
+      en: 'Year-end tax refunds are decided by what you claim. So Rovy made a kit that shows the exact won amount still on the table.',
+      ko: '연말정산은 뭘 챙기느냐로 금액이 갈려서, 얼마가 달라지는지 숫자로 보여주는 키트를 만들었습니다.'
     },
     description: {
       en: 'One ZIP: a 3-sheet Excel auto-calculator (enter 9 yellow cells for limits, remaining room, and expected extra refund), a 22-item offline single-file HTML checklist where Rovy reacts to every check, and a 12-item January proof-document sheet — 2026 tax year, no install or sign-up.',

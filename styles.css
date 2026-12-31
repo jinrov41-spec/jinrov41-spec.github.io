@@ -128,6 +128,15 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .product--archive .purchase { margin-block-start:auto; }
 .product--archive .purchase-summary, .product--archive .purchase-link { font-size:.8rem; }
 .product--archive .purchase-option-note { font-size:.71rem; }
+.top-offer { display:grid; gap:5px; margin-block:0 clamp(20px,3.4vw,32px); padding:clamp(14px,2.2vw,20px) clamp(16px,2.4vw,22px); border:1px solid var(--rule); border-radius:16px; background:var(--wash); }
+.top-offer-kicker { color:var(--accent); font-size:.76rem; font-weight:800; letter-spacing:.01em; }
+.top-offer-title { font-size:clamp(1.3rem,2.4vw,1.7rem); letter-spacing:-.045em; }
+.top-offer-desc { color:var(--muted); font-size:.9rem; max-width:64ch; word-break:keep-all; overflow-wrap:anywhere; }
+.top-offer-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin-block-start:8px; }
+.top-offer-cta { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 18px; border-radius:12px; background:var(--ink); color:var(--on-ink); font-size:.92rem; font-weight:820; text-decoration:none; }
+.top-offer-alt { display:inline-flex; align-items:center; min-height:44px; color:var(--accent); font-size:.86rem; font-weight:750; }
+.top-offer-note { color:var(--muted); font-size:.76rem; }
+@media (hover:hover) { .top-offer-cta:hover, .top-offer-alt:hover { text-decoration:underline; text-underline-offset:.21em; } }
 .playground { border-block-start:1px solid var(--rule); padding-block:clamp(20px,3vw,33px) clamp(30px,5vw,52px); scroll-margin-top:14px; }
 .play-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 .play-grid .play-card:nth-child(odd):last-child { grid-column:1 / -1; }
@@ -181,6 +190,9 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
   .archive-grid { grid-template-columns:1fr; }
   .product--archive .product-preview { max-width:320px; }
   .play-grid { grid-template-columns:1fr; }
+  .top-offer-actions { flex-direction:column; align-items:stretch; gap:2px; }
+  .top-offer-cta { width:100%; }
+  .top-offer-alt { justify-content:center; text-align:center; }
   .catalog-extras, .contact { grid-template-columns:1fr; }
 }
 @media (max-width:390px) {
